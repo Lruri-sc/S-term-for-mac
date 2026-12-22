@@ -1,0 +1,785 @@
+rows
+row	0	see https://example.com/path?x=1, and (https://example.org/wiki/A_(b)).	\-
+row	0	ftp://example.com/x plain	\-
+row	0	\u2502 https://box.example/x \u2502	\-
+at	0	0	4	\-	
+at	0	4	32	https://example.com/path?x=1	0:4-32
+at	0	32	39	\-	
+at	0	39	69	https://example.org/wiki/A_(b)	0:39-69
+at	0	69	71	\-	
+at	1	0	25	\-	
+at	2	0	2	\-	
+at	2	2	23	https://box.example/x	2:2-23
+at	2	23	25	\-	
+rows
+row	0	https://example.org/path	https://example.org/path\u0020
+row	1	word	\-
+at	0	0	24	https://example.org/path	0:0-24
+at	1	0	4	\-	
+rows
+row	0	go https://example.net/	\-
+row	1	averylongpaththatwraps	\-
+row	0		\-
+at	0	0	3	\-	
+at	0	3	23	https://example.net/averylongpaththatwraps	0:3-23,1:0-22
+at	1	0	22	https://example.net/averylongpaththatwraps	0:3-23,1:0-22
+rows
+row	0	\u01c4https:/x]]:httphttp:	\-
+row	1	//b.c...[K needle[\ud83d\ude00\u0020	\-
+row	1	http://a.b^\u3000https://\u0085	\-
+at	0	0	16	\-	
+at	0	16	21	http://b.c...[K	0:16-21,1:0-10
+at	1	0	10	http://b.c...[K	0:16-21,1:0-10
+at	1	10	21	\-	
+at	2	0	10	http://a.b	2:0-10
+at	2	10	12	\-	
+at	2	12	21	https://\u0085	2:12-21
+rows
+row	0	\u00b5\u3000\u0130stanbul(ht	\-
+row	1	tps://a.b/%20	\-
+row	1	c|(HTTPS://EX	\-
+row	1	AMPLE.com\u005c  h	\-
+at	0	0	11	\-	
+at	0	11	13	https://a.b/%20c	0:11-13,1:0-13,2:0-1
+at	1	0	13	https://a.b/%20c	0:11-13,1:0-13,2:0-1
+at	2	0	1	https://a.b/%20c	0:11-13,1:0-13,2:0-1
+at	2	1	13	\-	
+at	3	0	13	\-	
+rows
+row	0		\-
+row	0	\u0131(NEEDLE	\-
+row	1	-7 \u00c5	-7 \u00c5\u0020
+row	0	|(\u00dfhttps://a.	\-
+row	1	b/%20c\u005c \u01c6wind	\-
+at	1	0	8	\-	
+at	2	0	4	\-	
+at	3	0	3	\-	
+at	3	3	13	https://a.b/%20c	3:3-13,4:0-6
+at	4	0	6	https://a.b/%20c	3:3-13,4:0-6
+at	4	6	13	\-	
+rows
+row	0	https://[)  e	\-
+at	0	0	9	https://[	0:0-9
+at	0	9	13	\-	
+rows
+row	0	\u2126\u3000http://a.b/\ud83d\ude00(] htt	\-
+row	1	ps://\u0085((see  e\u0301 \u00e5[	\-
+row	0	https://a.b/\u200bc\ufeff https://\u005c[ftp://no.pe;[f	\-
+at	0	0	2	\-	
+at	0	2	16	http://a.b/\ud83d\ude00(	0:2-16
+at	0	16	18	\-	
+at	0	18	21	https://\u0085((see	0:18-21,1:0-11
+at	1	0	11	https://\u0085((see	0:18-21,1:0-11
+at	1	11	18	\-	
+at	2	0	14	https://a.b/\u200bc	2:0-14
+at	2	14	40	\-	
+rows
+row	0	\ud83d\ude00\u00c5 \u01c4(\u212a[	\-
+row	0	needle\ufb00[	\-
+row	1	\u4e16\u754c \u0020	\-
+row	0	1 \u03a9 \u00df \ud801\udc00 https://example.com/path?x=1^[	\-
+row	0		\-
+at	0	0	8	\-	
+at	1	0	8	\-	
+at	2	0	4	\-	
+at	3	0	9	\-	
+at	3	9	37	https://example.com/path?x=1	3:9-37
+at	3	37	39	\-	
+rows
+row	0		\-
+row	0	windmill[\u4f60\u597d\u3000h	\-
+row	1	ttps://a.b/\u200bc	\-
+row	1	)))\u3000	\-
+row	0	\u039f\u0394\u039f\u03a3[\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67	\-
+at	1	0	12	\-	
+at	1	12	13	https://a.b/\u200bc	1:12-13,2:0-13
+at	2	0	13	https://a.b/\u200bc	1:12-13,2:0-13
+at	3	0	4	\-	
+at	4	0	13	\-	
+rows
+row	0		\-
+row	0	\ufb00(SS hhttps://ok.io))[1https://\u4f8b\u3048.jp/\u30d1\u30b9(	\-
+row	1	]\u3000https://>	\-
+at	1	0	6	\-	
+at	1	6	40	https://ok.io))[1https://\u4f8b\u3048.jp/\u30d1\u30b9(]	1:6-40,2:0-1
+at	2	0	1	https://ok.io))[1https://\u4f8b\u3048.jp/\u30d1\u30b9(]	1:6-40,2:0-1
+at	2	1	11	\-	
+rows
+row	0	.+[](\u4f60\u597d\u3000https://a.b/\u200bc'...(https://a.b/%	\-
+row	1	20c[)).(istanbul[windmill(\u0130stanbul(	\-
+at	0	0	8	\-	
+at	0	8	22	https://a.b/\u200bc	0:8-22
+at	0	22	27	\-	
+at	0	27	40	https://a.b/%20c[)).(istanbul[windmill(\u0130stanbul(	0:27-40,1:0-35
+at	1	0	35	https://a.b/%20c[)).(istanbul[windmill(\u0130stanbul(	0:27-40,1:0-35
+rows
+row	0	\u212b(i[I[the \u00c5hhttps://ok.io\u0085`	\u212b(i[I[the \u00c5hhtt
+row	0		\-
+row	0	http://localh	\-
+at	0	0	12	\-	
+at	0	12	26	https://ok.io\u0085	0:12-26
+at	0	26	27	\-	
+at	2	0	13	http://localh	2:0-13
+rows
+row	0	\u03c2[needle	\-
+at	0	0	8	\-	
+rows
+row	0	https://a.b/\u200bc\u3000(\u00e5	https://a.b/\u200bc\u3000(\u00e5 \u0020
+row	0	k - \ud83d\ude00\u3000	k -
+row	0	Error:  \ud801\udc28[	\-
+row	0	\u03c2\u4e16\u754c[	\-
+at	0	0	14	https://a.b/\u200bc	0:0-14
+at	0	14	17	\-	
+at	1	0	7	\-	
+at	2	0	11	\-	
+at	3	0	4	\-	
+rows
+row	0	e\u0301  \ud83d\ude00[h	\-
+row	1	ttps://a	\-
+row	1	.b/\u200bc:\u3000n	\-
+at	0	0	7	\-	
+at	0	7	8	https://a.b/\u200bc	0:7-8,1:0-8,2:0-5
+at	1	0	8	https://a.b/\u200bc	0:7-8,1:0-8,2:0-5
+at	2	0	5	https://a.b/\u200bc	0:7-8,1:0-8,2:0-5
+at	2	5	8	\-	
+rows
+row	0		\-
+row	0		\-
+row	0	1[\u03a9[https://e	\-
+at	2	0	4	\-	
+at	2	4	13	https://e	2:4-13
+rows
+row	0	file:///x!?\u3000\u00e9(http://a.b/\ud83d\ude00]] \u03c3\u1e9e(\u03a3	file:///x!?\u3000\u00e9(http://a.b/\ud83d\ude00]] \u03c3\u1e9e(\u03a3 \u0020
+at	0	0	14	\-	
+at	0	14	27	http://a.b/\ud83d\ude00	0:14-27
+at	0	27	34	\-	
+rows
+row	0	the  \u0131(hhttps	\-
+at	0	0	13	\-	
+rows
+row	0		\-
+row	0	\u03c2\u0130stanbul\u212b \u0131|	\-
+row	1	\u0020the[	\-
+row	0	https://x.y/[1]:	https://x.y/[1]:\u0020
+row	0	wind\u01c4\ud801\udc28[	\-
+at	1	0	13	\-	
+at	2	0	5	\-	
+at	3	0	15	https://x.y/[1]	3:0-15
+at	3	15	16	\-	
+at	4	0	8	\-	
+rows
+row	0		\-
+row	0		\-
+row	0	\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u3000https://^;http://localhost:3000	\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u3000https:
+at	2	0	19	\-	
+at	2	19	40	http://localhost:3000	2:19-40
+rows
+row	0	\u00e5\u0020	\-
+row	0	\ud801\udc28\u3000\u03a3	\ud801\udc28\u3000\u03a3\u0020
+row	0	\u03c9 1[\ud801\udc28\u3000ftp://no.pe`\u3000\u03c9	\-
+row	1	\u0020httphttp://b.c>wind	\u0020httphttp://b.c>wind\u0020
+at	0	0	2	\-	
+at	1	0	4	\-	
+at	2	0	21	\-	
+at	3	0	5	\-	
+at	3	5	15	http://b.c	3:5-15
+at	3	15	20	\-	
+rows
+row	0	https://	\-
+row	1	a.b/\u00a0c,	a.b/\u00a0c,\u0020
+row	1	https://	\-
+row	1	example.	\-
+row	1	org/wiki	\-
+at	0	0	8	https://a.b/	0:0-8,1:0-4
+at	1	0	4	https://a.b/	0:0-8,1:0-4
+at	1	4	7	\-	
+at	2	0	8	https://example.org/wiki	2:0-8,3:0-8,4:0-8
+at	3	0	8	https://example.org/wiki	2:0-8,3:0-8,4:0-8
+at	4	0	8	https://example.org/wiki	2:0-8,3:0-8,4:0-8
+rows
+row	0		\-
+row	0	\u1e9e[(see \u03a9 http	\-
+row	1	s://[) \u4e16\u754c(\u1e9e h	\-
+row	1	ttp://a.b`  h	ttp://a.b`
+at	1	0	9	\-	
+at	1	9	13	https://[	1:9-13,2:0-5
+at	2	0	5	https://[	1:9-13,2:0-5
+at	2	5	12	\-	
+at	2	12	13	http://a.b	2:12-13,3:0-9
+at	3	0	9	http://a.b	2:12-13,3:0-9
+at	3	9	13	\-	
+rows
+row	0	ftp://no.pe).	\-
+row	1	(	\-
+at	0	0	13	\-	
+at	1	0	1	\-	
+rows
+row	0	the \u03a9ftp://no.pe>[htt	\-
+row	1	ps://a.b/%20c k(\u00b5\u3000htt	\-
+at	0	0	18	\-	
+at	0	18	21	https://a.b/%20c	0:18-21,1:0-13
+at	1	0	13	https://a.b/%20c	0:18-21,1:0-13
+at	1	13	21	\-	
+rows
+row	0	\ufb00  .+[]  1ftp://no.pe	\ufb00  .+[
+row	1	\ufeff)\u3000https://x.y/[1]:	\ufeff)\u3000https://x.y/[1]: \u0020
+row	0	.+[]\u3000the	\-
+row	1	(	\-
+at	0	0	21	\-	
+at	1	0	3	\-	
+at	1	3	18	https://x.y/[1]	1:3-18
+at	1	18	19	\-	
+at	2	0	8	\-	
+at	3	0	1	\-	
+rows
+row	0	\u039f\u0394\u039f\u03a3[ftp://no	\-
+row	1	.pe).)] \u00df\ufb00 \u03a3	.pe).)] \u00df\ufb00 \u03a3\u0020
+row	1	\u00e5 .+[]\u3000	\-
+row	0	I\u3000http://a.b/\ud83d\ude00... fi	\-
+row	1	le:///x'|\u3000k http://lo	\-
+at	0	0	13	\-	
+at	1	0	12	\-	
+at	2	0	7	\-	
+at	3	0	2	\-	
+at	3	2	15	http://a.b/\ud83d\ude00	3:2-15
+at	3	15	21	\-	
+at	4	0	12	\-	
+at	4	12	21	http://lo	4:12-21
+rows
+row	0	https://	\-
+row	1	\u4f8b\u3048.jp/\u30d1\u30b9	\-
+row	1	\u0085[\u212a	\u0085[\u212a \u0020
+row	1	https://a.b/%	\-
+row	1	20c\u3000|http://a	\-
+at	0	0	8	https://\u4f8b\u3048.jp/\u30d1\u30b9\u0085[\u212a	0:0-8,1:0-8,2:0-3
+at	1	0	8	https://\u4f8b\u3048.jp/\u30d1\u30b9\u0085[\u212a	0:0-8,1:0-8,2:0-3
+at	2	0	3	https://\u4f8b\u3048.jp/\u30d1\u30b9\u0085[\u212a	0:0-8,1:0-8,2:0-3
+at	3	0	13	https://a.b/%20c	3:0-13,4:0-3
+at	4	0	3	https://a.b/%20c	3:0-13,4:0-3
+at	4	3	5	\-	
+at	4	5	13	http://a	4:5-13
+rows
+row	0	httphttp://b.c(,\u3000http	\-
+row	1	s://a.b/%20c)] http:/	\-
+at	0	0	4	\-	
+at	0	4	15	http://b.c(	0:4-15
+at	0	15	17	\-	
+at	0	17	21	https://a.b/%20c	0:17-21,1:0-12
+at	1	0	12	https://a.b/%20c	0:17-21,1:0-12
+at	1	12	21	\-	
+rows
+row	0	https://	\-
+row	1	example.	\-
+at	0	0	8	https://example	0:0-8,1:0-7
+at	1	0	7	https://example	0:0-8,1:0-7
+at	1	7	8	\-	
+rows
+row	0	https:/x^:(	https:/x^
+row	0	https://	https
+row	1	a.b/%20c	\-
+row	1	\uff0c|\u0130stanb	\-
+row	1	ul\u0131[http	\-
+at	0	0	11	\-	
+at	1	0	8	https://a.b/%20c\uff0c	1:0-8,2:0-8,3:0-1
+at	2	0	8	https://a.b/%20c\uff0c	1:0-8,2:0-8,3:0-1
+at	3	0	1	https://a.b/%20c\uff0c	1:0-8,2:0-8,3:0-1
+at	3	1	8	\-	
+at	4	0	8	\-	
+rows
+row	0	\u01c6  i(needle  \u03c9 the	\u01c6  i(needle  \u03c9 the\u0020
+row	0	https://a.b/\u200bc])(https://\u0085 \u039f\u0394\u039f\u03a3 TEST \u1e9e(\ud83d	\-
+at	0	0	18	\-	
+at	1	0	26	https://a.b/\u200bc])(https://\u0085	1:0-26
+at	1	26	40	\-	
+rows
+row	0	\ud801\udc28\u3000TEST\u3000https://a.b/%	\-
+row	1	20c^\u00b5\u03c2(\u03a3  ftp://no.pe	\-
+row	1	(](https://a.b/\u200bc)^	\-
+row	1	https://example.org/wiki/A_(b)))\u3000https:/	\-
+at	0	0	8	\-	
+at	0	8	21	https://a.b/%20c	0:8-21,1:0-3
+at	1	0	3	https://a.b/%20c	0:8-21,1:0-3
+at	1	3	21	\-	
+at	2	0	3	\-	
+at	2	3	17	https://a.b/\u200bc	2:3-17
+at	2	17	19	\-	
+at	3	0	30	https://example.org/wiki/A_(b)	3:0-30
+at	3	30	40	\-	
+rows
+row	0	\u00b5[\u212b \u00b5(\ud83d	\u00b5[\u212b \u00b5(\ud83d\u0020
+row	0	\u01c4(hhttps://ok.io" hhttps://ok.io\ufeff}(wind	\u01c4(hhttps://ok.io" hhttps://ok.io\ufeff}(wind\u0020
+at	0	0	7	\-	
+at	1	0	3	\-	
+at	1	3	16	https://ok.io	1:3-16
+at	1	16	19	\-	
+at	1	19	32	https://ok.io	1:19-32
+at	1	32	39	\-	
+rows
+row	0		\-
+row	0		\-
+row	0	https:/x]] \u4e16\u754c	\-
+row	1	\u0020\ufb00	\-
+row	0	\u01c5[the(	\-
+at	2	0	13	\-	
+at	3	0	2	\-	
+at	4	0	6	\-	
+rows
+row	0	Error:[hhttps	\-
+row	1	://ok.io>[mil	\-
+row	1	l[i[https://e	\-
+at	0	0	8	\-	
+at	0	8	13	https://ok.io	0:8-13,1:0-8
+at	1	0	8	https://ok.io	0:8-13,1:0-8
+at	1	8	13	\-	
+at	2	0	4	\-	
+at	2	4	13	https://e	2:4-13
+rows
+row	0	\ud83d https:	\-
+at	0	0	8	\-	
+rows
+row	0	http://]	\-
+row	1	]). HTTP	\-
+row	1	S://EXAM	\-
+row	1	PLE.com(	\-
+at	0	0	7	http://	0:0-7
+at	0	7	8	\-	
+at	1	0	8	\-	
+at	2	0	8	\-	
+at	3	0	8	\-	
+rows
+row	0		\-
+rows
+row	0	\u00e5[https:/x]](	\-
+row	1	https://a.b/\u200b	\-
+row	1	c[)]windmillh	\-
+at	0	0	13	\-	
+at	1	0	13	https://a.b/\u200bc[)]windmillh	1:0-13,2:0-13
+at	2	0	13	https://a.b/\u200bc[)]windmillh	1:0-13,2:0-13
+rows
+row	0	https://\u4f8b\u3048.jp	\-
+row	1	/\u30d1\u30b9\u0085\u3000needle\u3000$	\-
+row	1	& \u2126[\u039f\u0394\u039f\u03a3\u0020	\-
+row	0	http://\u3000	\-
+row	1	(https:/	\-
+at	0	0	13	https://\u4f8b\u3048.jp/\u30d1\u30b9\u0085	0:0-13,1:0-4
+at	1	0	4	https://\u4f8b\u3048.jp/\u30d1\u30b9\u0085	0:0-13,1:0-4
+at	1	4	13	\-	
+at	2	0	9	\-	
+at	3	0	8	\-	
+at	4	0	8	\-	
+rows
+row	0	\u01c4 .+[]($& http://a.b).(][https://x.y/[1]	\u01c4 .+[]($& http://a.b).(][https://x.y/
+row	1	).(TEST  e\u0301(\u0130stanbul	).(TEST  e\u0301(\u0130stanbul \u0020
+at	0	0	10	\-	
+at	0	10	40	http://a.b).(][https://x.y/[1]).(TEST	0:10-40,1:0-7
+at	1	0	7	http://a.b).(][https://x.y/[1]).(TEST	0:10-40,1:0-7
+at	1	7	20	\-	
+rows
+row	0	file:///x,[\u4f60\u597d[\ude00  \u2126 \u0020	\-
+row	0	the[windmill[http://}[	\-
+row	0	\u0130stanbul[Erro	\-
+row	1	r:  http://:\u3000	\-
+at	0	0	20	\-	
+at	1	0	22	\-	
+at	2	0	13	\-	
+at	3	0	4	\-	
+at	3	4	11	http://	3:4-11
+at	3	11	13	\-	
+rows
+row	0	i	\-
+row	1	needle(	\-
+row	0	\u03c3 https://a.b	\-
+row	1	/%20c[(\ud83d(\u1e9e	/%20c[(\ud83d(\u1e9e\u0020
+row	0		\-
+at	0	0	1	\-	
+at	1	0	7	\-	
+at	2	0	2	\-	
+at	2	2	13	https://a.b/%20c[(\ud83d(\u1e9e	2:2-13,3:0-10
+at	3	0	10	https://a.b/%20c[(\ud83d(\u1e9e	2:2-13,3:0-10
+rows
+row	0	Error:	Error: \u0020
+row	0	SS(\ude00(	\-
+row	0	http://localhost:3000	\-
+row	1	/#a)][http://a.b^(NEE	\-
+row	1	DLE-7\u3000https://a.b/\u00a0c)	DLE-7\u3000https:
+at	0	0	6	\-	
+at	1	0	5	\-	
+at	2	0	21	http://localhost:3000/#a)][http://a.b	2:0-21,3:0-16
+at	3	0	16	http://localhost:3000/#a)][http://a.b	2:0-21,3:0-16
+at	3	16	21	\-	
+at	4	0	6	\-	
+at	4	6	18	https://a.b/	4:6-18
+at	4	18	21	\-	
+rows
+row	0	http://,` 1[HTTPS://EXAMPLE.com)!?	http://,` 1[HTTPS://EXAMPLE.com)!?\u0020
+at	0	0	7	http://	0:0-7
+at	0	7	34	\-	
+rows
+row	0	HTTPS://EXAMP	\-
+at	0	0	13	\-	
+rows
+row	0		\-
+row	0	\u00e5 \u1e9e[httphttp://b.c!?  https://x.y/[1]^'\u0020	\-
+row	1		\u0020
+row	0	\u00e9\u212a[http://a.b/\ud83d\ude00;))(-	\-
+at	1	0	8	\-	
+at	1	8	18	http://b.c	1:8-18
+at	1	18	22	\-	
+at	1	22	37	https://x.y/[1]	1:22-37
+at	1	37	40	\-	
+at	3	0	3	\-	
+at	3	3	21	http://a.b/\ud83d\ude00;))(-	3:3-21
+rows
+row	0	(see[test	(see[test \u0020
+row	0	\ud801\udc28[https://a.b/\u200bc)]^ NEEDLE-7(http://\u3000)]	\-
+row	1	\u0020 \u03c3\u3000\ud83d	\u0020 \u03c3\u3000\ud83d\u0020
+row	0	SS \u1e9e(-\u3000http:/	\-
+at	0	0	9	\-	
+at	1	0	3	\-	
+at	1	3	17	https://a.b/\u200bc	1:3-17
+at	1	17	40	\-	
+at	2	0	5	\-	
+at	3	0	13	\-	
+rows
+row	0	TEST(httphttp://b.c!?	\-
+at	0	0	9	\-	
+at	0	9	19	http://b.c	0:9-19
+at	0	19	21	\-	
+rows
+row	0	\u03a3(http://a.b/\ud83d\ude00\u005c  K	\-
+row	0	ftp://no	\-
+row	1	.pe\ufeff[htt	\-
+row	1	ps://a.b	\-
+at	0	0	2	\-	
+at	0	2	15	http://a.b/\ud83d\ude00	0:2-15
+at	0	15	19	\-	
+at	1	0	8	\-	
+at	2	0	5	\-	
+at	2	5	8	https://a.b	2:5-8,3:0-8
+at	3	0	8	https://a.b	2:5-8,3:0-8
+rows
+row	0		\-
+rows
+row	0	HTTPS://EXAMP	HTTPS://E
+row	1	LE.com^\uff0c\u1e9ehttp	\-
+at	0	0	13	\-	
+at	1	0	13	\-	
+rows
+row	0	ftp://no.pe`|  https:	\-
+row	1	/x`,(	\-
+at	0	0	21	\-	
+at	1	0	5	\-	
+rows
+row	0	https://a.b/\u00a0c(] I[-	https://a.b/\u00a0c(] I[-\u0020
+row	1	https://(][ftp://no.p	\-
+row	1	e\u0085). \u00df \u1e9e[	e
+row	0	file:///x,[\ud83d\ude00[\u1e9e  \u01c5(\u1e9e(	\-
+at	0	0	12	https://a.b/	0:0-12
+at	0	12	20	\-	
+at	1	0	21	https://(][ftp://no.pe\u0085)	1:0-21,2:0-3
+at	2	0	3	https://(][ftp://no.pe\u0085)	1:0-21,2:0-3
+at	2	3	9	\-	
+at	3	0	21	\-	
+rows
+row	0		\-
+rows
+row	0	http://a.b))(\u212a	\-
+row	0	\u039f\u0394\u039f\u03a3 https://a.b/\u200bc|(	\-
+row	1	https://,\u005c  .+[] ftp:	\-
+row	1	//no.pe,  \u03bc	\-
+row	0	\u2126[https://x.y/[1]\u0085(ht	\u2126[https://
+at	0	0	14	http://a.b))(\u212a	0:0-14
+at	1	0	5	\-	
+at	1	5	19	https://a.b/\u200bc	1:5-19
+at	1	19	21	\-	
+at	2	0	8	https://	2:0-8
+at	2	8	21	\-	
+at	3	0	11	\-	
+at	4	0	2	\-	
+at	4	2	21	https://x.y/[1]\u0085(ht	4:2-21
+rows
+row	0	\u00c5\u3000	\-
+at	0	0	2	\-	
+rows
+row	0	\u00df[HTTPS://EXAMPLE.com\u005c  \u03c2  http://a.b,\u0085\u0020	\-
+row	1	NEEDLE-7K NEEDLE-7\u3000K\u3000	NEEDLE-7
+row	0	SS  test	\-
+row	1	(\u01c5 httph	\-
+row	1	ttp://b.	\-
+at	0	0	27	\-	
+at	0	27	39	http://a.b,\u0085	0:27-39
+at	0	39	40	\-	
+at	1	0	21	\-	
+at	2	0	8	\-	
+at	3	0	7	\-	
+at	3	7	8	http://b	3:7-8,4:0-7
+at	4	0	7	http://b	3:7-8,4:0-7
+at	4	7	8	\-	
+rows
+row	0	http://l	\-
+at	0	0	8	http://l	0:0-8
+rows
+row	0		\-
+row	0		\-
+row	0	\u01c6[https:/x)];	\-
+row	1	(\u0131\u3000\ud801\udc00 https:/	\-
+row	1	/a.b/\u00a0c|\u1e9e\u0020	\-
+at	2	0	13	\-	
+at	3	0	6	\-	
+at	3	6	13	https://a.b/	3:6-13,4:0-5
+at	4	0	5	https://a.b/	3:6-13,4:0-5
+at	4	5	10	\-	
+rows
+row	0	I(https:	\-
+row	1	/x).\u3000I h	\-
+row	1	ttps:/x)	\-
+row	1	] .+[](	\-
+at	0	0	8	\-	
+at	1	0	8	\-	
+at	2	0	8	\-	
+at	3	0	7	\-	
+rows
+row	0	needle\u3000istanbul	\-
+row	0	\u03c3\u3000https://a.b	\-
+row	1	/%20c)(	\-
+at	0	0	15	\-	
+at	1	0	2	\-	
+at	1	2	13	https://a.b/%20c)(	1:2-13,2:0-7
+at	2	0	7	https://a.b/%20c)(	1:2-13,2:0-7
+rows
+row	0	httphttp://b.c\u3000 \u03bc https://a.b/\u00a0c...'(htt	\-
+row	1	ps:/x> \u1e9e\u3000	\-
+row	0	\u03c2 SS wind http://))\u3000$& \ud801\udc00(http://\ufeff  ista	\-
+row	1	nbul\u3000	\-
+row	0	istanbul \u03a9(http://\u005c]]	\-
+at	0	0	4	\-	
+at	0	4	14	http://b.c	0:4-14
+at	0	14	18	\-	
+at	0	18	30	https://a.b/	0:18-30
+at	0	30	40	\-	
+at	1	0	9	\-	
+at	2	0	10	\-	
+at	2	10	17	http://	2:10-17
+at	2	17	40	\-	
+at	3	0	5	\-	
+at	4	0	21	\-	
+rows
+row	0	https://\u4f8b\u3048.jp/\u30d1\u30b9``  \u212b	\-
+at	0	0	16	https://\u4f8b\u3048.jp/\u30d1\u30b9	0:0-16
+at	0	16	21	\-	
+rows
+row	0	SS \ude00\u00e9\ud83d\udc68\u200d	\-
+row	1	\ud83d\udc69\u200d\ud83d\udc67  h	\ud83d
+row	1	ttp://a.	ttp:
+at	0	0	8	\-	
+at	1	0	7	\-	
+at	1	7	8	http://a	1:7-8,2:0-7
+at	2	0	7	http://a	1:7-8,2:0-7
+at	2	7	8	\-	
+rows
+row	0		\-
+row	0	\u00b5 \u03a3(https://a	\-
+row	1	.b/\u00a0c>\ufeff\u3000	\-
+row	0	SS http://\uff0c).[\u0131\u3000httphttp://b.c)\u005c[ftp://n	\-
+row	1	o.pe>\u3000\u01c4(https://\u4f8b\u3048.jp/\u30d1\u30b9^ \u0020	\-
+at	1	0	4	\-	
+at	1	4	13	https://a.b/	1:4-13,2:0-3
+at	2	0	3	https://a.b/	1:4-13,2:0-3
+at	2	3	8	\-	
+at	3	0	3	\-	
+at	3	3	15	http://\uff0c).[\u0131	3:3-15
+at	3	15	20	\-	
+at	3	20	30	http://b.c	3:20-30
+at	3	30	40	\-	
+at	4	0	8	\-	
+at	4	8	24	https://\u4f8b\u3048.jp/\u30d1\u30b9	4:8-24
+at	4	24	27	\-	
+rows
+row	0	the\u3000http://[) \u01c4(needl	\-
+row	1	e	\-
+row	0	\u0131(k\u3000\u0131[\ud801\udc28	\u0131
+row	0	k\u3000- mill\u3000\u4e16\u754c\u3000	\-
+at	0	0	4	\-	
+at	0	4	12	http://[	0:4-12
+at	0	12	21	\-	
+at	1	0	1	\-	
+at	2	0	8	\-	
+at	3	0	12	\-	
+rows
+row	0	\u03a9 (see h	\-
+row	1	ttps:/x!	ttps:/
+row	1	? \u039f\u0394\u039f\u03a3[\u0131	\-
+at	0	0	8	\-	
+at	1	0	8	\-	
+at	2	0	8	\-	
+rows
+row	0	\ud801\udc00  \u00c5	\ud801\udc00  \u00c5\u0020
+row	0	\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67[https://a.b/\u00a0c,^(k\u3000Error: \ufb00	\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67[https://a.b/\u00a0c,^(k\u3000Error: \ufb00\u0020
+row	0	- e\u0301(e\u0301(	\-
+row	0	\u2126needle[\u01c4[tes	\-
+row	1	t  http://a.b	\-
+at	0	0	5	\-	
+at	1	0	9	\-	
+at	1	9	21	https://a.b/	1:9-21
+at	1	21	36	\-	
+at	2	0	8	\-	
+at	3	0	13	\-	
+at	4	0	3	\-	
+at	4	3	13	http://a.b	4:3-13
+rows
+row	0	\ude00	
+row	0	\u00c5	\u00c5 \u0020
+at	0	0	1	\-	
+at	1	0	1	\-	
+rows
+row	0	| https://a.b/\u00a0c).(https://a.b/\u200bc;\u3000	\-
+row	0	file:///x. e\u0301\u0130stanbul	\-
+row	1	\u0020\u01c5	\u0020\u01c5\u0020
+row	0	\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\ufb00  \u039f\u0394\u039f\u03a3 https://a.b/\u00a0c!?(windmil	\-
+row	1	l\u3000file:///x)\u3000	\-
+at	0	0	2	\-	
+at	0	2	14	https://a.b/	0:2-14
+at	0	14	19	\-	
+at	0	19	33	https://a.b/\u200bc	0:19-33
+at	0	33	35	\-	
+at	1	0	21	\-	
+at	2	0	2	\-	
+at	3	0	16	\-	
+at	3	16	28	https://a.b/	3:16-28
+at	3	28	40	\-	
+at	4	0	13	\-	
+rows
+row	0	\ude00 \ufb00(\u01c4\u0020	\-
+at	0	0	6	\-	
+rows
+row	0	K(\u03a3[\u4e16\u754c[	\-
+row	0	\u2126\u01c4(k\u0020	\-
+row	0	\ufb00HTTPS://EXAM	\-
+row	1	PLE.com'!? ft	\-
+at	0	0	7	\-	
+at	1	0	5	\-	
+at	2	0	13	\-	
+at	3	0	13	\-	
+rows
+row	0	k e\u0301 \ud801\udc28\u3000	k e\u0301
+row	1	https://	\-
+at	0	0	8	\-	
+at	1	0	8	\-	
+rows
+row	0	http://(](see	\-
+row	1	(1[NEEDLE-7\u3000h	\-
+row	1	ttp://a.b...]	\-
+row	1	\u0020wind  hhttps	\-
+at	0	0	13	http://(](see(1[NEEDLE-7	0:0-13,1:0-11
+at	1	0	11	http://(](see(1[NEEDLE-7	0:0-13,1:0-11
+at	1	11	12	\-	
+at	1	12	13	http://a.b	1:12-13,2:0-9
+at	2	0	9	http://a.b	1:12-13,2:0-9
+at	2	9	13	\-	
+at	3	0	13	\-	
+rows
+row	0	ftp://no.pe).\u3000e\u0301\u3000wind	ftp
+row	1	mill\u3000	\-
+row	0	e\u0301 \u212a[\ufb00[http:/	\-
+at	0	0	21	\-	
+at	1	0	5	\-	
+at	2	0	13	\-	
+rows
+row	0	http://.\u3000\u212b https://example.com/path?x=1[	\-
+at	0	0	7	http://	0:0-7
+at	0	7	11	\-	
+at	0	11	40	https://example.com/path?x=1[	0:11-40
+rows
+row	0	http://a.b/\ud83d\ude00;\u3000https:	\-
+row	1	//\u4f8b\u3048.jp/\u30d1\u30b9:(https://\uff0c	\-
+row	1	\u0020 https://example.com	\-
+row	1	/path?x=1(]	\-
+row	0	http://localhost:3000/#a.).(\u1e9e  \u1e9ei[	\-
+at	0	0	13	http://a.b/\ud83d\ude00	0:0-13
+at	0	13	15	\-	
+at	0	15	21	https://\u4f8b\u3048.jp/\u30d1\u30b9:(https://\uff0c	0:15-21,1:0-21
+at	1	0	21	https://\u4f8b\u3048.jp/\u30d1\u30b9:(https://\uff0c	0:15-21,1:0-21
+at	2	0	2	\-	
+at	2	2	21	https://example.com/path?x=1(	2:2-21,3:0-10
+at	3	0	10	https://example.com/path?x=1(	2:2-21,3:0-10
+at	3	10	11	\-	
+at	4	0	29	http://localhost:3000/#a.).(\u1e9e	4:0-29
+at	4	29	34	\-	
+rows
+row	0	\u03a9(https://x.y	\-
+row	1	/[1]....\u03a9 \u00df\u0020	\-
+row	0	https://\u4f8b\u3048.jp	https://\u4f8b\u3048.
+row	1	/\u30d1\u30b9(\u3000Error:[$	\-
+row	1	&(\u212b\u3000	\-
+at	0	0	2	\-	
+at	0	2	13	https://x.y/[1]....\u03a9	0:2-13,1:0-9
+at	1	0	9	https://x.y/[1]....\u03a9	0:2-13,1:0-9
+at	1	9	12	\-	
+at	2	0	13	https://\u4f8b\u3048.jp/\u30d1\u30b9(	2:0-13,3:0-4
+at	3	0	4	https://\u4f8b\u3048.jp/\u30d1\u30b9(	2:0-13,3:0-4
+at	3	4	13	\-	
+at	4	0	4	\-	
+rows
+row	0	(see(\u00b5(file:///x:(\u00b5https://example.org/w	\-
+row	1	iki/A_(b)!?.(\u00df \u039f\u0394\u039f\u03a3\u3000istanbul[	\-
+at	0	0	19	\-	
+at	0	19	40	https://example.org/wiki/A_(b)!?.(\u00df	0:19-40,1:0-14
+at	1	0	14	https://example.org/wiki/A_(b)!?.(\u00df	0:19-40,1:0-14
+at	1	14	29	\-	
+rows
+row	0	\u03bc(\u4e16\u754c[https://example.com/path?x=1[)))\u3000\u00e5	\-
+row	0		\-
+row	0	I\u3000http:/	\-
+row	1	/a.b/\ud83d\ude00[	\-
+row	1	\u0020http://	\-
+at	0	0	5	\-	
+at	0	5	34	https://example.com/path?x=1[	0:5-34
+at	0	34	39	\-	
+at	2	0	2	\-	
+at	2	2	8	http://a.b/\ud83d\ude00[	2:2-8,3:0-8
+at	3	0	8	http://a.b/\ud83d\ude00[	2:2-8,3:0-8
+at	4	0	8	\-	
+osc	0,0,1,1,0,0,0,0,7,7,7,7	8	8	12
+osc	7,7,7,1,1,1,0,0,0,7,7,7	11	9	12
+osc	0,1,2,2,2,0,0,2,0,0,0,7,7,7,7	12	11	15
+osc	2,2,2,2,0,0,1,1,2,2,2,2,2,2,2	7	6	8
+osc	7,7,7,7,7,0,0,0,0,1,1,1	2	0	5
+osc	1,1,1,1,1,1,2,0,0,0,1,1,1	11	10	13
+osc	7,7,7,0,0,0,0,0,0,1,7,7,7	11	10	13
+osc	1,0,2,2,2,7,7,7,7,7,7,7	10	5	12
+osc	7,7,0,0,0,0,0,7,7,7,2,2	11	10	12
+osc	7,2,1,1,1,1,1,1,1,7,7,7	0	0	1
+osc	7,7,1,7,7,7,0,1,7,7,0,0,0	8	8	10
+osc	7,0,0,0,0,0,1,7,7,0,0,0	8	7	9
+osc	0,0,0,0,2,2,2,2,2,2,2,0	6	4	11
+osc	7,7,0,0,0,0,0,0,0,0,0,7,7	11	11	13
+osc	0,0,0,7,7,7,7,7,2,2,2,2,2,2	4	3	8
+osc	2,7,7,7,7,2,2,2,1,1,1,1	7	5	8
+osc	7,7,7,1,1,1,1,0,0,0,0,2,2,2	11	11	14
+osc	0,0,0,0,2,2,2,2,2,2,2,2	6	4	12
+osc	7,7,7,7,7,2,2,7,7,7,2,0,0,0	2	0	5
+osc	7,7,7,0,0,0,7,7,7,7,7,7,7	10	6	13
+osc	1,1,7,7,7,7,7,7,7,0,0,0,0	5	2	9
+osc	0,0,0,0,0,0,0,2,2,2,1,1	7	7	10
+osc	1,1,1,1,0,0,0,0,1,0,2,0,0	0	0	4
+osc	1,7,7,1,1,1,1,1,0,0,7,7,7	7	3	8
+osc	2,2,2,2,2,2,2,0,0,2,2,2	11	9	12
+osc	1,1,1,1,7,7,7,7,7,7,1,2,2,2,2	0	0	4
+osc	1,1,1,1,0,1,1,1,7,7,7,7	3	0	4
+osc	7,7,7,7,0,0,1,1,0,7,7,7,7	9	9	13
+osc	1,1,1,1,1,1,1,1,0,0,0,0	2	0	8
+osc	1,1,0,0,0,0,1,1,1,1,7,7	1	0	2
+osc	7,7,1,1,1,1,1,2,2,2,0,0,0	9	7	10
+osc	7,7,7,7,7,7,0,0,0,0,0,0,0,0	1	0	6
+osc	7,7,7,1,1,2,2,2,2,2,2,1,1	8	5	11
+osc	2,2,2,2,0,2,2,0,0,7,0,0,0	6	5	7
+osc	7,7,7,7,0,0,0,2,2,2,2,2	3	0	4
+osc	1,1,0,0,0,0,2,2,2,2,2,2	1	0	2
+osc	0,0,2,1,1,2,2,2,2,7,7,7,7	5	5	9
+osc	1,1,1,1,2,2,2,2,2,2,2,2	11	4	12
+osc	1,1,1,1,2,2,2,2,0,0,2,2	2	0	4
+osc	0,0,1,1,7,7,7,7,7,7,2,2,2	4	4	10
+osc	0,0,0,0,0,0,1,1,1,1,1,1,1,1	8	6	14
+osc	7,7,7,2,2,1,0,0,0,0,0,7,7,7	4	3	5
+osc	1,1,2,2,2,7,7,7,7,7,7,7,7,7	13	5	14
+osc	2,2,2,2,1,1,0,0,0,2,2,2	10	9	12

@@ -1,0 +1,181 @@
+import XCTest
+@_spi(Inspection) @testable import TerminalSurface
+
+/// 程序的输出怎么变成画面上的行
+final class OutputTests: XCTestCase {
+    /// 回滚区满了之后旧行不断被挤掉，行和缓冲区不能错位，有重复的行（空行）也一样
+    func testRowsMatchTheBufferWhenScrollbackIsFull() {
+        let stage = Stage()
+        stage.write((0..<800).map { "u\($0)\r\n\r\n" }.joined())
+        XCTAssertEqual(stage.allLines, bufferLines(of: stage))
+        for batch in 0..<6 {
+            stage.write("x\(batch)\r\n\r\ny\(batch)\r\n")
+            XCTAssertEqual(stage.allLines, bufferLines(of: stage))
+        }
+    }
+
+    /// 一帧里来了成千上万行，只先排看得见的，剩下的空下来再补
+    func testHugeOutputIsCompletedLater() {
+        let stage = Stage()
+        stage.write((0..<5000).map { "line \($0)\r\n" }.joined())
+        XCTAssertEqual(stage.allLines, bufferLines(of: stage))
+        XCTAssertFalse(stage.hasStalePixels)
+    }
+
+    func testEmptyScreenAfterReset() {
+        let stage = Stage()
+        stage.write("\u{1B}[41mred\u{1B}[6 q\r\nmore\u{1B}c")
+        XCTAssertEqual(stage.visibleLines.filter { !$0.isEmpty }, [])
+        XCTAssertEqual(stage.cursorX, 0)
+    }
+
+    // MARK: 同步输出（DEC 2026）
+
+    func testFrameIsHeldUntilSynchronizedOutputEnds() {
+        let stage = Stage()
+        stage.write("BASE")
+        stage.write("\u{1B}[?2026h\u{1B}[2J\u{1B}[HHELD")
+        XCTAssertEqual(stage.visibleLines.first, "BASE")
+        stage.write("\u{1B}[?2026l")
+        XCTAssertEqual(stage.visibleLines.first, "HELD")
+    }
+
+    func testSynchronizedOutputTimesOut() {
+        let stage = Stage()
+        stage.write("\u{1B}[?2026h\u{1B}[HNEVER CLOSED")
+        XCTAssertNotEqual(stage.visibleLines.first, "NEVER CLOSED")
+        stage.wait(1.1)
+        XCTAssertEqual(stage.visibleLines.first, "NEVER CLOSED")
+    }
+
+    // MARK: 光标
+
+    func testCursorFollowsNaturalTextWidth() throws {
+        let stage = Stage()
+        stage.write("ab中文")
+        let row = try XCTUnwrap(stage.inspector.cursorRow), text = try XCTUnwrap(row.box.boundingRect(0..<4))
+        XCTAssertFalse(row.box.content.isAnchored)
+        XCTAssertEqual(try XCTUnwrap(stage.cursorX), text.maxX, accuracy: 0.5)
+    }
+
+    func testCursorSitsOnTheGridInBoxDrawing() throws {
+        let stage = Stage()
+        stage.write("│ abc │\u{1B}[1;7H")
+        XCTAssertEqual(try XCTUnwrap(stage.cursorX), 6 * stage.inspector.metrics.columnWidth, accuracy: 0.05)
+    }
+
+    /// 光标盖住的字要用背景色重画一遍。字比光标窄时一次盖住好几个
+    func testBlockCursorRedrawsTheTextUnderIt() throws {
+        let stage = Stage()
+        func text() throws -> String { String(decoding: try XCTUnwrap(stage.inspector.cursorRow).box.cursorText, as: UTF16.self) }
+        stage.write("hello\u{1B}[3D")
+        XCTAssertEqual(try text(), "llo")
+        stage.write("\u{1B}[6 q")
+        XCTAssertEqual(try text(), "", "竖线光标不盖着字")
+        stage.write("\u{1B}[0 q\u{1B}[2K\r\u{1B}[8mhid\u{1B}[0m\u{1B}[2D")
+        XCTAssertEqual(try text(), "", "隐藏的文字不能露出来")
+        stage.write("\u{1B}[2K\r中文\u{1B}[1;2H")
+        XCTAssertEqual(try text(), "中", "停在宽字的后半格，也从这个字开始画")
+        XCTAssertEqual(stage.cursorX, 0)
+    }
+
+    func testHiddenCursor() {
+        let stage = Stage()
+        stage.write("\u{1B}[?25l")
+        XCTAssertNil(stage.cursorX)
+        stage.write("\u{1B}[?25h")
+        XCTAssertNotNil(stage.cursorX)
+    }
+
+    /// 翻着历史时来了一大批输出：远处的行先欠着，光标那一行不能欠，不然滚回来看不见光标
+    func testCursorSurvivesHugeOutputWhileReadingHistory() {
+        let stage = Stage()
+        stage.write((0..<200).map { "old \($0)\r\n" }.joined())
+        stage.inspector.scroll(to: 100)
+        stage.settle()
+        stage.write((0..<2000).map { "\($0)\r\n" }.joined() + ">>> ")
+        stage.inspector.scrollToBottom()
+        stage.settle()
+        XCTAssertGreaterThan(stage.cursorX ?? 0, 0)
+    }
+
+    // MARK: 全屏程序
+
+    /// 备用屏里比窗口宽的行：超得不多收字距，超得多缩字号，总之不能被裁掉
+    func testWideRowsAreFittedInAlternateScreen() throws {
+        let stage = Stage()
+        let cols = stage.surface.terminal.cols
+        stage.write("\u{1B}[?1049h" + String(repeating: "W", count: cols) + "\r\nshort")
+        let rows = stage.inspector.rows(margin: 0)
+        let text = try XCTUnwrap(rows[0].box.boundingRect(0..<cols))
+        XCTAssertLessThanOrEqual(text.maxX, rows[0].frame.width + 0.5)
+        XCTAssertEqual(rows[0].frame.height, rows[1].frame.height)
+    }
+
+    /// 普通屏上同样的行照常折行
+    func testWideRowsWrapInNormalScreen() {
+        let stage = Stage()
+        stage.write(String(repeating: "W", count: stage.surface.terminal.cols) + "\r\nshort")
+        let rows = stage.inspector.rows(margin: 0)
+        XCTAssertGreaterThan(rows[0].frame.height, rows[1].frame.height * 1.5)
+    }
+
+    func testPaddingTakesTheColorOfAFullScreenProgram() {
+        let stage = Stage()
+        stage.write("\u{1B}[?1049h\u{1B}[44m\u{1B}[2J")
+        XCTAssertTrue(stage.inspector.isPaddingExtended)
+        stage.write("\u{1B}[0m\u{1B}[?1049l")
+        XCTAssertFalse(stage.inspector.isPaddingExtended)
+    }
+
+    // MARK: 标题和响铃
+
+    func testTitle() {
+        let stage = Stage()
+        stage.write("\u{1B}]0;my title \u{01}here\u{07}")
+        XCTAssertEqual(stage.titles.last, "my title here")
+        stage.write("\u{1B}]2;\u{07}")
+        XCTAssertEqual(stage.titles.last, "S-term")
+    }
+
+    func testBell() {
+        let stage = Stage()
+        stage.write("a\u{07}b\u{07}")
+        XCTAssertEqual(stage.bellCount, 2)
+    }
+
+    // MARK: 问答
+
+    func testQueriesAreAnswered() {
+        let stage = Stage()
+        let replies = [
+            "\u{1B}[6n": "\u{1B}[1;1R",
+            "\u{1B}[c": "\u{1B}[?1;2c",
+            "\u{1B}]10;?\u{07}": "\u{1B}]10;rgb:0000/0000/0000\u{1B}\\",
+            "\u{1B}]11;?\u{07}": "\u{1B}]11;rgb:ffff/ffff/ffff\u{1B}\\",
+            "\u{1B}]4;1;?\u{07}": "\u{1B}]4;1;rgb:ffff/0000/0000\u{1B}\\",
+            "\u{1B}[>0q": "\u{1B}P>|S-term(1.0)\u{1B}\\"
+        ]
+        for (query, reply) in replies {
+            stage.write(query)
+            XCTAssertEqual(stage.takeSent(), reply)
+        }
+    }
+
+    func testFocusIsReported() {
+        let stage = Stage()
+        stage.write("\u{1B}[?1004h")
+        stage.surface.setFocused(false)
+        stage.surface.setFocused(true)
+        XCTAssertEqual(stage.takeSent(), "\u{1B}[O\u{1B}[I")
+    }
+
+    // MARK: 工具
+
+    private func bufferLines(of stage: Stage) -> [String] {
+        let buffer = stage.surface.terminal.buffer.active
+        return (0..<buffer.length).map { index in
+            String(decoding: buffer.getLine(index)?.translateToString(trimRight: true) ?? [], as: UTF16.self)
+        }
+    }
+}

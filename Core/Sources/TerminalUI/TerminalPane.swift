@@ -1,0 +1,107 @@
+import AppKit
+import AppShell
+import InputLogic
+import TerminalHost
+import TerminalSurface
+
+/// 一个窗口里的终端：把配置、画面、视图和 shell 接在一起。
+@MainActor
+public final class TerminalPane: TerminalContent {
+    private weak var window: TerminalWindowHost?
+    private let surface: TerminalSurface
+    private let terminalView: TerminalView
+    private let shell: ShellSession
+
+    public var view: NSView { terminalView }
+
+    /// fontsDirectory：随包字体和 fonts.json 所在的目录
+    public init(window: TerminalWindowHost, fontsDirectory: URL, appVersion: String) {
+        self.window = window
+        let settings = SettingsStore().load()
+        // 尺寸先随便给一个，视图放进窗口时会按实际大小重排
+        surface = TerminalSurface(settings: settings, fontsDirectory: fontsDirectory, width: 800, height: 600,
+                                  devicePixelRatio: Double(NSScreen.main?.backingScaleFactor ?? 2), host: nil, loadImage: BackgroundPicture.load)
+        terminalView = TerminalView(surface: surface, frame: NSRect(x: 0, y: 0, width: 800, height: 600))
+        shell = ShellSession(appVersion: appVersion)
+
+        surface.host = self
+        terminalView.showContextMenu = { [weak window] in window?.showContextMenu() }
+        shell.onOutput = { [weak self] output in output.withUnsafeBufferPointer { self?.surface.feed($0) } }
+        shell.onClose = { [weak window] in window?.closeWindow() }
+    }
+
+    public func start() {
+        shell.start(columns: surface.terminal.cols, rows: surface.terminal.rows)
+    }
+
+    public func perform(_ command: AppCommand) {
+        surface.perform(TerminalSurface.Command(command))
+    }
+
+    public func close() {
+        shell.end()
+        terminalView.shutDown()
+    }
+}
+
+extension TerminalPane: @preconcurrency TerminalSurfaceHost {
+    public func surface(_ surface: TerminalSurface, send text: [UInt16], fromUser: Bool) {
+        send(.text(text), fromUser: fromUser)
+    }
+
+    public func surface(_ surface: TerminalSurface, sendLegacyMouse report: [UInt16]) {
+        send(.legacyMouse(report), fromUser: false)
+    }
+
+    private func send(_ input: PTYInput, fromUser: Bool) {
+        if let bytes = input.bytes { shell.send(bytes, fromUser: fromUser) }
+    }
+
+    public func surface(_ surface: TerminalSurface, resizePTYTo cols: Int, rows: Int) {
+        guard let size = PTYSize.clamped(columns: Double(cols), rows: Double(rows)) else { return }
+        shell.resize(columns: size.columns, rows: size.rows)
+    }
+
+    public func surfaceNeedsFrame(_ surface: TerminalSurface) { terminalView.requestFrame() }
+    public func surface(_ surface: TerminalSurface, setTitle title: String) { window?.setTitle(title) }
+    public func surface(_ surface: TerminalSurface, openLink url: String) { window?.openExternal(url) }
+    public func surface(_ surface: TerminalSurface, setPointer pointer: TerminalSurface.Pointer) { terminalView.setPointer(pointer) }
+    public func surfaceRingBell(_ surface: TerminalSurface) { window?.ringBell() }
+
+    public func surfaceReadClipboard(_ surface: TerminalSurface) -> String? {
+        NSPasteboard.general.string(forType: .string)
+    }
+
+    public func surface(_ surface: TerminalSurface, writeClipboard text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+    }
+
+    public func surfaceTextInputChanged(_ surface: TerminalSurface) {
+        terminalView.inputContext?.invalidateCharacterCoordinates()
+        terminalView.announceFindField()
+    }
+
+    public func surfaceFinishedComposition(_ surface: TerminalSurface) { terminalView.keys.compositionFinished() }
+
+    public func surface(_ surface: TerminalSurface, dragOut text: String, image: CGImage, frame: CGRect) {
+        terminalView.dragOut(text, image: image, frame: frame)
+    }
+}
+
+private extension TerminalSurface.Command {
+    init(_ command: AppCommand) {
+        switch command {
+        case .copy: self = .copy
+        case .paste: self = .paste
+        case .selectAll: self = .selectAll
+        case .find: self = .find
+        case .findNext: self = .findNext
+        case .findPrevious: self = .findPrevious
+        case .clear: self = .clear
+        case .increaseFontSize: self = .fontBigger
+        case .decreaseFontSize: self = .fontSmaller
+        case .resetFontSize: self = .fontReset
+        }
+    }
+}

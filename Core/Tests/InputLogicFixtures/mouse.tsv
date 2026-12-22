@@ -1,0 +1,7358 @@
+reset
+sgr	1
+down	vt200	0	4	2	0	1	1	text	\u001b[<0;5;3M
+up	vt200	0	4	2	1	1	text	\u001b[<0;5;3m
+down	vt200	0	10	4	2	1	1	text	\u001b[<2;11;5M
+up	vt200	0	10	4	1	1	text	\u001b[<2;11;5m
+down	vt200	1	4	2	0	0	0		
+up	vt200	1	4	2	0	0		
+wheel	vt200	0	6	5	0	0	0	40	33	1	1	text	\u001b[<65;7;6M
+reset
+sgr	1
+down	drag	0	2	3	0	1	1	text	\u001b[<0;3;4M
+move	drag	0	6	3	1	0	1	text	\u001b[<32;7;4M
+up	drag	0	6	3	1	1	text	\u001b[<0;7;4m
+move	drag	0	7	3	1	0	0		
+reset
+down	vt200	0	0	2	0	1	1	legacy	\u001b[M !#
+up	vt200	0	0	2	1	1	legacy	\u001b[M#!#
+reset
+wheel	none	0	0	0	0	1	0	66	33	1	1	text	\u001b[B\u001b[B
+wheel	none	0	0	0	0	1	0	-33	33	1	1	text	\u001b[A
+reset
+down	vt200	0	95	0	0	1	1	legacy	\u001b[M \u0080!
+reset
+sgr	0
+down	none	0	0	0	0	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	0
+down	none	0	94	1	0	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	0
+down	none	0	222	222	0	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	0
+down	none	0	223	0	0	0	0		
+move	none	0	222	0	1	0	0		
+up	none	0	223	0	0	0		
+reset
+sgr	0
+down	none	0	0	223	0	0	0		
+move	none	0	1	223	1	0	0		
+up	none	0	0	223	0	0		
+reset
+sgr	0
+down	none	0	0	0	1	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	0
+down	none	0	94	1	1	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	0
+down	none	0	222	222	1	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	0
+down	none	0	0	0	2	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	0
+down	none	0	94	1	2	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	0
+down	none	0	222	222	2	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	0
+down	none	0	0	0	3	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	0
+down	none	0	94	1	3	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	0
+down	none	0	222	222	3	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	0
+down	none	0	0	0	4	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	0
+down	none	0	94	1	4	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	0
+down	none	0	222	222	4	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	0
+down	none	1	0	0	0	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	0
+down	none	1	94	1	0	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	0
+down	none	1	222	222	0	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	0
+down	none	1	223	0	0	0	0		
+move	none	1	222	0	1	0	0		
+up	none	1	223	0	0	0		
+reset
+sgr	0
+down	none	1	0	223	0	0	0		
+move	none	1	1	223	1	0	0		
+up	none	1	0	223	0	0		
+reset
+sgr	0
+down	none	1	0	0	1	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	0
+down	none	1	94	1	1	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	0
+down	none	1	222	222	1	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	0
+down	none	1	0	0	2	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	0
+down	none	1	94	1	2	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	0
+down	none	1	222	222	2	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	0
+down	none	1	0	0	3	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	0
+down	none	1	94	1	3	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	0
+down	none	1	222	222	3	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	0
+down	none	1	0	0	4	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	0
+down	none	1	94	1	4	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	0
+down	none	1	222	222	4	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	0
+down	none	2	0	0	0	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	0
+down	none	2	94	1	0	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	0
+down	none	2	222	222	0	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	0
+down	none	2	223	0	0	0	0		
+move	none	2	222	0	1	0	0		
+up	none	2	223	0	0	0		
+reset
+sgr	0
+down	none	2	0	223	0	0	0		
+move	none	2	1	223	1	0	0		
+up	none	2	0	223	0	0		
+reset
+sgr	0
+down	none	2	0	0	1	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	0
+down	none	2	94	1	1	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	0
+down	none	2	222	222	1	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	0
+down	none	2	0	0	2	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	0
+down	none	2	94	1	2	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	0
+down	none	2	222	222	2	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	0
+down	none	2	0	0	3	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	0
+down	none	2	94	1	3	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	0
+down	none	2	222	222	3	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	0
+down	none	2	0	0	4	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	0
+down	none	2	94	1	4	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	0
+down	none	2	222	222	4	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	0
+down	none	3	0	0	0	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	0
+down	none	3	94	1	0	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	0
+down	none	3	222	222	0	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	0
+down	none	3	223	0	0	0	0		
+move	none	3	222	0	1	0	0		
+up	none	3	223	0	0	0		
+reset
+sgr	0
+down	none	3	0	223	0	0	0		
+move	none	3	1	223	1	0	0		
+up	none	3	0	223	0	0		
+reset
+sgr	0
+down	none	3	0	0	1	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	0
+down	none	3	94	1	1	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	0
+down	none	3	222	222	1	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	0
+down	none	3	0	0	2	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	0
+down	none	3	94	1	2	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	0
+down	none	3	222	222	2	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	0
+down	none	3	0	0	3	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	0
+down	none	3	94	1	3	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	0
+down	none	3	222	222	3	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	0
+down	none	3	0	0	4	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	0
+down	none	3	94	1	4	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	0
+down	none	3	222	222	4	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	0
+down	none	4	0	0	0	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	0
+down	none	4	94	1	0	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	0
+down	none	4	222	222	0	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	0
+down	none	4	223	0	0	0	0		
+move	none	4	222	0	1	0	0		
+up	none	4	223	0	0	0		
+reset
+sgr	0
+down	none	4	0	223	0	0	0		
+move	none	4	1	223	1	0	0		
+up	none	4	0	223	0	0		
+reset
+sgr	0
+down	none	4	0	0	1	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	0
+down	none	4	94	1	1	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	0
+down	none	4	222	222	1	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	0
+down	none	4	0	0	2	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	0
+down	none	4	94	1	2	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	0
+down	none	4	222	222	2	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	0
+down	none	4	0	0	3	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	0
+down	none	4	94	1	3	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	0
+down	none	4	222	222	3	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	0
+down	none	4	0	0	4	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	0
+down	none	4	94	1	4	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	0
+down	none	4	222	222	4	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	0
+down	none	5	0	0	0	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	0
+down	none	5	94	1	0	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	0
+down	none	5	222	222	0	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	0
+down	none	5	223	0	0	0	0		
+move	none	5	222	0	1	0	0		
+up	none	5	223	0	0	0		
+reset
+sgr	0
+down	none	5	0	223	0	0	0		
+move	none	5	1	223	1	0	0		
+up	none	5	0	223	0	0		
+reset
+sgr	0
+down	none	5	0	0	1	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	0
+down	none	5	94	1	1	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	0
+down	none	5	222	222	1	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	0
+down	none	5	0	0	2	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	0
+down	none	5	94	1	2	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	0
+down	none	5	222	222	2	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	0
+down	none	5	0	0	3	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	0
+down	none	5	94	1	3	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	0
+down	none	5	222	222	3	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	0
+down	none	5	0	0	4	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	0
+down	none	5	94	1	4	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	0
+down	none	5	222	222	4	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	0
+down	none	6	0	0	0	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	0
+down	none	6	94	1	0	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	0
+down	none	6	222	222	0	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	0
+down	none	6	223	0	0	0	0		
+move	none	6	222	0	1	0	0		
+up	none	6	223	0	0	0		
+reset
+sgr	0
+down	none	6	0	223	0	0	0		
+move	none	6	1	223	1	0	0		
+up	none	6	0	223	0	0		
+reset
+sgr	0
+down	none	6	0	0	1	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	0
+down	none	6	94	1	1	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	0
+down	none	6	222	222	1	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	0
+down	none	6	0	0	2	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	0
+down	none	6	94	1	2	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	0
+down	none	6	222	222	2	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	0
+down	none	6	0	0	3	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	0
+down	none	6	94	1	3	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	0
+down	none	6	222	222	3	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	0
+down	none	6	0	0	4	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	0
+down	none	6	94	1	4	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	0
+down	none	6	222	222	4	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	0
+down	none	7	0	0	0	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	0
+down	none	7	94	1	0	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	0
+down	none	7	222	222	0	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	0
+down	none	7	223	0	0	0	0		
+move	none	7	222	0	1	0	0		
+up	none	7	223	0	0	0		
+reset
+sgr	0
+down	none	7	0	223	0	0	0		
+move	none	7	1	223	1	0	0		
+up	none	7	0	223	0	0		
+reset
+sgr	0
+down	none	7	0	0	1	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	0
+down	none	7	94	1	1	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	0
+down	none	7	222	222	1	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	0
+down	none	7	0	0	2	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	0
+down	none	7	94	1	2	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	0
+down	none	7	222	222	2	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	0
+down	none	7	0	0	3	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	0
+down	none	7	94	1	3	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	0
+down	none	7	222	222	3	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	0
+down	none	7	0	0	4	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	0
+down	none	7	94	1	4	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	0
+down	none	7	222	222	4	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	0
+down	x10	0	0	0	0	1	1	legacy	\u001b[M !!
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	0
+down	x10	0	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	0
+down	x10	0	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	0
+down	x10	0	223	0	0	1	0		
+move	x10	0	222	0	1	0	0		
+up	x10	0	223	0	0	0		
+reset
+sgr	0
+down	x10	0	0	223	0	1	0		
+move	x10	0	1	223	1	0	0		
+up	x10	0	0	223	0	0		
+reset
+sgr	0
+down	x10	0	0	0	1	1	1	legacy	\u001b[M!!!
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	0
+down	x10	0	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	0
+down	x10	0	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	0
+down	x10	0	0	0	2	1	1	legacy	\u001b[M"!!
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	0
+down	x10	0	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	0
+down	x10	0	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	0
+down	x10	0	0	0	3	1	1	legacy	\u001b[M !!
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	0
+down	x10	0	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	0
+down	x10	0	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	0
+down	x10	0	0	0	4	1	1	legacy	\u001b[M !!
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	0
+down	x10	0	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	0
+down	x10	0	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	0
+down	x10	1	0	0	0	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	0
+down	x10	1	94	1	0	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	0
+down	x10	1	222	222	0	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	0
+down	x10	1	223	0	0	0	0		
+move	x10	1	222	0	1	0	0		
+up	x10	1	223	0	0	0		
+reset
+sgr	0
+down	x10	1	0	223	0	0	0		
+move	x10	1	1	223	1	0	0		
+up	x10	1	0	223	0	0		
+reset
+sgr	0
+down	x10	1	0	0	1	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	0
+down	x10	1	94	1	1	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	0
+down	x10	1	222	222	1	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	0
+down	x10	1	0	0	2	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	0
+down	x10	1	94	1	2	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	0
+down	x10	1	222	222	2	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	0
+down	x10	1	0	0	3	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	0
+down	x10	1	94	1	3	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	0
+down	x10	1	222	222	3	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	0
+down	x10	1	0	0	4	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	0
+down	x10	1	94	1	4	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	0
+down	x10	1	222	222	4	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	0
+down	x10	2	0	0	0	1	1	legacy	\u001b[M !!
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	0
+down	x10	2	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	0
+down	x10	2	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	0
+down	x10	2	223	0	0	1	0		
+move	x10	2	222	0	1	0	0		
+up	x10	2	223	0	0	0		
+reset
+sgr	0
+down	x10	2	0	223	0	1	0		
+move	x10	2	1	223	1	0	0		
+up	x10	2	0	223	0	0		
+reset
+sgr	0
+down	x10	2	0	0	1	1	1	legacy	\u001b[M!!!
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	0
+down	x10	2	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	0
+down	x10	2	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	0
+down	x10	2	0	0	2	1	1	legacy	\u001b[M"!!
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	0
+down	x10	2	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	0
+down	x10	2	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	0
+down	x10	2	0	0	3	1	1	legacy	\u001b[M !!
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	0
+down	x10	2	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	0
+down	x10	2	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	0
+down	x10	2	0	0	4	1	1	legacy	\u001b[M !!
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	0
+down	x10	2	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	0
+down	x10	2	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	0
+down	x10	3	0	0	0	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	0
+down	x10	3	94	1	0	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	0
+down	x10	3	222	222	0	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	0
+down	x10	3	223	0	0	0	0		
+move	x10	3	222	0	1	0	0		
+up	x10	3	223	0	0	0		
+reset
+sgr	0
+down	x10	3	0	223	0	0	0		
+move	x10	3	1	223	1	0	0		
+up	x10	3	0	223	0	0		
+reset
+sgr	0
+down	x10	3	0	0	1	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	0
+down	x10	3	94	1	1	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	0
+down	x10	3	222	222	1	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	0
+down	x10	3	0	0	2	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	0
+down	x10	3	94	1	2	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	0
+down	x10	3	222	222	2	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	0
+down	x10	3	0	0	3	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	0
+down	x10	3	94	1	3	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	0
+down	x10	3	222	222	3	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	0
+down	x10	3	0	0	4	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	0
+down	x10	3	94	1	4	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	0
+down	x10	3	222	222	4	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	0
+down	x10	4	0	0	0	1	1	legacy	\u001b[M !!
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	0
+down	x10	4	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	0
+down	x10	4	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	0
+down	x10	4	223	0	0	1	0		
+move	x10	4	222	0	1	0	0		
+up	x10	4	223	0	0	0		
+reset
+sgr	0
+down	x10	4	0	223	0	1	0		
+move	x10	4	1	223	1	0	0		
+up	x10	4	0	223	0	0		
+reset
+sgr	0
+down	x10	4	0	0	1	1	1	legacy	\u001b[M!!!
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	0
+down	x10	4	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	0
+down	x10	4	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	0
+down	x10	4	0	0	2	1	1	legacy	\u001b[M"!!
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	0
+down	x10	4	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	0
+down	x10	4	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	0
+down	x10	4	0	0	3	1	1	legacy	\u001b[M !!
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	0
+down	x10	4	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	0
+down	x10	4	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	0
+down	x10	4	0	0	4	1	1	legacy	\u001b[M !!
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	0
+down	x10	4	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	0
+down	x10	4	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	0
+down	x10	5	0	0	0	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	0
+down	x10	5	94	1	0	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	0
+down	x10	5	222	222	0	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	0
+down	x10	5	223	0	0	0	0		
+move	x10	5	222	0	1	0	0		
+up	x10	5	223	0	0	0		
+reset
+sgr	0
+down	x10	5	0	223	0	0	0		
+move	x10	5	1	223	1	0	0		
+up	x10	5	0	223	0	0		
+reset
+sgr	0
+down	x10	5	0	0	1	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	0
+down	x10	5	94	1	1	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	0
+down	x10	5	222	222	1	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	0
+down	x10	5	0	0	2	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	0
+down	x10	5	94	1	2	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	0
+down	x10	5	222	222	2	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	0
+down	x10	5	0	0	3	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	0
+down	x10	5	94	1	3	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	0
+down	x10	5	222	222	3	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	0
+down	x10	5	0	0	4	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	0
+down	x10	5	94	1	4	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	0
+down	x10	5	222	222	4	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	0
+down	x10	6	0	0	0	1	1	legacy	\u001b[M !!
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	0
+down	x10	6	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	0
+down	x10	6	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	0
+down	x10	6	223	0	0	1	0		
+move	x10	6	222	0	1	0	0		
+up	x10	6	223	0	0	0		
+reset
+sgr	0
+down	x10	6	0	223	0	1	0		
+move	x10	6	1	223	1	0	0		
+up	x10	6	0	223	0	0		
+reset
+sgr	0
+down	x10	6	0	0	1	1	1	legacy	\u001b[M!!!
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	0
+down	x10	6	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	0
+down	x10	6	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	0
+down	x10	6	0	0	2	1	1	legacy	\u001b[M"!!
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	0
+down	x10	6	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	0
+down	x10	6	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	0
+down	x10	6	0	0	3	1	1	legacy	\u001b[M !!
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	0
+down	x10	6	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	0
+down	x10	6	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	0
+down	x10	6	0	0	4	1	1	legacy	\u001b[M !!
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	0
+down	x10	6	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	0
+down	x10	6	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	0
+down	x10	7	0	0	0	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	0
+down	x10	7	94	1	0	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	0
+down	x10	7	222	222	0	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	0
+down	x10	7	223	0	0	0	0		
+move	x10	7	222	0	1	0	0		
+up	x10	7	223	0	0	0		
+reset
+sgr	0
+down	x10	7	0	223	0	0	0		
+move	x10	7	1	223	1	0	0		
+up	x10	7	0	223	0	0		
+reset
+sgr	0
+down	x10	7	0	0	1	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	0
+down	x10	7	94	1	1	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	0
+down	x10	7	222	222	1	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	0
+down	x10	7	0	0	2	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	0
+down	x10	7	94	1	2	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	0
+down	x10	7	222	222	2	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	0
+down	x10	7	0	0	3	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	0
+down	x10	7	94	1	3	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	0
+down	x10	7	222	222	3	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	0
+down	x10	7	0	0	4	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	0
+down	x10	7	94	1	4	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	0
+down	x10	7	222	222	4	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	0
+down	vt200	0	0	0	0	1	1	legacy	\u001b[M !!
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	vt200	0	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	vt200	0	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	vt200	0	223	0	0	1	0		
+move	vt200	0	222	0	1	0	0		
+up	vt200	0	223	0	1	0		
+reset
+sgr	0
+down	vt200	0	0	223	0	1	0		
+move	vt200	0	1	223	1	0	0		
+up	vt200	0	0	223	1	0		
+reset
+sgr	0
+down	vt200	0	0	0	1	1	1	legacy	\u001b[M!!!
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	vt200	0	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	vt200	0	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	vt200	0	0	0	2	1	1	legacy	\u001b[M"!!
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	vt200	0	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	vt200	0	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	vt200	0	0	0	3	1	1	legacy	\u001b[M !!
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	vt200	0	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	vt200	0	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	vt200	0	0	0	4	1	1	legacy	\u001b[M !!
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	vt200	0	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	vt200	0	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	vt200	1	0	0	0	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	0
+down	vt200	1	94	1	0	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	0
+down	vt200	1	222	222	0	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	0
+down	vt200	1	223	0	0	0	0		
+move	vt200	1	222	0	1	0	0		
+up	vt200	1	223	0	0	0		
+reset
+sgr	0
+down	vt200	1	0	223	0	0	0		
+move	vt200	1	1	223	1	0	0		
+up	vt200	1	0	223	0	0		
+reset
+sgr	0
+down	vt200	1	0	0	1	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	0
+down	vt200	1	94	1	1	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	0
+down	vt200	1	222	222	1	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	0
+down	vt200	1	0	0	2	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	0
+down	vt200	1	94	1	2	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	0
+down	vt200	1	222	222	2	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	0
+down	vt200	1	0	0	3	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	0
+down	vt200	1	94	1	3	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	0
+down	vt200	1	222	222	3	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	0
+down	vt200	1	0	0	4	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	0
+down	vt200	1	94	1	4	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	0
+down	vt200	1	222	222	4	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	0
+down	vt200	2	0	0	0	1	1	legacy	\u001b[M(!!
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	vt200	2	94	1	0	1	1	legacy	\u001b[M(\u007f"
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	vt200	2	222	222	0	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	vt200	2	223	0	0	1	0		
+move	vt200	2	222	0	1	0	0		
+up	vt200	2	223	0	1	0		
+reset
+sgr	0
+down	vt200	2	0	223	0	1	0		
+move	vt200	2	1	223	1	0	0		
+up	vt200	2	0	223	1	0		
+reset
+sgr	0
+down	vt200	2	0	0	1	1	1	legacy	\u001b[M)!!
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	vt200	2	94	1	1	1	1	legacy	\u001b[M)\u007f"
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	vt200	2	222	222	1	1	1	legacy	\u001b[M)\u00ff\u00ff
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	vt200	2	0	0	2	1	1	legacy	\u001b[M*!!
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	vt200	2	94	1	2	1	1	legacy	\u001b[M*\u007f"
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	vt200	2	222	222	2	1	1	legacy	\u001b[M*\u00ff\u00ff
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	vt200	2	0	0	3	1	1	legacy	\u001b[M(!!
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	vt200	2	94	1	3	1	1	legacy	\u001b[M(\u007f"
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	vt200	2	222	222	3	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	vt200	2	0	0	4	1	1	legacy	\u001b[M(!!
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	vt200	2	94	1	4	1	1	legacy	\u001b[M(\u007f"
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	vt200	2	222	222	4	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	vt200	3	0	0	0	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	0
+down	vt200	3	94	1	0	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	0
+down	vt200	3	222	222	0	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	0
+down	vt200	3	223	0	0	0	0		
+move	vt200	3	222	0	1	0	0		
+up	vt200	3	223	0	0	0		
+reset
+sgr	0
+down	vt200	3	0	223	0	0	0		
+move	vt200	3	1	223	1	0	0		
+up	vt200	3	0	223	0	0		
+reset
+sgr	0
+down	vt200	3	0	0	1	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	0
+down	vt200	3	94	1	1	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	0
+down	vt200	3	222	222	1	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	0
+down	vt200	3	0	0	2	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	0
+down	vt200	3	94	1	2	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	0
+down	vt200	3	222	222	2	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	0
+down	vt200	3	0	0	3	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	0
+down	vt200	3	94	1	3	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	0
+down	vt200	3	222	222	3	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	0
+down	vt200	3	0	0	4	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	0
+down	vt200	3	94	1	4	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	0
+down	vt200	3	222	222	4	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	0
+down	vt200	4	0	0	0	1	1	legacy	\u001b[M0!!
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	vt200	4	94	1	0	1	1	legacy	\u001b[M0\u007f"
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	vt200	4	222	222	0	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	vt200	4	223	0	0	1	0		
+move	vt200	4	222	0	1	0	0		
+up	vt200	4	223	0	1	0		
+reset
+sgr	0
+down	vt200	4	0	223	0	1	0		
+move	vt200	4	1	223	1	0	0		
+up	vt200	4	0	223	1	0		
+reset
+sgr	0
+down	vt200	4	0	0	1	1	1	legacy	\u001b[M1!!
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	vt200	4	94	1	1	1	1	legacy	\u001b[M1\u007f"
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	vt200	4	222	222	1	1	1	legacy	\u001b[M1\u00ff\u00ff
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	vt200	4	0	0	2	1	1	legacy	\u001b[M2!!
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	vt200	4	94	1	2	1	1	legacy	\u001b[M2\u007f"
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	vt200	4	222	222	2	1	1	legacy	\u001b[M2\u00ff\u00ff
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	vt200	4	0	0	3	1	1	legacy	\u001b[M0!!
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	vt200	4	94	1	3	1	1	legacy	\u001b[M0\u007f"
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	vt200	4	222	222	3	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	vt200	4	0	0	4	1	1	legacy	\u001b[M0!!
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	vt200	4	94	1	4	1	1	legacy	\u001b[M0\u007f"
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	vt200	4	222	222	4	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	vt200	5	0	0	0	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	0
+down	vt200	5	94	1	0	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	0
+down	vt200	5	222	222	0	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	0
+down	vt200	5	223	0	0	0	0		
+move	vt200	5	222	0	1	0	0		
+up	vt200	5	223	0	0	0		
+reset
+sgr	0
+down	vt200	5	0	223	0	0	0		
+move	vt200	5	1	223	1	0	0		
+up	vt200	5	0	223	0	0		
+reset
+sgr	0
+down	vt200	5	0	0	1	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	0
+down	vt200	5	94	1	1	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	0
+down	vt200	5	222	222	1	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	0
+down	vt200	5	0	0	2	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	0
+down	vt200	5	94	1	2	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	0
+down	vt200	5	222	222	2	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	0
+down	vt200	5	0	0	3	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	0
+down	vt200	5	94	1	3	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	0
+down	vt200	5	222	222	3	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	0
+down	vt200	5	0	0	4	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	0
+down	vt200	5	94	1	4	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	0
+down	vt200	5	222	222	4	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	0
+down	vt200	6	0	0	0	1	1	legacy	\u001b[M8!!
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	vt200	6	94	1	0	1	1	legacy	\u001b[M8\u007f"
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	vt200	6	222	222	0	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	vt200	6	223	0	0	1	0		
+move	vt200	6	222	0	1	0	0		
+up	vt200	6	223	0	1	0		
+reset
+sgr	0
+down	vt200	6	0	223	0	1	0		
+move	vt200	6	1	223	1	0	0		
+up	vt200	6	0	223	1	0		
+reset
+sgr	0
+down	vt200	6	0	0	1	1	1	legacy	\u001b[M9!!
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	vt200	6	94	1	1	1	1	legacy	\u001b[M9\u007f"
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	vt200	6	222	222	1	1	1	legacy	\u001b[M9\u00ff\u00ff
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	vt200	6	0	0	2	1	1	legacy	\u001b[M:!!
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	vt200	6	94	1	2	1	1	legacy	\u001b[M:\u007f"
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	vt200	6	222	222	2	1	1	legacy	\u001b[M:\u00ff\u00ff
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	vt200	6	0	0	3	1	1	legacy	\u001b[M8!!
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	vt200	6	94	1	3	1	1	legacy	\u001b[M8\u007f"
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	vt200	6	222	222	3	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	vt200	6	0	0	4	1	1	legacy	\u001b[M8!!
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	vt200	6	94	1	4	1	1	legacy	\u001b[M8\u007f"
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	vt200	6	222	222	4	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	vt200	7	0	0	0	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	0
+down	vt200	7	94	1	0	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	0
+down	vt200	7	222	222	0	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	0
+down	vt200	7	223	0	0	0	0		
+move	vt200	7	222	0	1	0	0		
+up	vt200	7	223	0	0	0		
+reset
+sgr	0
+down	vt200	7	0	223	0	0	0		
+move	vt200	7	1	223	1	0	0		
+up	vt200	7	0	223	0	0		
+reset
+sgr	0
+down	vt200	7	0	0	1	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	0
+down	vt200	7	94	1	1	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	0
+down	vt200	7	222	222	1	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	0
+down	vt200	7	0	0	2	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	0
+down	vt200	7	94	1	2	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	0
+down	vt200	7	222	222	2	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	0
+down	vt200	7	0	0	3	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	0
+down	vt200	7	94	1	3	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	0
+down	vt200	7	222	222	3	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	0
+down	vt200	7	0	0	4	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	0
+down	vt200	7	94	1	4	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	0
+down	vt200	7	222	222	4	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	0
+down	drag	0	0	0	0	1	1	legacy	\u001b[M !!
+move	drag	0	1	0	1	0	1	legacy	\u001b[M@"!
+up	drag	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	drag	0	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	drag	0	93	1	1	0	1	legacy	\u001b[M@~"
+up	drag	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	drag	0	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	drag	0	221	222	1	0	1	legacy	\u001b[M@\u00fe\u00ff
+up	drag	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	drag	0	223	0	0	1	0		
+move	drag	0	222	0	1	0	1	legacy	\u001b[M@\u00ff!
+up	drag	0	223	0	1	0		
+reset
+sgr	0
+down	drag	0	0	223	0	1	0		
+move	drag	0	1	223	1	0	0		
+up	drag	0	0	223	1	0		
+reset
+sgr	0
+down	drag	0	0	0	1	1	1	legacy	\u001b[M!!!
+move	drag	0	1	0	1	0	1	legacy	\u001b[MA"!
+up	drag	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	drag	0	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	drag	0	93	1	1	0	1	legacy	\u001b[MA~"
+up	drag	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	drag	0	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	drag	0	221	222	1	0	1	legacy	\u001b[MA\u00fe\u00ff
+up	drag	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	drag	0	0	0	2	1	1	legacy	\u001b[M"!!
+move	drag	0	1	0	1	0	1	legacy	\u001b[MB"!
+up	drag	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	drag	0	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	drag	0	93	1	1	0	1	legacy	\u001b[MB~"
+up	drag	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	drag	0	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	drag	0	221	222	1	0	1	legacy	\u001b[MB\u00fe\u00ff
+up	drag	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	drag	0	0	0	3	1	1	legacy	\u001b[M !!
+move	drag	0	1	0	1	0	1	legacy	\u001b[M@"!
+up	drag	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	drag	0	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	drag	0	93	1	1	0	1	legacy	\u001b[M@~"
+up	drag	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	drag	0	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	drag	0	221	222	1	0	1	legacy	\u001b[M@\u00fe\u00ff
+up	drag	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	drag	0	0	0	4	1	1	legacy	\u001b[M !!
+move	drag	0	1	0	1	0	1	legacy	\u001b[M@"!
+up	drag	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	drag	0	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	drag	0	93	1	1	0	1	legacy	\u001b[M@~"
+up	drag	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	drag	0	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	drag	0	221	222	1	0	1	legacy	\u001b[M@\u00fe\u00ff
+up	drag	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	drag	1	0	0	0	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	0
+down	drag	1	94	1	0	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	0
+down	drag	1	222	222	0	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	0
+down	drag	1	223	0	0	0	0		
+move	drag	1	222	0	1	0	0		
+up	drag	1	223	0	0	0		
+reset
+sgr	0
+down	drag	1	0	223	0	0	0		
+move	drag	1	1	223	1	0	0		
+up	drag	1	0	223	0	0		
+reset
+sgr	0
+down	drag	1	0	0	1	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	0
+down	drag	1	94	1	1	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	0
+down	drag	1	222	222	1	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	0
+down	drag	1	0	0	2	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	0
+down	drag	1	94	1	2	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	0
+down	drag	1	222	222	2	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	0
+down	drag	1	0	0	3	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	0
+down	drag	1	94	1	3	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	0
+down	drag	1	222	222	3	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	0
+down	drag	1	0	0	4	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	0
+down	drag	1	94	1	4	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	0
+down	drag	1	222	222	4	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	0
+down	drag	2	0	0	0	1	1	legacy	\u001b[M(!!
+move	drag	2	1	0	1	0	1	legacy	\u001b[MH"!
+up	drag	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	drag	2	94	1	0	1	1	legacy	\u001b[M(\u007f"
+move	drag	2	93	1	1	0	1	legacy	\u001b[MH~"
+up	drag	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	drag	2	222	222	0	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	drag	2	221	222	1	0	1	legacy	\u001b[MH\u00fe\u00ff
+up	drag	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	drag	2	223	0	0	1	0		
+move	drag	2	222	0	1	0	1	legacy	\u001b[MH\u00ff!
+up	drag	2	223	0	1	0		
+reset
+sgr	0
+down	drag	2	0	223	0	1	0		
+move	drag	2	1	223	1	0	0		
+up	drag	2	0	223	1	0		
+reset
+sgr	0
+down	drag	2	0	0	1	1	1	legacy	\u001b[M)!!
+move	drag	2	1	0	1	0	1	legacy	\u001b[MI"!
+up	drag	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	drag	2	94	1	1	1	1	legacy	\u001b[M)\u007f"
+move	drag	2	93	1	1	0	1	legacy	\u001b[MI~"
+up	drag	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	drag	2	222	222	1	1	1	legacy	\u001b[M)\u00ff\u00ff
+move	drag	2	221	222	1	0	1	legacy	\u001b[MI\u00fe\u00ff
+up	drag	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	drag	2	0	0	2	1	1	legacy	\u001b[M*!!
+move	drag	2	1	0	1	0	1	legacy	\u001b[MJ"!
+up	drag	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	drag	2	94	1	2	1	1	legacy	\u001b[M*\u007f"
+move	drag	2	93	1	1	0	1	legacy	\u001b[MJ~"
+up	drag	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	drag	2	222	222	2	1	1	legacy	\u001b[M*\u00ff\u00ff
+move	drag	2	221	222	1	0	1	legacy	\u001b[MJ\u00fe\u00ff
+up	drag	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	drag	2	0	0	3	1	1	legacy	\u001b[M(!!
+move	drag	2	1	0	1	0	1	legacy	\u001b[MH"!
+up	drag	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	drag	2	94	1	3	1	1	legacy	\u001b[M(\u007f"
+move	drag	2	93	1	1	0	1	legacy	\u001b[MH~"
+up	drag	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	drag	2	222	222	3	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	drag	2	221	222	1	0	1	legacy	\u001b[MH\u00fe\u00ff
+up	drag	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	drag	2	0	0	4	1	1	legacy	\u001b[M(!!
+move	drag	2	1	0	1	0	1	legacy	\u001b[MH"!
+up	drag	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	drag	2	94	1	4	1	1	legacy	\u001b[M(\u007f"
+move	drag	2	93	1	1	0	1	legacy	\u001b[MH~"
+up	drag	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	drag	2	222	222	4	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	drag	2	221	222	1	0	1	legacy	\u001b[MH\u00fe\u00ff
+up	drag	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	drag	3	0	0	0	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	0
+down	drag	3	94	1	0	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	0
+down	drag	3	222	222	0	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	0
+down	drag	3	223	0	0	0	0		
+move	drag	3	222	0	1	0	0		
+up	drag	3	223	0	0	0		
+reset
+sgr	0
+down	drag	3	0	223	0	0	0		
+move	drag	3	1	223	1	0	0		
+up	drag	3	0	223	0	0		
+reset
+sgr	0
+down	drag	3	0	0	1	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	0
+down	drag	3	94	1	1	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	0
+down	drag	3	222	222	1	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	0
+down	drag	3	0	0	2	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	0
+down	drag	3	94	1	2	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	0
+down	drag	3	222	222	2	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	0
+down	drag	3	0	0	3	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	0
+down	drag	3	94	1	3	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	0
+down	drag	3	222	222	3	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	0
+down	drag	3	0	0	4	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	0
+down	drag	3	94	1	4	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	0
+down	drag	3	222	222	4	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	0
+down	drag	4	0	0	0	1	1	legacy	\u001b[M0!!
+move	drag	4	1	0	1	0	1	legacy	\u001b[MP"!
+up	drag	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	drag	4	94	1	0	1	1	legacy	\u001b[M0\u007f"
+move	drag	4	93	1	1	0	1	legacy	\u001b[MP~"
+up	drag	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	drag	4	222	222	0	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	drag	4	221	222	1	0	1	legacy	\u001b[MP\u00fe\u00ff
+up	drag	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	drag	4	223	0	0	1	0		
+move	drag	4	222	0	1	0	1	legacy	\u001b[MP\u00ff!
+up	drag	4	223	0	1	0		
+reset
+sgr	0
+down	drag	4	0	223	0	1	0		
+move	drag	4	1	223	1	0	0		
+up	drag	4	0	223	1	0		
+reset
+sgr	0
+down	drag	4	0	0	1	1	1	legacy	\u001b[M1!!
+move	drag	4	1	0	1	0	1	legacy	\u001b[MQ"!
+up	drag	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	drag	4	94	1	1	1	1	legacy	\u001b[M1\u007f"
+move	drag	4	93	1	1	0	1	legacy	\u001b[MQ~"
+up	drag	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	drag	4	222	222	1	1	1	legacy	\u001b[M1\u00ff\u00ff
+move	drag	4	221	222	1	0	1	legacy	\u001b[MQ\u00fe\u00ff
+up	drag	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	drag	4	0	0	2	1	1	legacy	\u001b[M2!!
+move	drag	4	1	0	1	0	1	legacy	\u001b[MR"!
+up	drag	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	drag	4	94	1	2	1	1	legacy	\u001b[M2\u007f"
+move	drag	4	93	1	1	0	1	legacy	\u001b[MR~"
+up	drag	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	drag	4	222	222	2	1	1	legacy	\u001b[M2\u00ff\u00ff
+move	drag	4	221	222	1	0	1	legacy	\u001b[MR\u00fe\u00ff
+up	drag	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	drag	4	0	0	3	1	1	legacy	\u001b[M0!!
+move	drag	4	1	0	1	0	1	legacy	\u001b[MP"!
+up	drag	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	drag	4	94	1	3	1	1	legacy	\u001b[M0\u007f"
+move	drag	4	93	1	1	0	1	legacy	\u001b[MP~"
+up	drag	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	drag	4	222	222	3	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	drag	4	221	222	1	0	1	legacy	\u001b[MP\u00fe\u00ff
+up	drag	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	drag	4	0	0	4	1	1	legacy	\u001b[M0!!
+move	drag	4	1	0	1	0	1	legacy	\u001b[MP"!
+up	drag	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	drag	4	94	1	4	1	1	legacy	\u001b[M0\u007f"
+move	drag	4	93	1	1	0	1	legacy	\u001b[MP~"
+up	drag	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	drag	4	222	222	4	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	drag	4	221	222	1	0	1	legacy	\u001b[MP\u00fe\u00ff
+up	drag	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	drag	5	0	0	0	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	0
+down	drag	5	94	1	0	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	0
+down	drag	5	222	222	0	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	0
+down	drag	5	223	0	0	0	0		
+move	drag	5	222	0	1	0	0		
+up	drag	5	223	0	0	0		
+reset
+sgr	0
+down	drag	5	0	223	0	0	0		
+move	drag	5	1	223	1	0	0		
+up	drag	5	0	223	0	0		
+reset
+sgr	0
+down	drag	5	0	0	1	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	0
+down	drag	5	94	1	1	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	0
+down	drag	5	222	222	1	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	0
+down	drag	5	0	0	2	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	0
+down	drag	5	94	1	2	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	0
+down	drag	5	222	222	2	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	0
+down	drag	5	0	0	3	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	0
+down	drag	5	94	1	3	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	0
+down	drag	5	222	222	3	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	0
+down	drag	5	0	0	4	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	0
+down	drag	5	94	1	4	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	0
+down	drag	5	222	222	4	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	0
+down	drag	6	0	0	0	1	1	legacy	\u001b[M8!!
+move	drag	6	1	0	1	0	1	legacy	\u001b[MX"!
+up	drag	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	drag	6	94	1	0	1	1	legacy	\u001b[M8\u007f"
+move	drag	6	93	1	1	0	1	legacy	\u001b[MX~"
+up	drag	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	drag	6	222	222	0	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	drag	6	221	222	1	0	1	legacy	\u001b[MX\u00fe\u00ff
+up	drag	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	drag	6	223	0	0	1	0		
+move	drag	6	222	0	1	0	1	legacy	\u001b[MX\u00ff!
+up	drag	6	223	0	1	0		
+reset
+sgr	0
+down	drag	6	0	223	0	1	0		
+move	drag	6	1	223	1	0	0		
+up	drag	6	0	223	1	0		
+reset
+sgr	0
+down	drag	6	0	0	1	1	1	legacy	\u001b[M9!!
+move	drag	6	1	0	1	0	1	legacy	\u001b[MY"!
+up	drag	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	drag	6	94	1	1	1	1	legacy	\u001b[M9\u007f"
+move	drag	6	93	1	1	0	1	legacy	\u001b[MY~"
+up	drag	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	drag	6	222	222	1	1	1	legacy	\u001b[M9\u00ff\u00ff
+move	drag	6	221	222	1	0	1	legacy	\u001b[MY\u00fe\u00ff
+up	drag	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	drag	6	0	0	2	1	1	legacy	\u001b[M:!!
+move	drag	6	1	0	1	0	1	legacy	\u001b[MZ"!
+up	drag	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	drag	6	94	1	2	1	1	legacy	\u001b[M:\u007f"
+move	drag	6	93	1	1	0	1	legacy	\u001b[MZ~"
+up	drag	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	drag	6	222	222	2	1	1	legacy	\u001b[M:\u00ff\u00ff
+move	drag	6	221	222	1	0	1	legacy	\u001b[MZ\u00fe\u00ff
+up	drag	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	drag	6	0	0	3	1	1	legacy	\u001b[M8!!
+move	drag	6	1	0	1	0	1	legacy	\u001b[MX"!
+up	drag	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	drag	6	94	1	3	1	1	legacy	\u001b[M8\u007f"
+move	drag	6	93	1	1	0	1	legacy	\u001b[MX~"
+up	drag	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	drag	6	222	222	3	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	drag	6	221	222	1	0	1	legacy	\u001b[MX\u00fe\u00ff
+up	drag	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	drag	6	0	0	4	1	1	legacy	\u001b[M8!!
+move	drag	6	1	0	1	0	1	legacy	\u001b[MX"!
+up	drag	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	drag	6	94	1	4	1	1	legacy	\u001b[M8\u007f"
+move	drag	6	93	1	1	0	1	legacy	\u001b[MX~"
+up	drag	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	drag	6	222	222	4	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	drag	6	221	222	1	0	1	legacy	\u001b[MX\u00fe\u00ff
+up	drag	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	drag	7	0	0	0	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	0
+down	drag	7	94	1	0	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	0
+down	drag	7	222	222	0	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	0
+down	drag	7	223	0	0	0	0		
+move	drag	7	222	0	1	0	0		
+up	drag	7	223	0	0	0		
+reset
+sgr	0
+down	drag	7	0	223	0	0	0		
+move	drag	7	1	223	1	0	0		
+up	drag	7	0	223	0	0		
+reset
+sgr	0
+down	drag	7	0	0	1	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	0
+down	drag	7	94	1	1	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	0
+down	drag	7	222	222	1	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	0
+down	drag	7	0	0	2	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	0
+down	drag	7	94	1	2	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	0
+down	drag	7	222	222	2	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	0
+down	drag	7	0	0	3	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	0
+down	drag	7	94	1	3	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	0
+down	drag	7	222	222	3	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	0
+down	drag	7	0	0	4	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	0
+down	drag	7	94	1	4	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	0
+down	drag	7	222	222	4	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	0
+down	any	0	0	0	0	1	1	legacy	\u001b[M !!
+move	any	0	1	0	1	0	1	legacy	\u001b[M@"!
+up	any	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	any	0	94	1	0	1	1	legacy	\u001b[M \u007f"
+move	any	0	93	1	1	0	1	legacy	\u001b[M@~"
+up	any	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	any	0	222	222	0	1	1	legacy	\u001b[M \u00ff\u00ff
+move	any	0	221	222	1	0	1	legacy	\u001b[M@\u00fe\u00ff
+up	any	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	any	0	223	0	0	1	0		
+move	any	0	222	0	1	0	1	legacy	\u001b[M@\u00ff!
+up	any	0	223	0	1	0		
+reset
+sgr	0
+down	any	0	0	223	0	1	0		
+move	any	0	1	223	1	0	0		
+up	any	0	0	223	1	0		
+reset
+sgr	0
+down	any	0	0	0	1	1	1	legacy	\u001b[M!!!
+move	any	0	1	0	1	0	1	legacy	\u001b[MA"!
+up	any	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	any	0	94	1	1	1	1	legacy	\u001b[M!\u007f"
+move	any	0	93	1	1	0	1	legacy	\u001b[MA~"
+up	any	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	any	0	222	222	1	1	1	legacy	\u001b[M!\u00ff\u00ff
+move	any	0	221	222	1	0	1	legacy	\u001b[MA\u00fe\u00ff
+up	any	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	any	0	0	0	2	1	1	legacy	\u001b[M"!!
+move	any	0	1	0	1	0	1	legacy	\u001b[MB"!
+up	any	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	any	0	94	1	2	1	1	legacy	\u001b[M"\u007f"
+move	any	0	93	1	1	0	1	legacy	\u001b[MB~"
+up	any	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	any	0	222	222	2	1	1	legacy	\u001b[M"\u00ff\u00ff
+move	any	0	221	222	1	0	1	legacy	\u001b[MB\u00fe\u00ff
+up	any	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	any	0	0	0	3	1	1	legacy	\u001b[M !!
+move	any	0	1	0	1	0	1	legacy	\u001b[M@"!
+up	any	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	any	0	94	1	3	1	1	legacy	\u001b[M \u007f"
+move	any	0	93	1	1	0	1	legacy	\u001b[M@~"
+up	any	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	any	0	222	222	3	1	1	legacy	\u001b[M \u00ff\u00ff
+move	any	0	221	222	1	0	1	legacy	\u001b[M@\u00fe\u00ff
+up	any	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	any	0	0	0	4	1	1	legacy	\u001b[M !!
+move	any	0	1	0	1	0	1	legacy	\u001b[M@"!
+up	any	0	0	0	1	1	legacy	\u001b[M#!!
+reset
+sgr	0
+down	any	0	94	1	4	1	1	legacy	\u001b[M \u007f"
+move	any	0	93	1	1	0	1	legacy	\u001b[M@~"
+up	any	0	94	1	1	1	legacy	\u001b[M#\u007f"
+reset
+sgr	0
+down	any	0	222	222	4	1	1	legacy	\u001b[M \u00ff\u00ff
+move	any	0	221	222	1	0	1	legacy	\u001b[M@\u00fe\u00ff
+up	any	0	222	222	1	1	legacy	\u001b[M#\u00ff\u00ff
+reset
+sgr	0
+down	any	1	0	0	0	0	0		
+move	any	1	1	0	1	0	1	legacy	\u001b[MG"!
+up	any	1	0	0	0	0		
+reset
+sgr	0
+down	any	1	94	1	0	0	0		
+move	any	1	93	1	1	0	1	legacy	\u001b[MG~"
+up	any	1	94	1	0	0		
+reset
+sgr	0
+down	any	1	222	222	0	0	0		
+move	any	1	221	222	1	0	1	legacy	\u001b[MG\u00fe\u00ff
+up	any	1	222	222	0	0		
+reset
+sgr	0
+down	any	1	223	0	0	0	0		
+move	any	1	222	0	1	0	1	legacy	\u001b[MG\u00ff!
+up	any	1	223	0	0	0		
+reset
+sgr	0
+down	any	1	0	223	0	0	0		
+move	any	1	1	223	1	0	0		
+up	any	1	0	223	0	0		
+reset
+sgr	0
+down	any	1	0	0	1	0	0		
+move	any	1	1	0	1	0	1	legacy	\u001b[MG"!
+up	any	1	0	0	0	0		
+reset
+sgr	0
+down	any	1	94	1	1	0	0		
+move	any	1	93	1	1	0	1	legacy	\u001b[MG~"
+up	any	1	94	1	0	0		
+reset
+sgr	0
+down	any	1	222	222	1	0	0		
+move	any	1	221	222	1	0	1	legacy	\u001b[MG\u00fe\u00ff
+up	any	1	222	222	0	0		
+reset
+sgr	0
+down	any	1	0	0	2	0	0		
+move	any	1	1	0	1	0	1	legacy	\u001b[MG"!
+up	any	1	0	0	0	0		
+reset
+sgr	0
+down	any	1	94	1	2	0	0		
+move	any	1	93	1	1	0	1	legacy	\u001b[MG~"
+up	any	1	94	1	0	0		
+reset
+sgr	0
+down	any	1	222	222	2	0	0		
+move	any	1	221	222	1	0	1	legacy	\u001b[MG\u00fe\u00ff
+up	any	1	222	222	0	0		
+reset
+sgr	0
+down	any	1	0	0	3	0	0		
+move	any	1	1	0	1	0	1	legacy	\u001b[MG"!
+up	any	1	0	0	0	0		
+reset
+sgr	0
+down	any	1	94	1	3	0	0		
+move	any	1	93	1	1	0	1	legacy	\u001b[MG~"
+up	any	1	94	1	0	0		
+reset
+sgr	0
+down	any	1	222	222	3	0	0		
+move	any	1	221	222	1	0	1	legacy	\u001b[MG\u00fe\u00ff
+up	any	1	222	222	0	0		
+reset
+sgr	0
+down	any	1	0	0	4	0	0		
+move	any	1	1	0	1	0	1	legacy	\u001b[MG"!
+up	any	1	0	0	0	0		
+reset
+sgr	0
+down	any	1	94	1	4	0	0		
+move	any	1	93	1	1	0	1	legacy	\u001b[MG~"
+up	any	1	94	1	0	0		
+reset
+sgr	0
+down	any	1	222	222	4	0	0		
+move	any	1	221	222	1	0	1	legacy	\u001b[MG\u00fe\u00ff
+up	any	1	222	222	0	0		
+reset
+sgr	0
+down	any	2	0	0	0	1	1	legacy	\u001b[M(!!
+move	any	2	1	0	1	0	1	legacy	\u001b[MH"!
+up	any	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	any	2	94	1	0	1	1	legacy	\u001b[M(\u007f"
+move	any	2	93	1	1	0	1	legacy	\u001b[MH~"
+up	any	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	any	2	222	222	0	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	any	2	221	222	1	0	1	legacy	\u001b[MH\u00fe\u00ff
+up	any	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	any	2	223	0	0	1	0		
+move	any	2	222	0	1	0	1	legacy	\u001b[MH\u00ff!
+up	any	2	223	0	1	0		
+reset
+sgr	0
+down	any	2	0	223	0	1	0		
+move	any	2	1	223	1	0	0		
+up	any	2	0	223	1	0		
+reset
+sgr	0
+down	any	2	0	0	1	1	1	legacy	\u001b[M)!!
+move	any	2	1	0	1	0	1	legacy	\u001b[MI"!
+up	any	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	any	2	94	1	1	1	1	legacy	\u001b[M)\u007f"
+move	any	2	93	1	1	0	1	legacy	\u001b[MI~"
+up	any	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	any	2	222	222	1	1	1	legacy	\u001b[M)\u00ff\u00ff
+move	any	2	221	222	1	0	1	legacy	\u001b[MI\u00fe\u00ff
+up	any	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	any	2	0	0	2	1	1	legacy	\u001b[M*!!
+move	any	2	1	0	1	0	1	legacy	\u001b[MJ"!
+up	any	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	any	2	94	1	2	1	1	legacy	\u001b[M*\u007f"
+move	any	2	93	1	1	0	1	legacy	\u001b[MJ~"
+up	any	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	any	2	222	222	2	1	1	legacy	\u001b[M*\u00ff\u00ff
+move	any	2	221	222	1	0	1	legacy	\u001b[MJ\u00fe\u00ff
+up	any	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	any	2	0	0	3	1	1	legacy	\u001b[M(!!
+move	any	2	1	0	1	0	1	legacy	\u001b[MH"!
+up	any	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	any	2	94	1	3	1	1	legacy	\u001b[M(\u007f"
+move	any	2	93	1	1	0	1	legacy	\u001b[MH~"
+up	any	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	any	2	222	222	3	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	any	2	221	222	1	0	1	legacy	\u001b[MH\u00fe\u00ff
+up	any	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	any	2	0	0	4	1	1	legacy	\u001b[M(!!
+move	any	2	1	0	1	0	1	legacy	\u001b[MH"!
+up	any	2	0	0	1	1	legacy	\u001b[M+!!
+reset
+sgr	0
+down	any	2	94	1	4	1	1	legacy	\u001b[M(\u007f"
+move	any	2	93	1	1	0	1	legacy	\u001b[MH~"
+up	any	2	94	1	1	1	legacy	\u001b[M+\u007f"
+reset
+sgr	0
+down	any	2	222	222	4	1	1	legacy	\u001b[M(\u00ff\u00ff
+move	any	2	221	222	1	0	1	legacy	\u001b[MH\u00fe\u00ff
+up	any	2	222	222	1	1	legacy	\u001b[M+\u00ff\u00ff
+reset
+sgr	0
+down	any	3	0	0	0	0	0		
+move	any	3	1	0	1	0	1	legacy	\u001b[MO"!
+up	any	3	0	0	0	0		
+reset
+sgr	0
+down	any	3	94	1	0	0	0		
+move	any	3	93	1	1	0	1	legacy	\u001b[MO~"
+up	any	3	94	1	0	0		
+reset
+sgr	0
+down	any	3	222	222	0	0	0		
+move	any	3	221	222	1	0	1	legacy	\u001b[MO\u00fe\u00ff
+up	any	3	222	222	0	0		
+reset
+sgr	0
+down	any	3	223	0	0	0	0		
+move	any	3	222	0	1	0	1	legacy	\u001b[MO\u00ff!
+up	any	3	223	0	0	0		
+reset
+sgr	0
+down	any	3	0	223	0	0	0		
+move	any	3	1	223	1	0	0		
+up	any	3	0	223	0	0		
+reset
+sgr	0
+down	any	3	0	0	1	0	0		
+move	any	3	1	0	1	0	1	legacy	\u001b[MO"!
+up	any	3	0	0	0	0		
+reset
+sgr	0
+down	any	3	94	1	1	0	0		
+move	any	3	93	1	1	0	1	legacy	\u001b[MO~"
+up	any	3	94	1	0	0		
+reset
+sgr	0
+down	any	3	222	222	1	0	0		
+move	any	3	221	222	1	0	1	legacy	\u001b[MO\u00fe\u00ff
+up	any	3	222	222	0	0		
+reset
+sgr	0
+down	any	3	0	0	2	0	0		
+move	any	3	1	0	1	0	1	legacy	\u001b[MO"!
+up	any	3	0	0	0	0		
+reset
+sgr	0
+down	any	3	94	1	2	0	0		
+move	any	3	93	1	1	0	1	legacy	\u001b[MO~"
+up	any	3	94	1	0	0		
+reset
+sgr	0
+down	any	3	222	222	2	0	0		
+move	any	3	221	222	1	0	1	legacy	\u001b[MO\u00fe\u00ff
+up	any	3	222	222	0	0		
+reset
+sgr	0
+down	any	3	0	0	3	0	0		
+move	any	3	1	0	1	0	1	legacy	\u001b[MO"!
+up	any	3	0	0	0	0		
+reset
+sgr	0
+down	any	3	94	1	3	0	0		
+move	any	3	93	1	1	0	1	legacy	\u001b[MO~"
+up	any	3	94	1	0	0		
+reset
+sgr	0
+down	any	3	222	222	3	0	0		
+move	any	3	221	222	1	0	1	legacy	\u001b[MO\u00fe\u00ff
+up	any	3	222	222	0	0		
+reset
+sgr	0
+down	any	3	0	0	4	0	0		
+move	any	3	1	0	1	0	1	legacy	\u001b[MO"!
+up	any	3	0	0	0	0		
+reset
+sgr	0
+down	any	3	94	1	4	0	0		
+move	any	3	93	1	1	0	1	legacy	\u001b[MO~"
+up	any	3	94	1	0	0		
+reset
+sgr	0
+down	any	3	222	222	4	0	0		
+move	any	3	221	222	1	0	1	legacy	\u001b[MO\u00fe\u00ff
+up	any	3	222	222	0	0		
+reset
+sgr	0
+down	any	4	0	0	0	1	1	legacy	\u001b[M0!!
+move	any	4	1	0	1	0	1	legacy	\u001b[MP"!
+up	any	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	any	4	94	1	0	1	1	legacy	\u001b[M0\u007f"
+move	any	4	93	1	1	0	1	legacy	\u001b[MP~"
+up	any	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	any	4	222	222	0	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	any	4	221	222	1	0	1	legacy	\u001b[MP\u00fe\u00ff
+up	any	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	any	4	223	0	0	1	0		
+move	any	4	222	0	1	0	1	legacy	\u001b[MP\u00ff!
+up	any	4	223	0	1	0		
+reset
+sgr	0
+down	any	4	0	223	0	1	0		
+move	any	4	1	223	1	0	0		
+up	any	4	0	223	1	0		
+reset
+sgr	0
+down	any	4	0	0	1	1	1	legacy	\u001b[M1!!
+move	any	4	1	0	1	0	1	legacy	\u001b[MQ"!
+up	any	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	any	4	94	1	1	1	1	legacy	\u001b[M1\u007f"
+move	any	4	93	1	1	0	1	legacy	\u001b[MQ~"
+up	any	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	any	4	222	222	1	1	1	legacy	\u001b[M1\u00ff\u00ff
+move	any	4	221	222	1	0	1	legacy	\u001b[MQ\u00fe\u00ff
+up	any	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	any	4	0	0	2	1	1	legacy	\u001b[M2!!
+move	any	4	1	0	1	0	1	legacy	\u001b[MR"!
+up	any	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	any	4	94	1	2	1	1	legacy	\u001b[M2\u007f"
+move	any	4	93	1	1	0	1	legacy	\u001b[MR~"
+up	any	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	any	4	222	222	2	1	1	legacy	\u001b[M2\u00ff\u00ff
+move	any	4	221	222	1	0	1	legacy	\u001b[MR\u00fe\u00ff
+up	any	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	any	4	0	0	3	1	1	legacy	\u001b[M0!!
+move	any	4	1	0	1	0	1	legacy	\u001b[MP"!
+up	any	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	any	4	94	1	3	1	1	legacy	\u001b[M0\u007f"
+move	any	4	93	1	1	0	1	legacy	\u001b[MP~"
+up	any	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	any	4	222	222	3	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	any	4	221	222	1	0	1	legacy	\u001b[MP\u00fe\u00ff
+up	any	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	any	4	0	0	4	1	1	legacy	\u001b[M0!!
+move	any	4	1	0	1	0	1	legacy	\u001b[MP"!
+up	any	4	0	0	1	1	legacy	\u001b[M3!!
+reset
+sgr	0
+down	any	4	94	1	4	1	1	legacy	\u001b[M0\u007f"
+move	any	4	93	1	1	0	1	legacy	\u001b[MP~"
+up	any	4	94	1	1	1	legacy	\u001b[M3\u007f"
+reset
+sgr	0
+down	any	4	222	222	4	1	1	legacy	\u001b[M0\u00ff\u00ff
+move	any	4	221	222	1	0	1	legacy	\u001b[MP\u00fe\u00ff
+up	any	4	222	222	1	1	legacy	\u001b[M3\u00ff\u00ff
+reset
+sgr	0
+down	any	5	0	0	0	0	0		
+move	any	5	1	0	1	0	1	legacy	\u001b[MW"!
+up	any	5	0	0	0	0		
+reset
+sgr	0
+down	any	5	94	1	0	0	0		
+move	any	5	93	1	1	0	1	legacy	\u001b[MW~"
+up	any	5	94	1	0	0		
+reset
+sgr	0
+down	any	5	222	222	0	0	0		
+move	any	5	221	222	1	0	1	legacy	\u001b[MW\u00fe\u00ff
+up	any	5	222	222	0	0		
+reset
+sgr	0
+down	any	5	223	0	0	0	0		
+move	any	5	222	0	1	0	1	legacy	\u001b[MW\u00ff!
+up	any	5	223	0	0	0		
+reset
+sgr	0
+down	any	5	0	223	0	0	0		
+move	any	5	1	223	1	0	0		
+up	any	5	0	223	0	0		
+reset
+sgr	0
+down	any	5	0	0	1	0	0		
+move	any	5	1	0	1	0	1	legacy	\u001b[MW"!
+up	any	5	0	0	0	0		
+reset
+sgr	0
+down	any	5	94	1	1	0	0		
+move	any	5	93	1	1	0	1	legacy	\u001b[MW~"
+up	any	5	94	1	0	0		
+reset
+sgr	0
+down	any	5	222	222	1	0	0		
+move	any	5	221	222	1	0	1	legacy	\u001b[MW\u00fe\u00ff
+up	any	5	222	222	0	0		
+reset
+sgr	0
+down	any	5	0	0	2	0	0		
+move	any	5	1	0	1	0	1	legacy	\u001b[MW"!
+up	any	5	0	0	0	0		
+reset
+sgr	0
+down	any	5	94	1	2	0	0		
+move	any	5	93	1	1	0	1	legacy	\u001b[MW~"
+up	any	5	94	1	0	0		
+reset
+sgr	0
+down	any	5	222	222	2	0	0		
+move	any	5	221	222	1	0	1	legacy	\u001b[MW\u00fe\u00ff
+up	any	5	222	222	0	0		
+reset
+sgr	0
+down	any	5	0	0	3	0	0		
+move	any	5	1	0	1	0	1	legacy	\u001b[MW"!
+up	any	5	0	0	0	0		
+reset
+sgr	0
+down	any	5	94	1	3	0	0		
+move	any	5	93	1	1	0	1	legacy	\u001b[MW~"
+up	any	5	94	1	0	0		
+reset
+sgr	0
+down	any	5	222	222	3	0	0		
+move	any	5	221	222	1	0	1	legacy	\u001b[MW\u00fe\u00ff
+up	any	5	222	222	0	0		
+reset
+sgr	0
+down	any	5	0	0	4	0	0		
+move	any	5	1	0	1	0	1	legacy	\u001b[MW"!
+up	any	5	0	0	0	0		
+reset
+sgr	0
+down	any	5	94	1	4	0	0		
+move	any	5	93	1	1	0	1	legacy	\u001b[MW~"
+up	any	5	94	1	0	0		
+reset
+sgr	0
+down	any	5	222	222	4	0	0		
+move	any	5	221	222	1	0	1	legacy	\u001b[MW\u00fe\u00ff
+up	any	5	222	222	0	0		
+reset
+sgr	0
+down	any	6	0	0	0	1	1	legacy	\u001b[M8!!
+move	any	6	1	0	1	0	1	legacy	\u001b[MX"!
+up	any	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	any	6	94	1	0	1	1	legacy	\u001b[M8\u007f"
+move	any	6	93	1	1	0	1	legacy	\u001b[MX~"
+up	any	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	any	6	222	222	0	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	any	6	221	222	1	0	1	legacy	\u001b[MX\u00fe\u00ff
+up	any	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	any	6	223	0	0	1	0		
+move	any	6	222	0	1	0	1	legacy	\u001b[MX\u00ff!
+up	any	6	223	0	1	0		
+reset
+sgr	0
+down	any	6	0	223	0	1	0		
+move	any	6	1	223	1	0	0		
+up	any	6	0	223	1	0		
+reset
+sgr	0
+down	any	6	0	0	1	1	1	legacy	\u001b[M9!!
+move	any	6	1	0	1	0	1	legacy	\u001b[MY"!
+up	any	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	any	6	94	1	1	1	1	legacy	\u001b[M9\u007f"
+move	any	6	93	1	1	0	1	legacy	\u001b[MY~"
+up	any	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	any	6	222	222	1	1	1	legacy	\u001b[M9\u00ff\u00ff
+move	any	6	221	222	1	0	1	legacy	\u001b[MY\u00fe\u00ff
+up	any	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	any	6	0	0	2	1	1	legacy	\u001b[M:!!
+move	any	6	1	0	1	0	1	legacy	\u001b[MZ"!
+up	any	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	any	6	94	1	2	1	1	legacy	\u001b[M:\u007f"
+move	any	6	93	1	1	0	1	legacy	\u001b[MZ~"
+up	any	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	any	6	222	222	2	1	1	legacy	\u001b[M:\u00ff\u00ff
+move	any	6	221	222	1	0	1	legacy	\u001b[MZ\u00fe\u00ff
+up	any	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	any	6	0	0	3	1	1	legacy	\u001b[M8!!
+move	any	6	1	0	1	0	1	legacy	\u001b[MX"!
+up	any	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	any	6	94	1	3	1	1	legacy	\u001b[M8\u007f"
+move	any	6	93	1	1	0	1	legacy	\u001b[MX~"
+up	any	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	any	6	222	222	3	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	any	6	221	222	1	0	1	legacy	\u001b[MX\u00fe\u00ff
+up	any	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	any	6	0	0	4	1	1	legacy	\u001b[M8!!
+move	any	6	1	0	1	0	1	legacy	\u001b[MX"!
+up	any	6	0	0	1	1	legacy	\u001b[M;!!
+reset
+sgr	0
+down	any	6	94	1	4	1	1	legacy	\u001b[M8\u007f"
+move	any	6	93	1	1	0	1	legacy	\u001b[MX~"
+up	any	6	94	1	1	1	legacy	\u001b[M;\u007f"
+reset
+sgr	0
+down	any	6	222	222	4	1	1	legacy	\u001b[M8\u00ff\u00ff
+move	any	6	221	222	1	0	1	legacy	\u001b[MX\u00fe\u00ff
+up	any	6	222	222	1	1	legacy	\u001b[M;\u00ff\u00ff
+reset
+sgr	0
+down	any	7	0	0	0	0	0		
+move	any	7	1	0	1	0	1	legacy	\u001b[M_"!
+up	any	7	0	0	0	0		
+reset
+sgr	0
+down	any	7	94	1	0	0	0		
+move	any	7	93	1	1	0	1	legacy	\u001b[M_~"
+up	any	7	94	1	0	0		
+reset
+sgr	0
+down	any	7	222	222	0	0	0		
+move	any	7	221	222	1	0	1	legacy	\u001b[M_\u00fe\u00ff
+up	any	7	222	222	0	0		
+reset
+sgr	0
+down	any	7	223	0	0	0	0		
+move	any	7	222	0	1	0	1	legacy	\u001b[M_\u00ff!
+up	any	7	223	0	0	0		
+reset
+sgr	0
+down	any	7	0	223	0	0	0		
+move	any	7	1	223	1	0	0		
+up	any	7	0	223	0	0		
+reset
+sgr	0
+down	any	7	0	0	1	0	0		
+move	any	7	1	0	1	0	1	legacy	\u001b[M_"!
+up	any	7	0	0	0	0		
+reset
+sgr	0
+down	any	7	94	1	1	0	0		
+move	any	7	93	1	1	0	1	legacy	\u001b[M_~"
+up	any	7	94	1	0	0		
+reset
+sgr	0
+down	any	7	222	222	1	0	0		
+move	any	7	221	222	1	0	1	legacy	\u001b[M_\u00fe\u00ff
+up	any	7	222	222	0	0		
+reset
+sgr	0
+down	any	7	0	0	2	0	0		
+move	any	7	1	0	1	0	1	legacy	\u001b[M_"!
+up	any	7	0	0	0	0		
+reset
+sgr	0
+down	any	7	94	1	2	0	0		
+move	any	7	93	1	1	0	1	legacy	\u001b[M_~"
+up	any	7	94	1	0	0		
+reset
+sgr	0
+down	any	7	222	222	2	0	0		
+move	any	7	221	222	1	0	1	legacy	\u001b[M_\u00fe\u00ff
+up	any	7	222	222	0	0		
+reset
+sgr	0
+down	any	7	0	0	3	0	0		
+move	any	7	1	0	1	0	1	legacy	\u001b[M_"!
+up	any	7	0	0	0	0		
+reset
+sgr	0
+down	any	7	94	1	3	0	0		
+move	any	7	93	1	1	0	1	legacy	\u001b[M_~"
+up	any	7	94	1	0	0		
+reset
+sgr	0
+down	any	7	222	222	3	0	0		
+move	any	7	221	222	1	0	1	legacy	\u001b[M_\u00fe\u00ff
+up	any	7	222	222	0	0		
+reset
+sgr	0
+down	any	7	0	0	4	0	0		
+move	any	7	1	0	1	0	1	legacy	\u001b[M_"!
+up	any	7	0	0	0	0		
+reset
+sgr	0
+down	any	7	94	1	4	0	0		
+move	any	7	93	1	1	0	1	legacy	\u001b[M_~"
+up	any	7	94	1	0	0		
+reset
+sgr	0
+down	any	7	222	222	4	0	0		
+move	any	7	221	222	1	0	1	legacy	\u001b[M_\u00fe\u00ff
+up	any	7	222	222	0	0		
+reset
+sgr	1
+down	none	0	0	0	0	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	1
+down	none	0	94	1	0	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	1
+down	none	0	222	222	0	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	1
+down	none	0	223	0	0	0	0		
+move	none	0	222	0	1	0	0		
+up	none	0	223	0	0	0		
+reset
+sgr	1
+down	none	0	0	223	0	0	0		
+move	none	0	1	223	1	0	0		
+up	none	0	0	223	0	0		
+reset
+sgr	1
+down	none	0	0	0	1	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	1
+down	none	0	94	1	1	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	1
+down	none	0	222	222	1	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	1
+down	none	0	0	0	2	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	1
+down	none	0	94	1	2	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	1
+down	none	0	222	222	2	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	1
+down	none	0	0	0	3	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	1
+down	none	0	94	1	3	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	1
+down	none	0	222	222	3	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	1
+down	none	0	0	0	4	0	0		
+move	none	0	1	0	1	0	0		
+up	none	0	0	0	0	0		
+reset
+sgr	1
+down	none	0	94	1	4	0	0		
+move	none	0	93	1	1	0	0		
+up	none	0	94	1	0	0		
+reset
+sgr	1
+down	none	0	222	222	4	0	0		
+move	none	0	221	222	1	0	0		
+up	none	0	222	222	0	0		
+reset
+sgr	1
+down	none	1	0	0	0	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	1
+down	none	1	94	1	0	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	1
+down	none	1	222	222	0	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	1
+down	none	1	223	0	0	0	0		
+move	none	1	222	0	1	0	0		
+up	none	1	223	0	0	0		
+reset
+sgr	1
+down	none	1	0	223	0	0	0		
+move	none	1	1	223	1	0	0		
+up	none	1	0	223	0	0		
+reset
+sgr	1
+down	none	1	0	0	1	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	1
+down	none	1	94	1	1	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	1
+down	none	1	222	222	1	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	1
+down	none	1	0	0	2	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	1
+down	none	1	94	1	2	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	1
+down	none	1	222	222	2	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	1
+down	none	1	0	0	3	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	1
+down	none	1	94	1	3	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	1
+down	none	1	222	222	3	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	1
+down	none	1	0	0	4	0	0		
+move	none	1	1	0	1	0	0		
+up	none	1	0	0	0	0		
+reset
+sgr	1
+down	none	1	94	1	4	0	0		
+move	none	1	93	1	1	0	0		
+up	none	1	94	1	0	0		
+reset
+sgr	1
+down	none	1	222	222	4	0	0		
+move	none	1	221	222	1	0	0		
+up	none	1	222	222	0	0		
+reset
+sgr	1
+down	none	2	0	0	0	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	1
+down	none	2	94	1	0	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	1
+down	none	2	222	222	0	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	1
+down	none	2	223	0	0	0	0		
+move	none	2	222	0	1	0	0		
+up	none	2	223	0	0	0		
+reset
+sgr	1
+down	none	2	0	223	0	0	0		
+move	none	2	1	223	1	0	0		
+up	none	2	0	223	0	0		
+reset
+sgr	1
+down	none	2	0	0	1	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	1
+down	none	2	94	1	1	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	1
+down	none	2	222	222	1	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	1
+down	none	2	0	0	2	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	1
+down	none	2	94	1	2	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	1
+down	none	2	222	222	2	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	1
+down	none	2	0	0	3	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	1
+down	none	2	94	1	3	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	1
+down	none	2	222	222	3	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	1
+down	none	2	0	0	4	0	0		
+move	none	2	1	0	1	0	0		
+up	none	2	0	0	0	0		
+reset
+sgr	1
+down	none	2	94	1	4	0	0		
+move	none	2	93	1	1	0	0		
+up	none	2	94	1	0	0		
+reset
+sgr	1
+down	none	2	222	222	4	0	0		
+move	none	2	221	222	1	0	0		
+up	none	2	222	222	0	0		
+reset
+sgr	1
+down	none	3	0	0	0	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	1
+down	none	3	94	1	0	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	1
+down	none	3	222	222	0	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	1
+down	none	3	223	0	0	0	0		
+move	none	3	222	0	1	0	0		
+up	none	3	223	0	0	0		
+reset
+sgr	1
+down	none	3	0	223	0	0	0		
+move	none	3	1	223	1	0	0		
+up	none	3	0	223	0	0		
+reset
+sgr	1
+down	none	3	0	0	1	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	1
+down	none	3	94	1	1	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	1
+down	none	3	222	222	1	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	1
+down	none	3	0	0	2	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	1
+down	none	3	94	1	2	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	1
+down	none	3	222	222	2	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	1
+down	none	3	0	0	3	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	1
+down	none	3	94	1	3	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	1
+down	none	3	222	222	3	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	1
+down	none	3	0	0	4	0	0		
+move	none	3	1	0	1	0	0		
+up	none	3	0	0	0	0		
+reset
+sgr	1
+down	none	3	94	1	4	0	0		
+move	none	3	93	1	1	0	0		
+up	none	3	94	1	0	0		
+reset
+sgr	1
+down	none	3	222	222	4	0	0		
+move	none	3	221	222	1	0	0		
+up	none	3	222	222	0	0		
+reset
+sgr	1
+down	none	4	0	0	0	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	1
+down	none	4	94	1	0	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	1
+down	none	4	222	222	0	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	1
+down	none	4	223	0	0	0	0		
+move	none	4	222	0	1	0	0		
+up	none	4	223	0	0	0		
+reset
+sgr	1
+down	none	4	0	223	0	0	0		
+move	none	4	1	223	1	0	0		
+up	none	4	0	223	0	0		
+reset
+sgr	1
+down	none	4	0	0	1	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	1
+down	none	4	94	1	1	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	1
+down	none	4	222	222	1	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	1
+down	none	4	0	0	2	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	1
+down	none	4	94	1	2	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	1
+down	none	4	222	222	2	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	1
+down	none	4	0	0	3	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	1
+down	none	4	94	1	3	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	1
+down	none	4	222	222	3	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	1
+down	none	4	0	0	4	0	0		
+move	none	4	1	0	1	0	0		
+up	none	4	0	0	0	0		
+reset
+sgr	1
+down	none	4	94	1	4	0	0		
+move	none	4	93	1	1	0	0		
+up	none	4	94	1	0	0		
+reset
+sgr	1
+down	none	4	222	222	4	0	0		
+move	none	4	221	222	1	0	0		
+up	none	4	222	222	0	0		
+reset
+sgr	1
+down	none	5	0	0	0	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	1
+down	none	5	94	1	0	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	1
+down	none	5	222	222	0	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	1
+down	none	5	223	0	0	0	0		
+move	none	5	222	0	1	0	0		
+up	none	5	223	0	0	0		
+reset
+sgr	1
+down	none	5	0	223	0	0	0		
+move	none	5	1	223	1	0	0		
+up	none	5	0	223	0	0		
+reset
+sgr	1
+down	none	5	0	0	1	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	1
+down	none	5	94	1	1	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	1
+down	none	5	222	222	1	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	1
+down	none	5	0	0	2	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	1
+down	none	5	94	1	2	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	1
+down	none	5	222	222	2	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	1
+down	none	5	0	0	3	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	1
+down	none	5	94	1	3	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	1
+down	none	5	222	222	3	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	1
+down	none	5	0	0	4	0	0		
+move	none	5	1	0	1	0	0		
+up	none	5	0	0	0	0		
+reset
+sgr	1
+down	none	5	94	1	4	0	0		
+move	none	5	93	1	1	0	0		
+up	none	5	94	1	0	0		
+reset
+sgr	1
+down	none	5	222	222	4	0	0		
+move	none	5	221	222	1	0	0		
+up	none	5	222	222	0	0		
+reset
+sgr	1
+down	none	6	0	0	0	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	1
+down	none	6	94	1	0	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	1
+down	none	6	222	222	0	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	1
+down	none	6	223	0	0	0	0		
+move	none	6	222	0	1	0	0		
+up	none	6	223	0	0	0		
+reset
+sgr	1
+down	none	6	0	223	0	0	0		
+move	none	6	1	223	1	0	0		
+up	none	6	0	223	0	0		
+reset
+sgr	1
+down	none	6	0	0	1	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	1
+down	none	6	94	1	1	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	1
+down	none	6	222	222	1	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	1
+down	none	6	0	0	2	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	1
+down	none	6	94	1	2	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	1
+down	none	6	222	222	2	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	1
+down	none	6	0	0	3	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	1
+down	none	6	94	1	3	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	1
+down	none	6	222	222	3	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	1
+down	none	6	0	0	4	0	0		
+move	none	6	1	0	1	0	0		
+up	none	6	0	0	0	0		
+reset
+sgr	1
+down	none	6	94	1	4	0	0		
+move	none	6	93	1	1	0	0		
+up	none	6	94	1	0	0		
+reset
+sgr	1
+down	none	6	222	222	4	0	0		
+move	none	6	221	222	1	0	0		
+up	none	6	222	222	0	0		
+reset
+sgr	1
+down	none	7	0	0	0	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	1
+down	none	7	94	1	0	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	1
+down	none	7	222	222	0	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	1
+down	none	7	223	0	0	0	0		
+move	none	7	222	0	1	0	0		
+up	none	7	223	0	0	0		
+reset
+sgr	1
+down	none	7	0	223	0	0	0		
+move	none	7	1	223	1	0	0		
+up	none	7	0	223	0	0		
+reset
+sgr	1
+down	none	7	0	0	1	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	1
+down	none	7	94	1	1	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	1
+down	none	7	222	222	1	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	1
+down	none	7	0	0	2	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	1
+down	none	7	94	1	2	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	1
+down	none	7	222	222	2	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	1
+down	none	7	0	0	3	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	1
+down	none	7	94	1	3	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	1
+down	none	7	222	222	3	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	1
+down	none	7	0	0	4	0	0		
+move	none	7	1	0	1	0	0		
+up	none	7	0	0	0	0		
+reset
+sgr	1
+down	none	7	94	1	4	0	0		
+move	none	7	93	1	1	0	0		
+up	none	7	94	1	0	0		
+reset
+sgr	1
+down	none	7	222	222	4	0	0		
+move	none	7	221	222	1	0	0		
+up	none	7	222	222	0	0		
+reset
+sgr	1
+down	x10	0	0	0	0	1	1	text	\u001b[<0;1;1M
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	1
+down	x10	0	94	1	0	1	1	text	\u001b[<0;95;2M
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	1
+down	x10	0	222	222	0	1	1	text	\u001b[<0;223;223M
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	1
+down	x10	0	223	0	0	1	1	text	\u001b[<0;224;1M
+move	x10	0	222	0	1	0	0		
+up	x10	0	223	0	0	0		
+reset
+sgr	1
+down	x10	0	0	223	0	1	1	text	\u001b[<0;1;224M
+move	x10	0	1	223	1	0	0		
+up	x10	0	0	223	0	0		
+reset
+sgr	1
+down	x10	0	0	0	1	1	1	text	\u001b[<1;1;1M
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	1
+down	x10	0	94	1	1	1	1	text	\u001b[<1;95;2M
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	1
+down	x10	0	222	222	1	1	1	text	\u001b[<1;223;223M
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	1
+down	x10	0	0	0	2	1	1	text	\u001b[<2;1;1M
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	1
+down	x10	0	94	1	2	1	1	text	\u001b[<2;95;2M
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	1
+down	x10	0	222	222	2	1	1	text	\u001b[<2;223;223M
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	1
+down	x10	0	0	0	3	1	1	text	\u001b[<0;1;1M
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	1
+down	x10	0	94	1	3	1	1	text	\u001b[<0;95;2M
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	1
+down	x10	0	222	222	3	1	1	text	\u001b[<0;223;223M
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	1
+down	x10	0	0	0	4	1	1	text	\u001b[<0;1;1M
+move	x10	0	1	0	1	0	0		
+up	x10	0	0	0	0	0		
+reset
+sgr	1
+down	x10	0	94	1	4	1	1	text	\u001b[<0;95;2M
+move	x10	0	93	1	1	0	0		
+up	x10	0	94	1	0	0		
+reset
+sgr	1
+down	x10	0	222	222	4	1	1	text	\u001b[<0;223;223M
+move	x10	0	221	222	1	0	0		
+up	x10	0	222	222	0	0		
+reset
+sgr	1
+down	x10	1	0	0	0	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	1
+down	x10	1	94	1	0	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	1
+down	x10	1	222	222	0	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	1
+down	x10	1	223	0	0	0	0		
+move	x10	1	222	0	1	0	0		
+up	x10	1	223	0	0	0		
+reset
+sgr	1
+down	x10	1	0	223	0	0	0		
+move	x10	1	1	223	1	0	0		
+up	x10	1	0	223	0	0		
+reset
+sgr	1
+down	x10	1	0	0	1	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	1
+down	x10	1	94	1	1	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	1
+down	x10	1	222	222	1	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	1
+down	x10	1	0	0	2	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	1
+down	x10	1	94	1	2	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	1
+down	x10	1	222	222	2	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	1
+down	x10	1	0	0	3	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	1
+down	x10	1	94	1	3	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	1
+down	x10	1	222	222	3	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	1
+down	x10	1	0	0	4	0	0		
+move	x10	1	1	0	1	0	0		
+up	x10	1	0	0	0	0		
+reset
+sgr	1
+down	x10	1	94	1	4	0	0		
+move	x10	1	93	1	1	0	0		
+up	x10	1	94	1	0	0		
+reset
+sgr	1
+down	x10	1	222	222	4	0	0		
+move	x10	1	221	222	1	0	0		
+up	x10	1	222	222	0	0		
+reset
+sgr	1
+down	x10	2	0	0	0	1	1	text	\u001b[<0;1;1M
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	1
+down	x10	2	94	1	0	1	1	text	\u001b[<0;95;2M
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	1
+down	x10	2	222	222	0	1	1	text	\u001b[<0;223;223M
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	1
+down	x10	2	223	0	0	1	1	text	\u001b[<0;224;1M
+move	x10	2	222	0	1	0	0		
+up	x10	2	223	0	0	0		
+reset
+sgr	1
+down	x10	2	0	223	0	1	1	text	\u001b[<0;1;224M
+move	x10	2	1	223	1	0	0		
+up	x10	2	0	223	0	0		
+reset
+sgr	1
+down	x10	2	0	0	1	1	1	text	\u001b[<1;1;1M
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	1
+down	x10	2	94	1	1	1	1	text	\u001b[<1;95;2M
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	1
+down	x10	2	222	222	1	1	1	text	\u001b[<1;223;223M
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	1
+down	x10	2	0	0	2	1	1	text	\u001b[<2;1;1M
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	1
+down	x10	2	94	1	2	1	1	text	\u001b[<2;95;2M
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	1
+down	x10	2	222	222	2	1	1	text	\u001b[<2;223;223M
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	1
+down	x10	2	0	0	3	1	1	text	\u001b[<0;1;1M
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	1
+down	x10	2	94	1	3	1	1	text	\u001b[<0;95;2M
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	1
+down	x10	2	222	222	3	1	1	text	\u001b[<0;223;223M
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	1
+down	x10	2	0	0	4	1	1	text	\u001b[<0;1;1M
+move	x10	2	1	0	1	0	0		
+up	x10	2	0	0	0	0		
+reset
+sgr	1
+down	x10	2	94	1	4	1	1	text	\u001b[<0;95;2M
+move	x10	2	93	1	1	0	0		
+up	x10	2	94	1	0	0		
+reset
+sgr	1
+down	x10	2	222	222	4	1	1	text	\u001b[<0;223;223M
+move	x10	2	221	222	1	0	0		
+up	x10	2	222	222	0	0		
+reset
+sgr	1
+down	x10	3	0	0	0	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	1
+down	x10	3	94	1	0	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	1
+down	x10	3	222	222	0	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	1
+down	x10	3	223	0	0	0	0		
+move	x10	3	222	0	1	0	0		
+up	x10	3	223	0	0	0		
+reset
+sgr	1
+down	x10	3	0	223	0	0	0		
+move	x10	3	1	223	1	0	0		
+up	x10	3	0	223	0	0		
+reset
+sgr	1
+down	x10	3	0	0	1	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	1
+down	x10	3	94	1	1	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	1
+down	x10	3	222	222	1	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	1
+down	x10	3	0	0	2	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	1
+down	x10	3	94	1	2	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	1
+down	x10	3	222	222	2	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	1
+down	x10	3	0	0	3	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	1
+down	x10	3	94	1	3	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	1
+down	x10	3	222	222	3	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	1
+down	x10	3	0	0	4	0	0		
+move	x10	3	1	0	1	0	0		
+up	x10	3	0	0	0	0		
+reset
+sgr	1
+down	x10	3	94	1	4	0	0		
+move	x10	3	93	1	1	0	0		
+up	x10	3	94	1	0	0		
+reset
+sgr	1
+down	x10	3	222	222	4	0	0		
+move	x10	3	221	222	1	0	0		
+up	x10	3	222	222	0	0		
+reset
+sgr	1
+down	x10	4	0	0	0	1	1	text	\u001b[<0;1;1M
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	1
+down	x10	4	94	1	0	1	1	text	\u001b[<0;95;2M
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	1
+down	x10	4	222	222	0	1	1	text	\u001b[<0;223;223M
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	1
+down	x10	4	223	0	0	1	1	text	\u001b[<0;224;1M
+move	x10	4	222	0	1	0	0		
+up	x10	4	223	0	0	0		
+reset
+sgr	1
+down	x10	4	0	223	0	1	1	text	\u001b[<0;1;224M
+move	x10	4	1	223	1	0	0		
+up	x10	4	0	223	0	0		
+reset
+sgr	1
+down	x10	4	0	0	1	1	1	text	\u001b[<1;1;1M
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	1
+down	x10	4	94	1	1	1	1	text	\u001b[<1;95;2M
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	1
+down	x10	4	222	222	1	1	1	text	\u001b[<1;223;223M
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	1
+down	x10	4	0	0	2	1	1	text	\u001b[<2;1;1M
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	1
+down	x10	4	94	1	2	1	1	text	\u001b[<2;95;2M
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	1
+down	x10	4	222	222	2	1	1	text	\u001b[<2;223;223M
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	1
+down	x10	4	0	0	3	1	1	text	\u001b[<0;1;1M
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	1
+down	x10	4	94	1	3	1	1	text	\u001b[<0;95;2M
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	1
+down	x10	4	222	222	3	1	1	text	\u001b[<0;223;223M
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	1
+down	x10	4	0	0	4	1	1	text	\u001b[<0;1;1M
+move	x10	4	1	0	1	0	0		
+up	x10	4	0	0	0	0		
+reset
+sgr	1
+down	x10	4	94	1	4	1	1	text	\u001b[<0;95;2M
+move	x10	4	93	1	1	0	0		
+up	x10	4	94	1	0	0		
+reset
+sgr	1
+down	x10	4	222	222	4	1	1	text	\u001b[<0;223;223M
+move	x10	4	221	222	1	0	0		
+up	x10	4	222	222	0	0		
+reset
+sgr	1
+down	x10	5	0	0	0	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	1
+down	x10	5	94	1	0	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	1
+down	x10	5	222	222	0	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	1
+down	x10	5	223	0	0	0	0		
+move	x10	5	222	0	1	0	0		
+up	x10	5	223	0	0	0		
+reset
+sgr	1
+down	x10	5	0	223	0	0	0		
+move	x10	5	1	223	1	0	0		
+up	x10	5	0	223	0	0		
+reset
+sgr	1
+down	x10	5	0	0	1	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	1
+down	x10	5	94	1	1	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	1
+down	x10	5	222	222	1	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	1
+down	x10	5	0	0	2	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	1
+down	x10	5	94	1	2	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	1
+down	x10	5	222	222	2	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	1
+down	x10	5	0	0	3	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	1
+down	x10	5	94	1	3	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	1
+down	x10	5	222	222	3	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	1
+down	x10	5	0	0	4	0	0		
+move	x10	5	1	0	1	0	0		
+up	x10	5	0	0	0	0		
+reset
+sgr	1
+down	x10	5	94	1	4	0	0		
+move	x10	5	93	1	1	0	0		
+up	x10	5	94	1	0	0		
+reset
+sgr	1
+down	x10	5	222	222	4	0	0		
+move	x10	5	221	222	1	0	0		
+up	x10	5	222	222	0	0		
+reset
+sgr	1
+down	x10	6	0	0	0	1	1	text	\u001b[<0;1;1M
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	1
+down	x10	6	94	1	0	1	1	text	\u001b[<0;95;2M
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	1
+down	x10	6	222	222	0	1	1	text	\u001b[<0;223;223M
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	1
+down	x10	6	223	0	0	1	1	text	\u001b[<0;224;1M
+move	x10	6	222	0	1	0	0		
+up	x10	6	223	0	0	0		
+reset
+sgr	1
+down	x10	6	0	223	0	1	1	text	\u001b[<0;1;224M
+move	x10	6	1	223	1	0	0		
+up	x10	6	0	223	0	0		
+reset
+sgr	1
+down	x10	6	0	0	1	1	1	text	\u001b[<1;1;1M
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	1
+down	x10	6	94	1	1	1	1	text	\u001b[<1;95;2M
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	1
+down	x10	6	222	222	1	1	1	text	\u001b[<1;223;223M
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	1
+down	x10	6	0	0	2	1	1	text	\u001b[<2;1;1M
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	1
+down	x10	6	94	1	2	1	1	text	\u001b[<2;95;2M
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	1
+down	x10	6	222	222	2	1	1	text	\u001b[<2;223;223M
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	1
+down	x10	6	0	0	3	1	1	text	\u001b[<0;1;1M
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	1
+down	x10	6	94	1	3	1	1	text	\u001b[<0;95;2M
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	1
+down	x10	6	222	222	3	1	1	text	\u001b[<0;223;223M
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	1
+down	x10	6	0	0	4	1	1	text	\u001b[<0;1;1M
+move	x10	6	1	0	1	0	0		
+up	x10	6	0	0	0	0		
+reset
+sgr	1
+down	x10	6	94	1	4	1	1	text	\u001b[<0;95;2M
+move	x10	6	93	1	1	0	0		
+up	x10	6	94	1	0	0		
+reset
+sgr	1
+down	x10	6	222	222	4	1	1	text	\u001b[<0;223;223M
+move	x10	6	221	222	1	0	0		
+up	x10	6	222	222	0	0		
+reset
+sgr	1
+down	x10	7	0	0	0	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	1
+down	x10	7	94	1	0	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	1
+down	x10	7	222	222	0	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	1
+down	x10	7	223	0	0	0	0		
+move	x10	7	222	0	1	0	0		
+up	x10	7	223	0	0	0		
+reset
+sgr	1
+down	x10	7	0	223	0	0	0		
+move	x10	7	1	223	1	0	0		
+up	x10	7	0	223	0	0		
+reset
+sgr	1
+down	x10	7	0	0	1	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	1
+down	x10	7	94	1	1	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	1
+down	x10	7	222	222	1	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	1
+down	x10	7	0	0	2	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	1
+down	x10	7	94	1	2	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	1
+down	x10	7	222	222	2	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	1
+down	x10	7	0	0	3	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	1
+down	x10	7	94	1	3	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	1
+down	x10	7	222	222	3	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	1
+down	x10	7	0	0	4	0	0		
+move	x10	7	1	0	1	0	0		
+up	x10	7	0	0	0	0		
+reset
+sgr	1
+down	x10	7	94	1	4	0	0		
+move	x10	7	93	1	1	0	0		
+up	x10	7	94	1	0	0		
+reset
+sgr	1
+down	x10	7	222	222	4	0	0		
+move	x10	7	221	222	1	0	0		
+up	x10	7	222	222	0	0		
+reset
+sgr	1
+down	vt200	0	0	0	0	1	1	text	\u001b[<0;1;1M
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	vt200	0	94	1	0	1	1	text	\u001b[<0;95;2M
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	vt200	0	222	222	0	1	1	text	\u001b[<0;223;223M
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	vt200	0	223	0	0	1	1	text	\u001b[<0;224;1M
+move	vt200	0	222	0	1	0	0		
+up	vt200	0	223	0	1	1	text	\u001b[<0;224;1m
+reset
+sgr	1
+down	vt200	0	0	223	0	1	1	text	\u001b[<0;1;224M
+move	vt200	0	1	223	1	0	0		
+up	vt200	0	0	223	1	1	text	\u001b[<0;1;224m
+reset
+sgr	1
+down	vt200	0	0	0	1	1	1	text	\u001b[<1;1;1M
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	text	\u001b[<1;1;1m
+reset
+sgr	1
+down	vt200	0	94	1	1	1	1	text	\u001b[<1;95;2M
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	text	\u001b[<1;95;2m
+reset
+sgr	1
+down	vt200	0	222	222	1	1	1	text	\u001b[<1;223;223M
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	text	\u001b[<1;223;223m
+reset
+sgr	1
+down	vt200	0	0	0	2	1	1	text	\u001b[<2;1;1M
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	text	\u001b[<2;1;1m
+reset
+sgr	1
+down	vt200	0	94	1	2	1	1	text	\u001b[<2;95;2M
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	text	\u001b[<2;95;2m
+reset
+sgr	1
+down	vt200	0	222	222	2	1	1	text	\u001b[<2;223;223M
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	text	\u001b[<2;223;223m
+reset
+sgr	1
+down	vt200	0	0	0	3	1	1	text	\u001b[<0;1;1M
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	vt200	0	94	1	3	1	1	text	\u001b[<0;95;2M
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	vt200	0	222	222	3	1	1	text	\u001b[<0;223;223M
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	vt200	0	0	0	4	1	1	text	\u001b[<0;1;1M
+move	vt200	0	1	0	1	0	0		
+up	vt200	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	vt200	0	94	1	4	1	1	text	\u001b[<0;95;2M
+move	vt200	0	93	1	1	0	0		
+up	vt200	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	vt200	0	222	222	4	1	1	text	\u001b[<0;223;223M
+move	vt200	0	221	222	1	0	0		
+up	vt200	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	vt200	1	0	0	0	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	1
+down	vt200	1	94	1	0	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	1
+down	vt200	1	222	222	0	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	1
+down	vt200	1	223	0	0	0	0		
+move	vt200	1	222	0	1	0	0		
+up	vt200	1	223	0	0	0		
+reset
+sgr	1
+down	vt200	1	0	223	0	0	0		
+move	vt200	1	1	223	1	0	0		
+up	vt200	1	0	223	0	0		
+reset
+sgr	1
+down	vt200	1	0	0	1	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	1
+down	vt200	1	94	1	1	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	1
+down	vt200	1	222	222	1	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	1
+down	vt200	1	0	0	2	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	1
+down	vt200	1	94	1	2	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	1
+down	vt200	1	222	222	2	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	1
+down	vt200	1	0	0	3	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	1
+down	vt200	1	94	1	3	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	1
+down	vt200	1	222	222	3	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	1
+down	vt200	1	0	0	4	0	0		
+move	vt200	1	1	0	1	0	0		
+up	vt200	1	0	0	0	0		
+reset
+sgr	1
+down	vt200	1	94	1	4	0	0		
+move	vt200	1	93	1	1	0	0		
+up	vt200	1	94	1	0	0		
+reset
+sgr	1
+down	vt200	1	222	222	4	0	0		
+move	vt200	1	221	222	1	0	0		
+up	vt200	1	222	222	0	0		
+reset
+sgr	1
+down	vt200	2	0	0	0	1	1	text	\u001b[<8;1;1M
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	vt200	2	94	1	0	1	1	text	\u001b[<8;95;2M
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	vt200	2	222	222	0	1	1	text	\u001b[<8;223;223M
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	vt200	2	223	0	0	1	1	text	\u001b[<8;224;1M
+move	vt200	2	222	0	1	0	0		
+up	vt200	2	223	0	1	1	text	\u001b[<8;224;1m
+reset
+sgr	1
+down	vt200	2	0	223	0	1	1	text	\u001b[<8;1;224M
+move	vt200	2	1	223	1	0	0		
+up	vt200	2	0	223	1	1	text	\u001b[<8;1;224m
+reset
+sgr	1
+down	vt200	2	0	0	1	1	1	text	\u001b[<9;1;1M
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	text	\u001b[<9;1;1m
+reset
+sgr	1
+down	vt200	2	94	1	1	1	1	text	\u001b[<9;95;2M
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	text	\u001b[<9;95;2m
+reset
+sgr	1
+down	vt200	2	222	222	1	1	1	text	\u001b[<9;223;223M
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	text	\u001b[<9;223;223m
+reset
+sgr	1
+down	vt200	2	0	0	2	1	1	text	\u001b[<10;1;1M
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	text	\u001b[<10;1;1m
+reset
+sgr	1
+down	vt200	2	94	1	2	1	1	text	\u001b[<10;95;2M
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	text	\u001b[<10;95;2m
+reset
+sgr	1
+down	vt200	2	222	222	2	1	1	text	\u001b[<10;223;223M
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	text	\u001b[<10;223;223m
+reset
+sgr	1
+down	vt200	2	0	0	3	1	1	text	\u001b[<8;1;1M
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	vt200	2	94	1	3	1	1	text	\u001b[<8;95;2M
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	vt200	2	222	222	3	1	1	text	\u001b[<8;223;223M
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	vt200	2	0	0	4	1	1	text	\u001b[<8;1;1M
+move	vt200	2	1	0	1	0	0		
+up	vt200	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	vt200	2	94	1	4	1	1	text	\u001b[<8;95;2M
+move	vt200	2	93	1	1	0	0		
+up	vt200	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	vt200	2	222	222	4	1	1	text	\u001b[<8;223;223M
+move	vt200	2	221	222	1	0	0		
+up	vt200	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	vt200	3	0	0	0	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	1
+down	vt200	3	94	1	0	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	1
+down	vt200	3	222	222	0	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	1
+down	vt200	3	223	0	0	0	0		
+move	vt200	3	222	0	1	0	0		
+up	vt200	3	223	0	0	0		
+reset
+sgr	1
+down	vt200	3	0	223	0	0	0		
+move	vt200	3	1	223	1	0	0		
+up	vt200	3	0	223	0	0		
+reset
+sgr	1
+down	vt200	3	0	0	1	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	1
+down	vt200	3	94	1	1	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	1
+down	vt200	3	222	222	1	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	1
+down	vt200	3	0	0	2	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	1
+down	vt200	3	94	1	2	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	1
+down	vt200	3	222	222	2	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	1
+down	vt200	3	0	0	3	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	1
+down	vt200	3	94	1	3	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	1
+down	vt200	3	222	222	3	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	1
+down	vt200	3	0	0	4	0	0		
+move	vt200	3	1	0	1	0	0		
+up	vt200	3	0	0	0	0		
+reset
+sgr	1
+down	vt200	3	94	1	4	0	0		
+move	vt200	3	93	1	1	0	0		
+up	vt200	3	94	1	0	0		
+reset
+sgr	1
+down	vt200	3	222	222	4	0	0		
+move	vt200	3	221	222	1	0	0		
+up	vt200	3	222	222	0	0		
+reset
+sgr	1
+down	vt200	4	0	0	0	1	1	text	\u001b[<16;1;1M
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	vt200	4	94	1	0	1	1	text	\u001b[<16;95;2M
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	vt200	4	222	222	0	1	1	text	\u001b[<16;223;223M
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	vt200	4	223	0	0	1	1	text	\u001b[<16;224;1M
+move	vt200	4	222	0	1	0	0		
+up	vt200	4	223	0	1	1	text	\u001b[<16;224;1m
+reset
+sgr	1
+down	vt200	4	0	223	0	1	1	text	\u001b[<16;1;224M
+move	vt200	4	1	223	1	0	0		
+up	vt200	4	0	223	1	1	text	\u001b[<16;1;224m
+reset
+sgr	1
+down	vt200	4	0	0	1	1	1	text	\u001b[<17;1;1M
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	text	\u001b[<17;1;1m
+reset
+sgr	1
+down	vt200	4	94	1	1	1	1	text	\u001b[<17;95;2M
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	text	\u001b[<17;95;2m
+reset
+sgr	1
+down	vt200	4	222	222	1	1	1	text	\u001b[<17;223;223M
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	text	\u001b[<17;223;223m
+reset
+sgr	1
+down	vt200	4	0	0	2	1	1	text	\u001b[<18;1;1M
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	text	\u001b[<18;1;1m
+reset
+sgr	1
+down	vt200	4	94	1	2	1	1	text	\u001b[<18;95;2M
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	text	\u001b[<18;95;2m
+reset
+sgr	1
+down	vt200	4	222	222	2	1	1	text	\u001b[<18;223;223M
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	text	\u001b[<18;223;223m
+reset
+sgr	1
+down	vt200	4	0	0	3	1	1	text	\u001b[<16;1;1M
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	vt200	4	94	1	3	1	1	text	\u001b[<16;95;2M
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	vt200	4	222	222	3	1	1	text	\u001b[<16;223;223M
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	vt200	4	0	0	4	1	1	text	\u001b[<16;1;1M
+move	vt200	4	1	0	1	0	0		
+up	vt200	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	vt200	4	94	1	4	1	1	text	\u001b[<16;95;2M
+move	vt200	4	93	1	1	0	0		
+up	vt200	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	vt200	4	222	222	4	1	1	text	\u001b[<16;223;223M
+move	vt200	4	221	222	1	0	0		
+up	vt200	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	vt200	5	0	0	0	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	1
+down	vt200	5	94	1	0	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	1
+down	vt200	5	222	222	0	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	1
+down	vt200	5	223	0	0	0	0		
+move	vt200	5	222	0	1	0	0		
+up	vt200	5	223	0	0	0		
+reset
+sgr	1
+down	vt200	5	0	223	0	0	0		
+move	vt200	5	1	223	1	0	0		
+up	vt200	5	0	223	0	0		
+reset
+sgr	1
+down	vt200	5	0	0	1	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	1
+down	vt200	5	94	1	1	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	1
+down	vt200	5	222	222	1	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	1
+down	vt200	5	0	0	2	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	1
+down	vt200	5	94	1	2	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	1
+down	vt200	5	222	222	2	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	1
+down	vt200	5	0	0	3	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	1
+down	vt200	5	94	1	3	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	1
+down	vt200	5	222	222	3	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	1
+down	vt200	5	0	0	4	0	0		
+move	vt200	5	1	0	1	0	0		
+up	vt200	5	0	0	0	0		
+reset
+sgr	1
+down	vt200	5	94	1	4	0	0		
+move	vt200	5	93	1	1	0	0		
+up	vt200	5	94	1	0	0		
+reset
+sgr	1
+down	vt200	5	222	222	4	0	0		
+move	vt200	5	221	222	1	0	0		
+up	vt200	5	222	222	0	0		
+reset
+sgr	1
+down	vt200	6	0	0	0	1	1	text	\u001b[<24;1;1M
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	vt200	6	94	1	0	1	1	text	\u001b[<24;95;2M
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	vt200	6	222	222	0	1	1	text	\u001b[<24;223;223M
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	vt200	6	223	0	0	1	1	text	\u001b[<24;224;1M
+move	vt200	6	222	0	1	0	0		
+up	vt200	6	223	0	1	1	text	\u001b[<24;224;1m
+reset
+sgr	1
+down	vt200	6	0	223	0	1	1	text	\u001b[<24;1;224M
+move	vt200	6	1	223	1	0	0		
+up	vt200	6	0	223	1	1	text	\u001b[<24;1;224m
+reset
+sgr	1
+down	vt200	6	0	0	1	1	1	text	\u001b[<25;1;1M
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	text	\u001b[<25;1;1m
+reset
+sgr	1
+down	vt200	6	94	1	1	1	1	text	\u001b[<25;95;2M
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	text	\u001b[<25;95;2m
+reset
+sgr	1
+down	vt200	6	222	222	1	1	1	text	\u001b[<25;223;223M
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	text	\u001b[<25;223;223m
+reset
+sgr	1
+down	vt200	6	0	0	2	1	1	text	\u001b[<26;1;1M
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	text	\u001b[<26;1;1m
+reset
+sgr	1
+down	vt200	6	94	1	2	1	1	text	\u001b[<26;95;2M
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	text	\u001b[<26;95;2m
+reset
+sgr	1
+down	vt200	6	222	222	2	1	1	text	\u001b[<26;223;223M
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	text	\u001b[<26;223;223m
+reset
+sgr	1
+down	vt200	6	0	0	3	1	1	text	\u001b[<24;1;1M
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	vt200	6	94	1	3	1	1	text	\u001b[<24;95;2M
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	vt200	6	222	222	3	1	1	text	\u001b[<24;223;223M
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	vt200	6	0	0	4	1	1	text	\u001b[<24;1;1M
+move	vt200	6	1	0	1	0	0		
+up	vt200	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	vt200	6	94	1	4	1	1	text	\u001b[<24;95;2M
+move	vt200	6	93	1	1	0	0		
+up	vt200	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	vt200	6	222	222	4	1	1	text	\u001b[<24;223;223M
+move	vt200	6	221	222	1	0	0		
+up	vt200	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	vt200	7	0	0	0	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	1
+down	vt200	7	94	1	0	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	1
+down	vt200	7	222	222	0	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	1
+down	vt200	7	223	0	0	0	0		
+move	vt200	7	222	0	1	0	0		
+up	vt200	7	223	0	0	0		
+reset
+sgr	1
+down	vt200	7	0	223	0	0	0		
+move	vt200	7	1	223	1	0	0		
+up	vt200	7	0	223	0	0		
+reset
+sgr	1
+down	vt200	7	0	0	1	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	1
+down	vt200	7	94	1	1	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	1
+down	vt200	7	222	222	1	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	1
+down	vt200	7	0	0	2	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	1
+down	vt200	7	94	1	2	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	1
+down	vt200	7	222	222	2	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	1
+down	vt200	7	0	0	3	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	1
+down	vt200	7	94	1	3	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	1
+down	vt200	7	222	222	3	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	1
+down	vt200	7	0	0	4	0	0		
+move	vt200	7	1	0	1	0	0		
+up	vt200	7	0	0	0	0		
+reset
+sgr	1
+down	vt200	7	94	1	4	0	0		
+move	vt200	7	93	1	1	0	0		
+up	vt200	7	94	1	0	0		
+reset
+sgr	1
+down	vt200	7	222	222	4	0	0		
+move	vt200	7	221	222	1	0	0		
+up	vt200	7	222	222	0	0		
+reset
+sgr	1
+down	drag	0	0	0	0	1	1	text	\u001b[<0;1;1M
+move	drag	0	1	0	1	0	1	text	\u001b[<32;2;1M
+up	drag	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	drag	0	94	1	0	1	1	text	\u001b[<0;95;2M
+move	drag	0	93	1	1	0	1	text	\u001b[<32;94;2M
+up	drag	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	drag	0	222	222	0	1	1	text	\u001b[<0;223;223M
+move	drag	0	221	222	1	0	1	text	\u001b[<32;222;223M
+up	drag	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	drag	0	223	0	0	1	1	text	\u001b[<0;224;1M
+move	drag	0	222	0	1	0	1	text	\u001b[<32;223;1M
+up	drag	0	223	0	1	1	text	\u001b[<0;224;1m
+reset
+sgr	1
+down	drag	0	0	223	0	1	1	text	\u001b[<0;1;224M
+move	drag	0	1	223	1	0	1	text	\u001b[<32;2;224M
+up	drag	0	0	223	1	1	text	\u001b[<0;1;224m
+reset
+sgr	1
+down	drag	0	0	0	1	1	1	text	\u001b[<1;1;1M
+move	drag	0	1	0	1	0	1	text	\u001b[<33;2;1M
+up	drag	0	0	0	1	1	text	\u001b[<1;1;1m
+reset
+sgr	1
+down	drag	0	94	1	1	1	1	text	\u001b[<1;95;2M
+move	drag	0	93	1	1	0	1	text	\u001b[<33;94;2M
+up	drag	0	94	1	1	1	text	\u001b[<1;95;2m
+reset
+sgr	1
+down	drag	0	222	222	1	1	1	text	\u001b[<1;223;223M
+move	drag	0	221	222	1	0	1	text	\u001b[<33;222;223M
+up	drag	0	222	222	1	1	text	\u001b[<1;223;223m
+reset
+sgr	1
+down	drag	0	0	0	2	1	1	text	\u001b[<2;1;1M
+move	drag	0	1	0	1	0	1	text	\u001b[<34;2;1M
+up	drag	0	0	0	1	1	text	\u001b[<2;1;1m
+reset
+sgr	1
+down	drag	0	94	1	2	1	1	text	\u001b[<2;95;2M
+move	drag	0	93	1	1	0	1	text	\u001b[<34;94;2M
+up	drag	0	94	1	1	1	text	\u001b[<2;95;2m
+reset
+sgr	1
+down	drag	0	222	222	2	1	1	text	\u001b[<2;223;223M
+move	drag	0	221	222	1	0	1	text	\u001b[<34;222;223M
+up	drag	0	222	222	1	1	text	\u001b[<2;223;223m
+reset
+sgr	1
+down	drag	0	0	0	3	1	1	text	\u001b[<0;1;1M
+move	drag	0	1	0	1	0	1	text	\u001b[<32;2;1M
+up	drag	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	drag	0	94	1	3	1	1	text	\u001b[<0;95;2M
+move	drag	0	93	1	1	0	1	text	\u001b[<32;94;2M
+up	drag	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	drag	0	222	222	3	1	1	text	\u001b[<0;223;223M
+move	drag	0	221	222	1	0	1	text	\u001b[<32;222;223M
+up	drag	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	drag	0	0	0	4	1	1	text	\u001b[<0;1;1M
+move	drag	0	1	0	1	0	1	text	\u001b[<32;2;1M
+up	drag	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	drag	0	94	1	4	1	1	text	\u001b[<0;95;2M
+move	drag	0	93	1	1	0	1	text	\u001b[<32;94;2M
+up	drag	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	drag	0	222	222	4	1	1	text	\u001b[<0;223;223M
+move	drag	0	221	222	1	0	1	text	\u001b[<32;222;223M
+up	drag	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	drag	1	0	0	0	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	1
+down	drag	1	94	1	0	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	1
+down	drag	1	222	222	0	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	1
+down	drag	1	223	0	0	0	0		
+move	drag	1	222	0	1	0	0		
+up	drag	1	223	0	0	0		
+reset
+sgr	1
+down	drag	1	0	223	0	0	0		
+move	drag	1	1	223	1	0	0		
+up	drag	1	0	223	0	0		
+reset
+sgr	1
+down	drag	1	0	0	1	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	1
+down	drag	1	94	1	1	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	1
+down	drag	1	222	222	1	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	1
+down	drag	1	0	0	2	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	1
+down	drag	1	94	1	2	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	1
+down	drag	1	222	222	2	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	1
+down	drag	1	0	0	3	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	1
+down	drag	1	94	1	3	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	1
+down	drag	1	222	222	3	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	1
+down	drag	1	0	0	4	0	0		
+move	drag	1	1	0	1	0	0		
+up	drag	1	0	0	0	0		
+reset
+sgr	1
+down	drag	1	94	1	4	0	0		
+move	drag	1	93	1	1	0	0		
+up	drag	1	94	1	0	0		
+reset
+sgr	1
+down	drag	1	222	222	4	0	0		
+move	drag	1	221	222	1	0	0		
+up	drag	1	222	222	0	0		
+reset
+sgr	1
+down	drag	2	0	0	0	1	1	text	\u001b[<8;1;1M
+move	drag	2	1	0	1	0	1	text	\u001b[<40;2;1M
+up	drag	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	drag	2	94	1	0	1	1	text	\u001b[<8;95;2M
+move	drag	2	93	1	1	0	1	text	\u001b[<40;94;2M
+up	drag	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	drag	2	222	222	0	1	1	text	\u001b[<8;223;223M
+move	drag	2	221	222	1	0	1	text	\u001b[<40;222;223M
+up	drag	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	drag	2	223	0	0	1	1	text	\u001b[<8;224;1M
+move	drag	2	222	0	1	0	1	text	\u001b[<40;223;1M
+up	drag	2	223	0	1	1	text	\u001b[<8;224;1m
+reset
+sgr	1
+down	drag	2	0	223	0	1	1	text	\u001b[<8;1;224M
+move	drag	2	1	223	1	0	1	text	\u001b[<40;2;224M
+up	drag	2	0	223	1	1	text	\u001b[<8;1;224m
+reset
+sgr	1
+down	drag	2	0	0	1	1	1	text	\u001b[<9;1;1M
+move	drag	2	1	0	1	0	1	text	\u001b[<41;2;1M
+up	drag	2	0	0	1	1	text	\u001b[<9;1;1m
+reset
+sgr	1
+down	drag	2	94	1	1	1	1	text	\u001b[<9;95;2M
+move	drag	2	93	1	1	0	1	text	\u001b[<41;94;2M
+up	drag	2	94	1	1	1	text	\u001b[<9;95;2m
+reset
+sgr	1
+down	drag	2	222	222	1	1	1	text	\u001b[<9;223;223M
+move	drag	2	221	222	1	0	1	text	\u001b[<41;222;223M
+up	drag	2	222	222	1	1	text	\u001b[<9;223;223m
+reset
+sgr	1
+down	drag	2	0	0	2	1	1	text	\u001b[<10;1;1M
+move	drag	2	1	0	1	0	1	text	\u001b[<42;2;1M
+up	drag	2	0	0	1	1	text	\u001b[<10;1;1m
+reset
+sgr	1
+down	drag	2	94	1	2	1	1	text	\u001b[<10;95;2M
+move	drag	2	93	1	1	0	1	text	\u001b[<42;94;2M
+up	drag	2	94	1	1	1	text	\u001b[<10;95;2m
+reset
+sgr	1
+down	drag	2	222	222	2	1	1	text	\u001b[<10;223;223M
+move	drag	2	221	222	1	0	1	text	\u001b[<42;222;223M
+up	drag	2	222	222	1	1	text	\u001b[<10;223;223m
+reset
+sgr	1
+down	drag	2	0	0	3	1	1	text	\u001b[<8;1;1M
+move	drag	2	1	0	1	0	1	text	\u001b[<40;2;1M
+up	drag	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	drag	2	94	1	3	1	1	text	\u001b[<8;95;2M
+move	drag	2	93	1	1	0	1	text	\u001b[<40;94;2M
+up	drag	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	drag	2	222	222	3	1	1	text	\u001b[<8;223;223M
+move	drag	2	221	222	1	0	1	text	\u001b[<40;222;223M
+up	drag	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	drag	2	0	0	4	1	1	text	\u001b[<8;1;1M
+move	drag	2	1	0	1	0	1	text	\u001b[<40;2;1M
+up	drag	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	drag	2	94	1	4	1	1	text	\u001b[<8;95;2M
+move	drag	2	93	1	1	0	1	text	\u001b[<40;94;2M
+up	drag	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	drag	2	222	222	4	1	1	text	\u001b[<8;223;223M
+move	drag	2	221	222	1	0	1	text	\u001b[<40;222;223M
+up	drag	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	drag	3	0	0	0	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	1
+down	drag	3	94	1	0	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	1
+down	drag	3	222	222	0	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	1
+down	drag	3	223	0	0	0	0		
+move	drag	3	222	0	1	0	0		
+up	drag	3	223	0	0	0		
+reset
+sgr	1
+down	drag	3	0	223	0	0	0		
+move	drag	3	1	223	1	0	0		
+up	drag	3	0	223	0	0		
+reset
+sgr	1
+down	drag	3	0	0	1	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	1
+down	drag	3	94	1	1	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	1
+down	drag	3	222	222	1	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	1
+down	drag	3	0	0	2	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	1
+down	drag	3	94	1	2	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	1
+down	drag	3	222	222	2	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	1
+down	drag	3	0	0	3	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	1
+down	drag	3	94	1	3	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	1
+down	drag	3	222	222	3	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	1
+down	drag	3	0	0	4	0	0		
+move	drag	3	1	0	1	0	0		
+up	drag	3	0	0	0	0		
+reset
+sgr	1
+down	drag	3	94	1	4	0	0		
+move	drag	3	93	1	1	0	0		
+up	drag	3	94	1	0	0		
+reset
+sgr	1
+down	drag	3	222	222	4	0	0		
+move	drag	3	221	222	1	0	0		
+up	drag	3	222	222	0	0		
+reset
+sgr	1
+down	drag	4	0	0	0	1	1	text	\u001b[<16;1;1M
+move	drag	4	1	0	1	0	1	text	\u001b[<48;2;1M
+up	drag	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	drag	4	94	1	0	1	1	text	\u001b[<16;95;2M
+move	drag	4	93	1	1	0	1	text	\u001b[<48;94;2M
+up	drag	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	drag	4	222	222	0	1	1	text	\u001b[<16;223;223M
+move	drag	4	221	222	1	0	1	text	\u001b[<48;222;223M
+up	drag	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	drag	4	223	0	0	1	1	text	\u001b[<16;224;1M
+move	drag	4	222	0	1	0	1	text	\u001b[<48;223;1M
+up	drag	4	223	0	1	1	text	\u001b[<16;224;1m
+reset
+sgr	1
+down	drag	4	0	223	0	1	1	text	\u001b[<16;1;224M
+move	drag	4	1	223	1	0	1	text	\u001b[<48;2;224M
+up	drag	4	0	223	1	1	text	\u001b[<16;1;224m
+reset
+sgr	1
+down	drag	4	0	0	1	1	1	text	\u001b[<17;1;1M
+move	drag	4	1	0	1	0	1	text	\u001b[<49;2;1M
+up	drag	4	0	0	1	1	text	\u001b[<17;1;1m
+reset
+sgr	1
+down	drag	4	94	1	1	1	1	text	\u001b[<17;95;2M
+move	drag	4	93	1	1	0	1	text	\u001b[<49;94;2M
+up	drag	4	94	1	1	1	text	\u001b[<17;95;2m
+reset
+sgr	1
+down	drag	4	222	222	1	1	1	text	\u001b[<17;223;223M
+move	drag	4	221	222	1	0	1	text	\u001b[<49;222;223M
+up	drag	4	222	222	1	1	text	\u001b[<17;223;223m
+reset
+sgr	1
+down	drag	4	0	0	2	1	1	text	\u001b[<18;1;1M
+move	drag	4	1	0	1	0	1	text	\u001b[<50;2;1M
+up	drag	4	0	0	1	1	text	\u001b[<18;1;1m
+reset
+sgr	1
+down	drag	4	94	1	2	1	1	text	\u001b[<18;95;2M
+move	drag	4	93	1	1	0	1	text	\u001b[<50;94;2M
+up	drag	4	94	1	1	1	text	\u001b[<18;95;2m
+reset
+sgr	1
+down	drag	4	222	222	2	1	1	text	\u001b[<18;223;223M
+move	drag	4	221	222	1	0	1	text	\u001b[<50;222;223M
+up	drag	4	222	222	1	1	text	\u001b[<18;223;223m
+reset
+sgr	1
+down	drag	4	0	0	3	1	1	text	\u001b[<16;1;1M
+move	drag	4	1	0	1	0	1	text	\u001b[<48;2;1M
+up	drag	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	drag	4	94	1	3	1	1	text	\u001b[<16;95;2M
+move	drag	4	93	1	1	0	1	text	\u001b[<48;94;2M
+up	drag	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	drag	4	222	222	3	1	1	text	\u001b[<16;223;223M
+move	drag	4	221	222	1	0	1	text	\u001b[<48;222;223M
+up	drag	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	drag	4	0	0	4	1	1	text	\u001b[<16;1;1M
+move	drag	4	1	0	1	0	1	text	\u001b[<48;2;1M
+up	drag	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	drag	4	94	1	4	1	1	text	\u001b[<16;95;2M
+move	drag	4	93	1	1	0	1	text	\u001b[<48;94;2M
+up	drag	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	drag	4	222	222	4	1	1	text	\u001b[<16;223;223M
+move	drag	4	221	222	1	0	1	text	\u001b[<48;222;223M
+up	drag	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	drag	5	0	0	0	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	1
+down	drag	5	94	1	0	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	1
+down	drag	5	222	222	0	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	1
+down	drag	5	223	0	0	0	0		
+move	drag	5	222	0	1	0	0		
+up	drag	5	223	0	0	0		
+reset
+sgr	1
+down	drag	5	0	223	0	0	0		
+move	drag	5	1	223	1	0	0		
+up	drag	5	0	223	0	0		
+reset
+sgr	1
+down	drag	5	0	0	1	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	1
+down	drag	5	94	1	1	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	1
+down	drag	5	222	222	1	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	1
+down	drag	5	0	0	2	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	1
+down	drag	5	94	1	2	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	1
+down	drag	5	222	222	2	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	1
+down	drag	5	0	0	3	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	1
+down	drag	5	94	1	3	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	1
+down	drag	5	222	222	3	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	1
+down	drag	5	0	0	4	0	0		
+move	drag	5	1	0	1	0	0		
+up	drag	5	0	0	0	0		
+reset
+sgr	1
+down	drag	5	94	1	4	0	0		
+move	drag	5	93	1	1	0	0		
+up	drag	5	94	1	0	0		
+reset
+sgr	1
+down	drag	5	222	222	4	0	0		
+move	drag	5	221	222	1	0	0		
+up	drag	5	222	222	0	0		
+reset
+sgr	1
+down	drag	6	0	0	0	1	1	text	\u001b[<24;1;1M
+move	drag	6	1	0	1	0	1	text	\u001b[<56;2;1M
+up	drag	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	drag	6	94	1	0	1	1	text	\u001b[<24;95;2M
+move	drag	6	93	1	1	0	1	text	\u001b[<56;94;2M
+up	drag	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	drag	6	222	222	0	1	1	text	\u001b[<24;223;223M
+move	drag	6	221	222	1	0	1	text	\u001b[<56;222;223M
+up	drag	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	drag	6	223	0	0	1	1	text	\u001b[<24;224;1M
+move	drag	6	222	0	1	0	1	text	\u001b[<56;223;1M
+up	drag	6	223	0	1	1	text	\u001b[<24;224;1m
+reset
+sgr	1
+down	drag	6	0	223	0	1	1	text	\u001b[<24;1;224M
+move	drag	6	1	223	1	0	1	text	\u001b[<56;2;224M
+up	drag	6	0	223	1	1	text	\u001b[<24;1;224m
+reset
+sgr	1
+down	drag	6	0	0	1	1	1	text	\u001b[<25;1;1M
+move	drag	6	1	0	1	0	1	text	\u001b[<57;2;1M
+up	drag	6	0	0	1	1	text	\u001b[<25;1;1m
+reset
+sgr	1
+down	drag	6	94	1	1	1	1	text	\u001b[<25;95;2M
+move	drag	6	93	1	1	0	1	text	\u001b[<57;94;2M
+up	drag	6	94	1	1	1	text	\u001b[<25;95;2m
+reset
+sgr	1
+down	drag	6	222	222	1	1	1	text	\u001b[<25;223;223M
+move	drag	6	221	222	1	0	1	text	\u001b[<57;222;223M
+up	drag	6	222	222	1	1	text	\u001b[<25;223;223m
+reset
+sgr	1
+down	drag	6	0	0	2	1	1	text	\u001b[<26;1;1M
+move	drag	6	1	0	1	0	1	text	\u001b[<58;2;1M
+up	drag	6	0	0	1	1	text	\u001b[<26;1;1m
+reset
+sgr	1
+down	drag	6	94	1	2	1	1	text	\u001b[<26;95;2M
+move	drag	6	93	1	1	0	1	text	\u001b[<58;94;2M
+up	drag	6	94	1	1	1	text	\u001b[<26;95;2m
+reset
+sgr	1
+down	drag	6	222	222	2	1	1	text	\u001b[<26;223;223M
+move	drag	6	221	222	1	0	1	text	\u001b[<58;222;223M
+up	drag	6	222	222	1	1	text	\u001b[<26;223;223m
+reset
+sgr	1
+down	drag	6	0	0	3	1	1	text	\u001b[<24;1;1M
+move	drag	6	1	0	1	0	1	text	\u001b[<56;2;1M
+up	drag	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	drag	6	94	1	3	1	1	text	\u001b[<24;95;2M
+move	drag	6	93	1	1	0	1	text	\u001b[<56;94;2M
+up	drag	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	drag	6	222	222	3	1	1	text	\u001b[<24;223;223M
+move	drag	6	221	222	1	0	1	text	\u001b[<56;222;223M
+up	drag	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	drag	6	0	0	4	1	1	text	\u001b[<24;1;1M
+move	drag	6	1	0	1	0	1	text	\u001b[<56;2;1M
+up	drag	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	drag	6	94	1	4	1	1	text	\u001b[<24;95;2M
+move	drag	6	93	1	1	0	1	text	\u001b[<56;94;2M
+up	drag	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	drag	6	222	222	4	1	1	text	\u001b[<24;223;223M
+move	drag	6	221	222	1	0	1	text	\u001b[<56;222;223M
+up	drag	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	drag	7	0	0	0	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	1
+down	drag	7	94	1	0	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	1
+down	drag	7	222	222	0	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	1
+down	drag	7	223	0	0	0	0		
+move	drag	7	222	0	1	0	0		
+up	drag	7	223	0	0	0		
+reset
+sgr	1
+down	drag	7	0	223	0	0	0		
+move	drag	7	1	223	1	0	0		
+up	drag	7	0	223	0	0		
+reset
+sgr	1
+down	drag	7	0	0	1	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	1
+down	drag	7	94	1	1	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	1
+down	drag	7	222	222	1	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	1
+down	drag	7	0	0	2	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	1
+down	drag	7	94	1	2	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	1
+down	drag	7	222	222	2	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	1
+down	drag	7	0	0	3	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	1
+down	drag	7	94	1	3	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	1
+down	drag	7	222	222	3	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	1
+down	drag	7	0	0	4	0	0		
+move	drag	7	1	0	1	0	0		
+up	drag	7	0	0	0	0		
+reset
+sgr	1
+down	drag	7	94	1	4	0	0		
+move	drag	7	93	1	1	0	0		
+up	drag	7	94	1	0	0		
+reset
+sgr	1
+down	drag	7	222	222	4	0	0		
+move	drag	7	221	222	1	0	0		
+up	drag	7	222	222	0	0		
+reset
+sgr	1
+down	any	0	0	0	0	1	1	text	\u001b[<0;1;1M
+move	any	0	1	0	1	0	1	text	\u001b[<32;2;1M
+up	any	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	any	0	94	1	0	1	1	text	\u001b[<0;95;2M
+move	any	0	93	1	1	0	1	text	\u001b[<32;94;2M
+up	any	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	any	0	222	222	0	1	1	text	\u001b[<0;223;223M
+move	any	0	221	222	1	0	1	text	\u001b[<32;222;223M
+up	any	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	any	0	223	0	0	1	1	text	\u001b[<0;224;1M
+move	any	0	222	0	1	0	1	text	\u001b[<32;223;1M
+up	any	0	223	0	1	1	text	\u001b[<0;224;1m
+reset
+sgr	1
+down	any	0	0	223	0	1	1	text	\u001b[<0;1;224M
+move	any	0	1	223	1	0	1	text	\u001b[<32;2;224M
+up	any	0	0	223	1	1	text	\u001b[<0;1;224m
+reset
+sgr	1
+down	any	0	0	0	1	1	1	text	\u001b[<1;1;1M
+move	any	0	1	0	1	0	1	text	\u001b[<33;2;1M
+up	any	0	0	0	1	1	text	\u001b[<1;1;1m
+reset
+sgr	1
+down	any	0	94	1	1	1	1	text	\u001b[<1;95;2M
+move	any	0	93	1	1	0	1	text	\u001b[<33;94;2M
+up	any	0	94	1	1	1	text	\u001b[<1;95;2m
+reset
+sgr	1
+down	any	0	222	222	1	1	1	text	\u001b[<1;223;223M
+move	any	0	221	222	1	0	1	text	\u001b[<33;222;223M
+up	any	0	222	222	1	1	text	\u001b[<1;223;223m
+reset
+sgr	1
+down	any	0	0	0	2	1	1	text	\u001b[<2;1;1M
+move	any	0	1	0	1	0	1	text	\u001b[<34;2;1M
+up	any	0	0	0	1	1	text	\u001b[<2;1;1m
+reset
+sgr	1
+down	any	0	94	1	2	1	1	text	\u001b[<2;95;2M
+move	any	0	93	1	1	0	1	text	\u001b[<34;94;2M
+up	any	0	94	1	1	1	text	\u001b[<2;95;2m
+reset
+sgr	1
+down	any	0	222	222	2	1	1	text	\u001b[<2;223;223M
+move	any	0	221	222	1	0	1	text	\u001b[<34;222;223M
+up	any	0	222	222	1	1	text	\u001b[<2;223;223m
+reset
+sgr	1
+down	any	0	0	0	3	1	1	text	\u001b[<0;1;1M
+move	any	0	1	0	1	0	1	text	\u001b[<32;2;1M
+up	any	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	any	0	94	1	3	1	1	text	\u001b[<0;95;2M
+move	any	0	93	1	1	0	1	text	\u001b[<32;94;2M
+up	any	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	any	0	222	222	3	1	1	text	\u001b[<0;223;223M
+move	any	0	221	222	1	0	1	text	\u001b[<32;222;223M
+up	any	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	any	0	0	0	4	1	1	text	\u001b[<0;1;1M
+move	any	0	1	0	1	0	1	text	\u001b[<32;2;1M
+up	any	0	0	0	1	1	text	\u001b[<0;1;1m
+reset
+sgr	1
+down	any	0	94	1	4	1	1	text	\u001b[<0;95;2M
+move	any	0	93	1	1	0	1	text	\u001b[<32;94;2M
+up	any	0	94	1	1	1	text	\u001b[<0;95;2m
+reset
+sgr	1
+down	any	0	222	222	4	1	1	text	\u001b[<0;223;223M
+move	any	0	221	222	1	0	1	text	\u001b[<32;222;223M
+up	any	0	222	222	1	1	text	\u001b[<0;223;223m
+reset
+sgr	1
+down	any	1	0	0	0	0	0		
+move	any	1	1	0	1	0	1	text	\u001b[<39;2;1M
+up	any	1	0	0	0	0		
+reset
+sgr	1
+down	any	1	94	1	0	0	0		
+move	any	1	93	1	1	0	1	text	\u001b[<39;94;2M
+up	any	1	94	1	0	0		
+reset
+sgr	1
+down	any	1	222	222	0	0	0		
+move	any	1	221	222	1	0	1	text	\u001b[<39;222;223M
+up	any	1	222	222	0	0		
+reset
+sgr	1
+down	any	1	223	0	0	0	0		
+move	any	1	222	0	1	0	1	text	\u001b[<39;223;1M
+up	any	1	223	0	0	0		
+reset
+sgr	1
+down	any	1	0	223	0	0	0		
+move	any	1	1	223	1	0	1	text	\u001b[<39;2;224M
+up	any	1	0	223	0	0		
+reset
+sgr	1
+down	any	1	0	0	1	0	0		
+move	any	1	1	0	1	0	1	text	\u001b[<39;2;1M
+up	any	1	0	0	0	0		
+reset
+sgr	1
+down	any	1	94	1	1	0	0		
+move	any	1	93	1	1	0	1	text	\u001b[<39;94;2M
+up	any	1	94	1	0	0		
+reset
+sgr	1
+down	any	1	222	222	1	0	0		
+move	any	1	221	222	1	0	1	text	\u001b[<39;222;223M
+up	any	1	222	222	0	0		
+reset
+sgr	1
+down	any	1	0	0	2	0	0		
+move	any	1	1	0	1	0	1	text	\u001b[<39;2;1M
+up	any	1	0	0	0	0		
+reset
+sgr	1
+down	any	1	94	1	2	0	0		
+move	any	1	93	1	1	0	1	text	\u001b[<39;94;2M
+up	any	1	94	1	0	0		
+reset
+sgr	1
+down	any	1	222	222	2	0	0		
+move	any	1	221	222	1	0	1	text	\u001b[<39;222;223M
+up	any	1	222	222	0	0		
+reset
+sgr	1
+down	any	1	0	0	3	0	0		
+move	any	1	1	0	1	0	1	text	\u001b[<39;2;1M
+up	any	1	0	0	0	0		
+reset
+sgr	1
+down	any	1	94	1	3	0	0		
+move	any	1	93	1	1	0	1	text	\u001b[<39;94;2M
+up	any	1	94	1	0	0		
+reset
+sgr	1
+down	any	1	222	222	3	0	0		
+move	any	1	221	222	1	0	1	text	\u001b[<39;222;223M
+up	any	1	222	222	0	0		
+reset
+sgr	1
+down	any	1	0	0	4	0	0		
+move	any	1	1	0	1	0	1	text	\u001b[<39;2;1M
+up	any	1	0	0	0	0		
+reset
+sgr	1
+down	any	1	94	1	4	0	0		
+move	any	1	93	1	1	0	1	text	\u001b[<39;94;2M
+up	any	1	94	1	0	0		
+reset
+sgr	1
+down	any	1	222	222	4	0	0		
+move	any	1	221	222	1	0	1	text	\u001b[<39;222;223M
+up	any	1	222	222	0	0		
+reset
+sgr	1
+down	any	2	0	0	0	1	1	text	\u001b[<8;1;1M
+move	any	2	1	0	1	0	1	text	\u001b[<40;2;1M
+up	any	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	any	2	94	1	0	1	1	text	\u001b[<8;95;2M
+move	any	2	93	1	1	0	1	text	\u001b[<40;94;2M
+up	any	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	any	2	222	222	0	1	1	text	\u001b[<8;223;223M
+move	any	2	221	222	1	0	1	text	\u001b[<40;222;223M
+up	any	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	any	2	223	0	0	1	1	text	\u001b[<8;224;1M
+move	any	2	222	0	1	0	1	text	\u001b[<40;223;1M
+up	any	2	223	0	1	1	text	\u001b[<8;224;1m
+reset
+sgr	1
+down	any	2	0	223	0	1	1	text	\u001b[<8;1;224M
+move	any	2	1	223	1	0	1	text	\u001b[<40;2;224M
+up	any	2	0	223	1	1	text	\u001b[<8;1;224m
+reset
+sgr	1
+down	any	2	0	0	1	1	1	text	\u001b[<9;1;1M
+move	any	2	1	0	1	0	1	text	\u001b[<41;2;1M
+up	any	2	0	0	1	1	text	\u001b[<9;1;1m
+reset
+sgr	1
+down	any	2	94	1	1	1	1	text	\u001b[<9;95;2M
+move	any	2	93	1	1	0	1	text	\u001b[<41;94;2M
+up	any	2	94	1	1	1	text	\u001b[<9;95;2m
+reset
+sgr	1
+down	any	2	222	222	1	1	1	text	\u001b[<9;223;223M
+move	any	2	221	222	1	0	1	text	\u001b[<41;222;223M
+up	any	2	222	222	1	1	text	\u001b[<9;223;223m
+reset
+sgr	1
+down	any	2	0	0	2	1	1	text	\u001b[<10;1;1M
+move	any	2	1	0	1	0	1	text	\u001b[<42;2;1M
+up	any	2	0	0	1	1	text	\u001b[<10;1;1m
+reset
+sgr	1
+down	any	2	94	1	2	1	1	text	\u001b[<10;95;2M
+move	any	2	93	1	1	0	1	text	\u001b[<42;94;2M
+up	any	2	94	1	1	1	text	\u001b[<10;95;2m
+reset
+sgr	1
+down	any	2	222	222	2	1	1	text	\u001b[<10;223;223M
+move	any	2	221	222	1	0	1	text	\u001b[<42;222;223M
+up	any	2	222	222	1	1	text	\u001b[<10;223;223m
+reset
+sgr	1
+down	any	2	0	0	3	1	1	text	\u001b[<8;1;1M
+move	any	2	1	0	1	0	1	text	\u001b[<40;2;1M
+up	any	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	any	2	94	1	3	1	1	text	\u001b[<8;95;2M
+move	any	2	93	1	1	0	1	text	\u001b[<40;94;2M
+up	any	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	any	2	222	222	3	1	1	text	\u001b[<8;223;223M
+move	any	2	221	222	1	0	1	text	\u001b[<40;222;223M
+up	any	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	any	2	0	0	4	1	1	text	\u001b[<8;1;1M
+move	any	2	1	0	1	0	1	text	\u001b[<40;2;1M
+up	any	2	0	0	1	1	text	\u001b[<8;1;1m
+reset
+sgr	1
+down	any	2	94	1	4	1	1	text	\u001b[<8;95;2M
+move	any	2	93	1	1	0	1	text	\u001b[<40;94;2M
+up	any	2	94	1	1	1	text	\u001b[<8;95;2m
+reset
+sgr	1
+down	any	2	222	222	4	1	1	text	\u001b[<8;223;223M
+move	any	2	221	222	1	0	1	text	\u001b[<40;222;223M
+up	any	2	222	222	1	1	text	\u001b[<8;223;223m
+reset
+sgr	1
+down	any	3	0	0	0	0	0		
+move	any	3	1	0	1	0	1	text	\u001b[<47;2;1M
+up	any	3	0	0	0	0		
+reset
+sgr	1
+down	any	3	94	1	0	0	0		
+move	any	3	93	1	1	0	1	text	\u001b[<47;94;2M
+up	any	3	94	1	0	0		
+reset
+sgr	1
+down	any	3	222	222	0	0	0		
+move	any	3	221	222	1	0	1	text	\u001b[<47;222;223M
+up	any	3	222	222	0	0		
+reset
+sgr	1
+down	any	3	223	0	0	0	0		
+move	any	3	222	0	1	0	1	text	\u001b[<47;223;1M
+up	any	3	223	0	0	0		
+reset
+sgr	1
+down	any	3	0	223	0	0	0		
+move	any	3	1	223	1	0	1	text	\u001b[<47;2;224M
+up	any	3	0	223	0	0		
+reset
+sgr	1
+down	any	3	0	0	1	0	0		
+move	any	3	1	0	1	0	1	text	\u001b[<47;2;1M
+up	any	3	0	0	0	0		
+reset
+sgr	1
+down	any	3	94	1	1	0	0		
+move	any	3	93	1	1	0	1	text	\u001b[<47;94;2M
+up	any	3	94	1	0	0		
+reset
+sgr	1
+down	any	3	222	222	1	0	0		
+move	any	3	221	222	1	0	1	text	\u001b[<47;222;223M
+up	any	3	222	222	0	0		
+reset
+sgr	1
+down	any	3	0	0	2	0	0		
+move	any	3	1	0	1	0	1	text	\u001b[<47;2;1M
+up	any	3	0	0	0	0		
+reset
+sgr	1
+down	any	3	94	1	2	0	0		
+move	any	3	93	1	1	0	1	text	\u001b[<47;94;2M
+up	any	3	94	1	0	0		
+reset
+sgr	1
+down	any	3	222	222	2	0	0		
+move	any	3	221	222	1	0	1	text	\u001b[<47;222;223M
+up	any	3	222	222	0	0		
+reset
+sgr	1
+down	any	3	0	0	3	0	0		
+move	any	3	1	0	1	0	1	text	\u001b[<47;2;1M
+up	any	3	0	0	0	0		
+reset
+sgr	1
+down	any	3	94	1	3	0	0		
+move	any	3	93	1	1	0	1	text	\u001b[<47;94;2M
+up	any	3	94	1	0	0		
+reset
+sgr	1
+down	any	3	222	222	3	0	0		
+move	any	3	221	222	1	0	1	text	\u001b[<47;222;223M
+up	any	3	222	222	0	0		
+reset
+sgr	1
+down	any	3	0	0	4	0	0		
+move	any	3	1	0	1	0	1	text	\u001b[<47;2;1M
+up	any	3	0	0	0	0		
+reset
+sgr	1
+down	any	3	94	1	4	0	0		
+move	any	3	93	1	1	0	1	text	\u001b[<47;94;2M
+up	any	3	94	1	0	0		
+reset
+sgr	1
+down	any	3	222	222	4	0	0		
+move	any	3	221	222	1	0	1	text	\u001b[<47;222;223M
+up	any	3	222	222	0	0		
+reset
+sgr	1
+down	any	4	0	0	0	1	1	text	\u001b[<16;1;1M
+move	any	4	1	0	1	0	1	text	\u001b[<48;2;1M
+up	any	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	any	4	94	1	0	1	1	text	\u001b[<16;95;2M
+move	any	4	93	1	1	0	1	text	\u001b[<48;94;2M
+up	any	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	any	4	222	222	0	1	1	text	\u001b[<16;223;223M
+move	any	4	221	222	1	0	1	text	\u001b[<48;222;223M
+up	any	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	any	4	223	0	0	1	1	text	\u001b[<16;224;1M
+move	any	4	222	0	1	0	1	text	\u001b[<48;223;1M
+up	any	4	223	0	1	1	text	\u001b[<16;224;1m
+reset
+sgr	1
+down	any	4	0	223	0	1	1	text	\u001b[<16;1;224M
+move	any	4	1	223	1	0	1	text	\u001b[<48;2;224M
+up	any	4	0	223	1	1	text	\u001b[<16;1;224m
+reset
+sgr	1
+down	any	4	0	0	1	1	1	text	\u001b[<17;1;1M
+move	any	4	1	0	1	0	1	text	\u001b[<49;2;1M
+up	any	4	0	0	1	1	text	\u001b[<17;1;1m
+reset
+sgr	1
+down	any	4	94	1	1	1	1	text	\u001b[<17;95;2M
+move	any	4	93	1	1	0	1	text	\u001b[<49;94;2M
+up	any	4	94	1	1	1	text	\u001b[<17;95;2m
+reset
+sgr	1
+down	any	4	222	222	1	1	1	text	\u001b[<17;223;223M
+move	any	4	221	222	1	0	1	text	\u001b[<49;222;223M
+up	any	4	222	222	1	1	text	\u001b[<17;223;223m
+reset
+sgr	1
+down	any	4	0	0	2	1	1	text	\u001b[<18;1;1M
+move	any	4	1	0	1	0	1	text	\u001b[<50;2;1M
+up	any	4	0	0	1	1	text	\u001b[<18;1;1m
+reset
+sgr	1
+down	any	4	94	1	2	1	1	text	\u001b[<18;95;2M
+move	any	4	93	1	1	0	1	text	\u001b[<50;94;2M
+up	any	4	94	1	1	1	text	\u001b[<18;95;2m
+reset
+sgr	1
+down	any	4	222	222	2	1	1	text	\u001b[<18;223;223M
+move	any	4	221	222	1	0	1	text	\u001b[<50;222;223M
+up	any	4	222	222	1	1	text	\u001b[<18;223;223m
+reset
+sgr	1
+down	any	4	0	0	3	1	1	text	\u001b[<16;1;1M
+move	any	4	1	0	1	0	1	text	\u001b[<48;2;1M
+up	any	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	any	4	94	1	3	1	1	text	\u001b[<16;95;2M
+move	any	4	93	1	1	0	1	text	\u001b[<48;94;2M
+up	any	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	any	4	222	222	3	1	1	text	\u001b[<16;223;223M
+move	any	4	221	222	1	0	1	text	\u001b[<48;222;223M
+up	any	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	any	4	0	0	4	1	1	text	\u001b[<16;1;1M
+move	any	4	1	0	1	0	1	text	\u001b[<48;2;1M
+up	any	4	0	0	1	1	text	\u001b[<16;1;1m
+reset
+sgr	1
+down	any	4	94	1	4	1	1	text	\u001b[<16;95;2M
+move	any	4	93	1	1	0	1	text	\u001b[<48;94;2M
+up	any	4	94	1	1	1	text	\u001b[<16;95;2m
+reset
+sgr	1
+down	any	4	222	222	4	1	1	text	\u001b[<16;223;223M
+move	any	4	221	222	1	0	1	text	\u001b[<48;222;223M
+up	any	4	222	222	1	1	text	\u001b[<16;223;223m
+reset
+sgr	1
+down	any	5	0	0	0	0	0		
+move	any	5	1	0	1	0	1	text	\u001b[<55;2;1M
+up	any	5	0	0	0	0		
+reset
+sgr	1
+down	any	5	94	1	0	0	0		
+move	any	5	93	1	1	0	1	text	\u001b[<55;94;2M
+up	any	5	94	1	0	0		
+reset
+sgr	1
+down	any	5	222	222	0	0	0		
+move	any	5	221	222	1	0	1	text	\u001b[<55;222;223M
+up	any	5	222	222	0	0		
+reset
+sgr	1
+down	any	5	223	0	0	0	0		
+move	any	5	222	0	1	0	1	text	\u001b[<55;223;1M
+up	any	5	223	0	0	0		
+reset
+sgr	1
+down	any	5	0	223	0	0	0		
+move	any	5	1	223	1	0	1	text	\u001b[<55;2;224M
+up	any	5	0	223	0	0		
+reset
+sgr	1
+down	any	5	0	0	1	0	0		
+move	any	5	1	0	1	0	1	text	\u001b[<55;2;1M
+up	any	5	0	0	0	0		
+reset
+sgr	1
+down	any	5	94	1	1	0	0		
+move	any	5	93	1	1	0	1	text	\u001b[<55;94;2M
+up	any	5	94	1	0	0		
+reset
+sgr	1
+down	any	5	222	222	1	0	0		
+move	any	5	221	222	1	0	1	text	\u001b[<55;222;223M
+up	any	5	222	222	0	0		
+reset
+sgr	1
+down	any	5	0	0	2	0	0		
+move	any	5	1	0	1	0	1	text	\u001b[<55;2;1M
+up	any	5	0	0	0	0		
+reset
+sgr	1
+down	any	5	94	1	2	0	0		
+move	any	5	93	1	1	0	1	text	\u001b[<55;94;2M
+up	any	5	94	1	0	0		
+reset
+sgr	1
+down	any	5	222	222	2	0	0		
+move	any	5	221	222	1	0	1	text	\u001b[<55;222;223M
+up	any	5	222	222	0	0		
+reset
+sgr	1
+down	any	5	0	0	3	0	0		
+move	any	5	1	0	1	0	1	text	\u001b[<55;2;1M
+up	any	5	0	0	0	0		
+reset
+sgr	1
+down	any	5	94	1	3	0	0		
+move	any	5	93	1	1	0	1	text	\u001b[<55;94;2M
+up	any	5	94	1	0	0		
+reset
+sgr	1
+down	any	5	222	222	3	0	0		
+move	any	5	221	222	1	0	1	text	\u001b[<55;222;223M
+up	any	5	222	222	0	0		
+reset
+sgr	1
+down	any	5	0	0	4	0	0		
+move	any	5	1	0	1	0	1	text	\u001b[<55;2;1M
+up	any	5	0	0	0	0		
+reset
+sgr	1
+down	any	5	94	1	4	0	0		
+move	any	5	93	1	1	0	1	text	\u001b[<55;94;2M
+up	any	5	94	1	0	0		
+reset
+sgr	1
+down	any	5	222	222	4	0	0		
+move	any	5	221	222	1	0	1	text	\u001b[<55;222;223M
+up	any	5	222	222	0	0		
+reset
+sgr	1
+down	any	6	0	0	0	1	1	text	\u001b[<24;1;1M
+move	any	6	1	0	1	0	1	text	\u001b[<56;2;1M
+up	any	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	any	6	94	1	0	1	1	text	\u001b[<24;95;2M
+move	any	6	93	1	1	0	1	text	\u001b[<56;94;2M
+up	any	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	any	6	222	222	0	1	1	text	\u001b[<24;223;223M
+move	any	6	221	222	1	0	1	text	\u001b[<56;222;223M
+up	any	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	any	6	223	0	0	1	1	text	\u001b[<24;224;1M
+move	any	6	222	0	1	0	1	text	\u001b[<56;223;1M
+up	any	6	223	0	1	1	text	\u001b[<24;224;1m
+reset
+sgr	1
+down	any	6	0	223	0	1	1	text	\u001b[<24;1;224M
+move	any	6	1	223	1	0	1	text	\u001b[<56;2;224M
+up	any	6	0	223	1	1	text	\u001b[<24;1;224m
+reset
+sgr	1
+down	any	6	0	0	1	1	1	text	\u001b[<25;1;1M
+move	any	6	1	0	1	0	1	text	\u001b[<57;2;1M
+up	any	6	0	0	1	1	text	\u001b[<25;1;1m
+reset
+sgr	1
+down	any	6	94	1	1	1	1	text	\u001b[<25;95;2M
+move	any	6	93	1	1	0	1	text	\u001b[<57;94;2M
+up	any	6	94	1	1	1	text	\u001b[<25;95;2m
+reset
+sgr	1
+down	any	6	222	222	1	1	1	text	\u001b[<25;223;223M
+move	any	6	221	222	1	0	1	text	\u001b[<57;222;223M
+up	any	6	222	222	1	1	text	\u001b[<25;223;223m
+reset
+sgr	1
+down	any	6	0	0	2	1	1	text	\u001b[<26;1;1M
+move	any	6	1	0	1	0	1	text	\u001b[<58;2;1M
+up	any	6	0	0	1	1	text	\u001b[<26;1;1m
+reset
+sgr	1
+down	any	6	94	1	2	1	1	text	\u001b[<26;95;2M
+move	any	6	93	1	1	0	1	text	\u001b[<58;94;2M
+up	any	6	94	1	1	1	text	\u001b[<26;95;2m
+reset
+sgr	1
+down	any	6	222	222	2	1	1	text	\u001b[<26;223;223M
+move	any	6	221	222	1	0	1	text	\u001b[<58;222;223M
+up	any	6	222	222	1	1	text	\u001b[<26;223;223m
+reset
+sgr	1
+down	any	6	0	0	3	1	1	text	\u001b[<24;1;1M
+move	any	6	1	0	1	0	1	text	\u001b[<56;2;1M
+up	any	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	any	6	94	1	3	1	1	text	\u001b[<24;95;2M
+move	any	6	93	1	1	0	1	text	\u001b[<56;94;2M
+up	any	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	any	6	222	222	3	1	1	text	\u001b[<24;223;223M
+move	any	6	221	222	1	0	1	text	\u001b[<56;222;223M
+up	any	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	any	6	0	0	4	1	1	text	\u001b[<24;1;1M
+move	any	6	1	0	1	0	1	text	\u001b[<56;2;1M
+up	any	6	0	0	1	1	text	\u001b[<24;1;1m
+reset
+sgr	1
+down	any	6	94	1	4	1	1	text	\u001b[<24;95;2M
+move	any	6	93	1	1	0	1	text	\u001b[<56;94;2M
+up	any	6	94	1	1	1	text	\u001b[<24;95;2m
+reset
+sgr	1
+down	any	6	222	222	4	1	1	text	\u001b[<24;223;223M
+move	any	6	221	222	1	0	1	text	\u001b[<56;222;223M
+up	any	6	222	222	1	1	text	\u001b[<24;223;223m
+reset
+sgr	1
+down	any	7	0	0	0	0	0		
+move	any	7	1	0	1	0	1	text	\u001b[<63;2;1M
+up	any	7	0	0	0	0		
+reset
+sgr	1
+down	any	7	94	1	0	0	0		
+move	any	7	93	1	1	0	1	text	\u001b[<63;94;2M
+up	any	7	94	1	0	0		
+reset
+sgr	1
+down	any	7	222	222	0	0	0		
+move	any	7	221	222	1	0	1	text	\u001b[<63;222;223M
+up	any	7	222	222	0	0		
+reset
+sgr	1
+down	any	7	223	0	0	0	0		
+move	any	7	222	0	1	0	1	text	\u001b[<63;223;1M
+up	any	7	223	0	0	0		
+reset
+sgr	1
+down	any	7	0	223	0	0	0		
+move	any	7	1	223	1	0	1	text	\u001b[<63;2;224M
+up	any	7	0	223	0	0		
+reset
+sgr	1
+down	any	7	0	0	1	0	0		
+move	any	7	1	0	1	0	1	text	\u001b[<63;2;1M
+up	any	7	0	0	0	0		
+reset
+sgr	1
+down	any	7	94	1	1	0	0		
+move	any	7	93	1	1	0	1	text	\u001b[<63;94;2M
+up	any	7	94	1	0	0		
+reset
+sgr	1
+down	any	7	222	222	1	0	0		
+move	any	7	221	222	1	0	1	text	\u001b[<63;222;223M
+up	any	7	222	222	0	0		
+reset
+sgr	1
+down	any	7	0	0	2	0	0		
+move	any	7	1	0	1	0	1	text	\u001b[<63;2;1M
+up	any	7	0	0	0	0		
+reset
+sgr	1
+down	any	7	94	1	2	0	0		
+move	any	7	93	1	1	0	1	text	\u001b[<63;94;2M
+up	any	7	94	1	0	0		
+reset
+sgr	1
+down	any	7	222	222	2	0	0		
+move	any	7	221	222	1	0	1	text	\u001b[<63;222;223M
+up	any	7	222	222	0	0		
+reset
+sgr	1
+down	any	7	0	0	3	0	0		
+move	any	7	1	0	1	0	1	text	\u001b[<63;2;1M
+up	any	7	0	0	0	0		
+reset
+sgr	1
+down	any	7	94	1	3	0	0		
+move	any	7	93	1	1	0	1	text	\u001b[<63;94;2M
+up	any	7	94	1	0	0		
+reset
+sgr	1
+down	any	7	222	222	3	0	0		
+move	any	7	221	222	1	0	1	text	\u001b[<63;222;223M
+up	any	7	222	222	0	0		
+reset
+sgr	1
+down	any	7	0	0	4	0	0		
+move	any	7	1	0	1	0	1	text	\u001b[<63;2;1M
+up	any	7	0	0	0	0		
+reset
+sgr	1
+down	any	7	94	1	4	0	0		
+move	any	7	93	1	1	0	1	text	\u001b[<63;94;2M
+up	any	7	94	1	0	0		
+reset
+sgr	1
+down	any	7	222	222	4	0	0		
+move	any	7	221	222	1	0	1	text	\u001b[<63;222;223M
+up	any	7	222	222	0	0		
+menu	none	0	0
+menu	none	1	0
+menu	none	2	0
+menu	none	3	0
+menu	none	4	0
+menu	none	5	0
+menu	none	6	0
+menu	none	7	0
+menu	x10	0	1
+menu	x10	1	0
+menu	x10	2	1
+menu	x10	3	0
+menu	x10	4	1
+menu	x10	5	0
+menu	x10	6	1
+menu	x10	7	0
+menu	vt200	0	1
+menu	vt200	1	0
+menu	vt200	2	1
+menu	vt200	3	0
+menu	vt200	4	1
+menu	vt200	5	0
+menu	vt200	6	1
+menu	vt200	7	0
+menu	drag	0	1
+menu	drag	1	0
+menu	drag	2	1
+menu	drag	3	0
+menu	drag	4	1
+menu	drag	5	0
+menu	drag	6	1
+menu	drag	7	0
+menu	any	0	1
+menu	any	1	0
+menu	any	2	1
+menu	any	3	0
+menu	any	4	1
+menu	any	5	0
+menu	any	6	1
+menu	any	7	0
+reset
+sgr	1
+wheel	any	3	0	1	1	1	0	4	0	1	0		
+move	any	0	4	1	0	0	0		
+wheel	any	7	1	2	1	1	0	-0.25	0	1	0		
+wheel	any	0	0	2	1	1	0	1	0	1	0		
+down	any	4	5	72	0	1	1	text	\u001b[<16;6;73M
+move	any	0	1	89	1	0	1	text	\u001b[<32;2;90M
+wheel	any	0	4	0	1	1	0	16.5	0	1	0		
+move	any	0	0	2	1	0	1	text	\u001b[<32;1;3M
+wheel	any	0	2	1	1	1	1	1	0	1	1	text	\u001b[<65;3;2M
+move	vt200	5	4	3	0	0	0		
+wheel	vt200	3	0	3	1	1	0	-1000	0	1	20	text	\u001b[<76;1;4M
+wheel	vt200	6	1	1	1	1	0	4	0	1	0		
+move	vt200	7	4	1	1	0	0		
+move	vt200	0	2	2	1	0	0		
+up	vt200	0	3	2	1	1	text	\u001b[<0;4;3m
+sgr	1
+move	vt200	0	2	3	1	0	0		
+reset
+move	any	0	4	0	1	0	1	legacy	\u001b[MC%!
+wheel	any	7	0	9	1	0	0	0	20	1	0		
+wheel	any	0	2	3	1	0	0	-66	20	1	3	legacy	\u001b[M`#$
+move	any	0	4	0	1	0	0		
+wheel	any	7	200	1	1	0	0	1000	20	1	20	legacy	\u001b[M}\u00e9"
+move	any	0	4	0	0	0	0		
+move	any	0	1	2	1	0	1	legacy	\u001b[MC"#
+up	any	0	1	3	0	0		
+wheel	any	3	0	2	1	0	0	0	20	1	0		
+up	any	0	1	54	0	0		
+down	any	0	3	0	1	1	1	legacy	\u001b[M!$!
+wheel	any	0	5	1	1	1	0	16.5	20	1	0		
+move	any	1	251	252	1	0	0		
+wheel	any	5	5	1	1	1	1	16.5	20	1	17	legacy	\u001b[Mu&"
+move	any	0	2	0	1	0	1	legacy	\u001b[MA#!
+down	any	5	3	3	1	0	0		
+down	any	0	0	0	1	1	1	legacy	\u001b[M!!!
+move	any	0	3	139	1	0	1	legacy	\u001b[MA$\u00ac
+wheel	any	0	4	2	1	1	0	-33	20	1	1	legacy	\u001b[M`%#
+wheel	any	7	1	0	1	1	0	-0.25	20	1	0		
+move	any	0	2	181	1	0	1	legacy	\u001b[MA#\u00d6
+wheel	any	0	3	0	1	1	1	1	20	1	1	legacy	\u001b[Ma$!
+up	any	3	3	3	1	1	legacy	\u001b[M/$$
+wheel	any	0	5	179	1	1	0	-8	20	1	0		
+reset
+sgr	1
+wheel	x10	0	0	2	0	0	0	-0.25	28.5	1	0		
+move	x10	0	3	2	1	0	0		
+wheel	x10	0	5	6	0	0	0	-16.5	28.5	1	0		
+move	x10	3	0	1	1	0	0		
+down	x10	0	8	3	1	1	1	text	\u001b[<1;9;4M
+up	x10	0	0	0	0	0		
+sgr	1
+down	x10	0	0	1	0	1	1	text	\u001b[<0;1;2M
+move	x10	4	5	1	1	0	0		
+move	x10	7	48	2	0	0	0		
+move	x10	3	4	0	1	0	0		
+wheel	x10	0	3	1	0	0	1	66	28.5	1	20	text	\u001b[<65;4;2M
+wheel	x10	0	1	2	0	0	1	0.25	28.5	1	0		
+move	x10	3	3	1	1	0	0		
+up	x10	2	0	0	0	0		
+up	x10	0	3	1	0	0		
+up	x10	0	3	2	0	0		
+move	x10	0	4	170	1	0	0		
+wheel	x10	5	3	3	0	0	0	8	28.5	1	0		
+wheel	x10	0	2	157	0	0	0	4	28.5	1	0		
+reset
+sgr	1
+move	any	7	4	200	1	0	1	text	\u001b[<63;5;201M
+down	any	0	2	1	3	1	1	text	\u001b[<0;3;2M
+up	any	0	0	2	1	1	text	\u001b[<0;1;3m
+wheel	any	3	1	55	0	1	0	8	17.25	1	0		
+move	any	0	1	2	0	0	0		
+down	any	7	4	2	1	0	0		
+wheel	any	5	2	0	0	1	0	1	17.25	1	0		
+down	any	0	2	0	4	1	1	text	\u001b[<0;3;1M
+down	any	2	5	7	3	1	1	text	\u001b[<8;6;8M
+down	any	2	5	202	3	1	1	text	\u001b[<8;6;203M
+move	any	0	2	0	1	0	1	text	\u001b[<32;3;1M
+move	any	5	2	3	1	0	1	text	\u001b[<52;3;4M
+down	any	0	4	1	2	1	1	text	\u001b[<2;5;2M
+wheel	any	6	3	1	0	1	1	66	17.25	1	20	text	\u001b[<89;4;2M
+up	any	3	4	0	1	1	text	\u001b[<14;5;1m
+down	any	0	0	2	1	1	1	text	\u001b[<1;1;3M
+down	any	3	3	2	0	0	0		
+move	any	1	0	0	0	0	1	text	\u001b[<37;1;1M
+down	any	4	5	3	0	1	1	text	\u001b[<16;6;4M
+wheel	any	6	2	3	0	1	0	66	17.25	1	4	text	\u001b[<89;3;4M
+up	any	3	4	0	1	1	text	\u001b[<12;5;1m
+down	any	3	0	1	4	0	0		
+wheel	any	0	4	2	0	1	0	-33	17.25	1	1	text	\u001b[<64;5;3M
+move	any	0	3	208	1	0	1	text	\u001b[<35;4;209M
+down	any	3	4	2	2	0	0		
+reset
+sgr	1
+move	none	6	239	3	1	0	0		
+wheel	none	0	1	1	0	0	0	2.5	20	0	0		
+up	x10	2	1	67	0	0		
+wheel	x10	0	2	3	0	0	0	0.25	20	1	0		
+wheel	drag	1	4	0	0	0	0	0	20	1	0		
+wheel	drag	0	3	2	0	0	0	0	20	1	0		
+wheel	drag	0	3	2	0	0	0	16.5	20	1	0		
+wheel	drag	0	1	3	0	0	0	-16.5	20	1	0		
+up	drag	0	1	1	0	0		
+wheel	vt200	0	1	2	0	0	0	-66	20	1	4	text	\u001b[<64;2;3M
+wheel	vt200	0	1	2	0	0	0	0.25	20	1	0		
+wheel	vt200	0	5	1	0	0	0	1	20	1	0		
+down	vt200	0	1	1	3	1	1	text	\u001b[<0;2;2M
+move	vt200	5	5	2	1	0	0		
+wheel	vt200	1	5	2	0	0	1	8	20	1	8	text	\u001b[<69;6;3M
+move	vt200	0	1	1	0	0	0		
+reset
+wheel	x10	0	2	3	0	1	0	1000	20	1	20	legacy	\u001b[Ma#$
+move	x10	0	2	3	1	0	0		
+wheel	x10	0	1	1	0	1	0	0	20	1	0		
+up	x10	5	0	1	0	0		
+wheel	x10	0	3	3	0	1	0	-1	20	1	0		
+move	x10	0	4	1	1	0	0		
+wheel	x10	0	0	2	0	1	0	120	20	1	6	legacy	\u001b[Ma!#
+move	x10	0	1	3	0	0	0		
+reset
+sgr	1
+up	x10	0	0	27	0	0		
+move	x10	7	2	0	1	0	0		
+sgr	0
+move	x10	0	2	3	1	0	0		
+wheel	x10	5	241	3	0	0	0	8	20	1	0		
+move	x10	7	4	2	1	0	0		
+wheel	x10	0	1	2	0	0	0	-2.5	20	1	0		
+move	x10	0	5	150	1	0	0		
+down	x10	0	4	1	1	1	1	legacy	\u001b[M!%"
+wheel	any	0	5	35	0	0	0	-1000	20	1	20	legacy	\u001b[M`&D
+reset
+sgr	1
+wheel	x10	0	5	1	0	0	0	-8	28.5	1	0		
+move	x10	6	154	2	0	0	0		
+up	x10	0	138	0	0	0		
+wheel	x10	0	77	2	0	0	0	40	28.5	1	1	text	\u001b[<65;78;3M
+move	x10	0	5	0	1	0	0		
+down	x10	0	5	3	0	1	1	text	\u001b[<0;6;4M
+reset
+down	any	5	0	0	3	0	0		
+wheel	any	0	4	98	0	1	0	0	20	1	0		
+wheel	any	0	2	3	0	1	0	66	20	1	3	legacy	\u001b[Ma#$
+wheel	vt200	0	5	3	0	1	1	1	20	1	1	legacy	\u001b[Ma&$
+move	vt200	0	3	82	1	0	0		
+move	vt200	0	2	1	0	0	0		
+down	vt200	0	5	2	0	1	1	legacy	\u001b[M &#
+down	vt200	4	5	1	2	1	1	legacy	\u001b[M2&"
+wheel	vt200	0	22	2	0	1	1	66	20	1	20	legacy	\u001b[Ma7#
+wheel	vt200	7	3	0	0	1	0	-2.5	20	1	0		
+up	vt200	0	3	3	1	1	legacy	\u001b[M#$$
+wheel	vt200	0	0	2	0	1	0	2.5	20	1	0		
+wheel	vt200	0	5	2	0	1	0	40	20	1	2	legacy	\u001b[Ma&#
+wheel	vt200	0	4	1	0	1	0	-0.25	20	1	0		
+move	vt200	1	0	2	1	0	0		
+wheel	vt200	7	0	45	0	1	1	40	20	1	20	legacy	\u001b[M}!N
+wheel	vt200	2	2	80	0	1	0	120	20	1	6	legacy	\u001b[Mi#q
+down	any	0	0	1	2	1	1	legacy	\u001b[M"!"
+wheel	any	0	32	1	0	1	0	33	20	1	1	legacy	\u001b[MaA"
+wheel	any	0	3	0	0	1	1	0.25	20	1	0		
+wheel	any	0	5	1	0	1	0	-2.5	20	1	0		
+move	any	5	4	1	0	0	1	legacy	\u001b[MV%"
+move	any	1	3	0	0	0	1	legacy	\u001b[MF$!
+reset
+wheel	any	0	2	1	0	0	0	0.25	20	1	0		
+wheel	any	0	8	1	0	0	1	16.5	20	1	16	legacy	\u001b[Ma)"
+down	any	0	0	1	4	1	1	legacy	\u001b[M !"
+down	any	0	5	1	0	1	1	legacy	\u001b[M &"
+move	any	0	4	1	1	0	1	legacy	\u001b[M@%"
+move	any	0	3	1	0	0	1	legacy	\u001b[M@$"
+down	any	4	2	201	0	1	1	legacy	\u001b[M0#\u00ea
+down	any	0	0	0	4	1	1	legacy	\u001b[M !!
+move	any	0	1	0	1	0	1	legacy	\u001b[M@"!
+down	any	3	147	169	2	0	0		
+wheel	any	2	4	1	0	1	0	4	20	1	0		
+up	any	4	0	0	1	1	legacy	\u001b[M3!!
+down	any	0	3	3	2	1	1	legacy	\u001b[M"$$
+reset
+sgr	1
+up	drag	4	3	0	0	0		
+wheel	drag	0	5	1	0	0	0	4	28.5	1	0		
+wheel	drag	0	5	3	0	0	0	-4	28.5	1	0		
+move	drag	0	4	3	1	0	0		
+move	drag	0	3	0	1	0	0		
+down	drag	4	4	0	0	1	1	text	\u001b[<16;5;1M
+down	drag	0	2	0	2	1	1	text	\u001b[<2;3;1M
+wheel	drag	0	3	3	0	1	0	0.25	28.5	1	0		
+down	drag	3	0	191	4	0	0		
+down	drag	0	85	31	3	1	1	text	\u001b[<0;86;32M
+wheel	drag	0	2	2	0	1	0	1	28.5	1	0		
+up	drag	2	4	2	1	1	text	\u001b[<8;5;3m
+wheel	drag	0	4	2	0	1	0	-8	28.5	1	0		
+move	drag	2	168	3	0	0	0		
+move	drag	1	3	4	1	0	0		
+down	drag	0	5	3	3	1	1	text	\u001b[<0;6;4M
+wheel	drag	0	0	1	0	1	1	1000	28.5	1	20	text	\u001b[<65;1;2M
+down	drag	0	4	11	0	1	1	text	\u001b[<0;5;12M
+move	drag	2	3	2	1	0	1	text	\u001b[<40;4;3M
+move	drag	0	3	3	1	0	1	text	\u001b[<32;4;4M
+reset
+move	none	0	0	1	1	0	0		
+sgr	0
+up	none	4	2	1	0	0		
+up	none	0	4	2	0	0		
+move	none	0	201	2	1	0	0		
+wheel	none	5	3	2	1	1	0	1000	33	1	1	text	\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB
+down	none	4	51	0	1	0	0		
+move	none	7	2	0	1	0	0		
+wheel	none	0	3	2	1	1	0	-33	33	1	1	text	\u001bOA
+wheel	none	0	3	0	1	1	0	33	33	1	1	text	\u001bOB
+move	none	0	4	2	1	0	0		
+reset
+move	drag	0	3	1	1	0	0		
+up	drag	0	0	3	0	0		
+up	drag	0	0	0	0	0		
+wheel	drag	5	3	3	0	1	0	8	33	1	0		
+down	drag	0	5	2	4	1	1	legacy	\u001b[M &#
+up	drag	5	1	2	1	1	legacy	\u001b[M7"#
+up	drag	0	0	2	0	0		
+reset
+sgr	1
+down	x10	0	0	220	0	1	1	text	\u001b[<0;1;221M
+wheel	any	1	1	1	1	1	0	4	20	1	0		
+wheel	any	1	3	0	1	1	0	2.5	20	1	0		
+wheel	none	0	150	1	1	1	1	1000	20	1	1	text	\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB\u001bOB
+up	x10	0	4	1	0	0		
+down	x10	0	1	1	4	1	1	text	\u001b[<0;2;2M
+wheel	x10	0	3	0	1	1	0	2.5	20	1	0		
+move	x10	6	5	2	1	0	0		
+down	x10	6	5	0	3	1	1	text	\u001b[<0;6;1M
+down	x10	0	4	3	2	1	1	text	\u001b[<2;5;4M
+wheel	x10	0	1	0	1	1	0	8	20	1	0		
+down	x10	6	5	2	0	1	1	text	\u001b[<0;6;3M
+wheel	x10	0	2	107	1	1	0	120	20	1	6	text	\u001b[<65;3;108M
+move	x10	0	1	2	1	0	0		
+wheel	x10	0	4	2	1	1	0	16.5	20	1	1	text	\u001b[<65;5;3M
+up	x10	0	199	2	0	0		
+wheel	x10	0	2	0	1	1	0	0.25	20	1	0		
+wheel	x10	0	1	3	1	1	1	0	20	1	0		
+wheel	x10	0	4	0	1	1	0	33	20	1	1	text	\u001b[<65;5;1M
+move	x10	6	5	1	1	0	0		
+up	drag	1	2	3	0	0		
+sgr	1
+wheel	drag	4	1	32	1	1	0	66	20	1	3	text	\u001b[<81;2;33M
+reset
+wheel	x10	0	0	3	0	0	1	4	17.25	1	4	legacy	\u001b[Ma!$
+wheel	x10	1	0	2	0	0	0	4	17.25	1	0		
+move	x10	2	5	2	0	0	0		
+down	x10	0	1	185	0	1	1	legacy	\u001b[M "\u00da
+sgr	1
+reset
+down	x10	0	2	1	3	1	1	legacy	\u001b[M #"
+wheel	x10	0	4	2	0	1	1	120	0	1	20	legacy	\u001b[Ma%#
+move	x10	0	2	2	1	0	0		
+move	x10	0	20	0	1	0	0		
+up	x10	4	5	3	0	0		
+up	x10	1	2	3	0	0		
+up	x10	0	2	2	0	0		
+move	x10	0	0	3	1	0	0		
+wheel	x10	0	4	3	0	1	0	1	0	1	0		
+reset
+sgr	1
+wheel	any	0	5	3	0	0	0	16.5	33	1	0		
+move	any	3	1	2	1	0	1	text	\u001b[<47;2;3M
+up	any	0	0	0	0	0		
+wheel	any	0	3	3	0	0	0	16.5	33	1	1	text	\u001b[<65;4;4M
+down	any	0	0	2	2	1	1	text	\u001b[<2;1;3M
+wheel	x10	0	5	1	0	0	1	66	33	1	20	text	\u001b[<65;6;2M
+wheel	x10	0	5	3	0	0	0	-2.5	33	1	0		
+wheel	x10	0	0	128	0	0	0	-2.5	33	1	0		
+up	x10	0	1	1	0	0		
+down	x10	1	2	1	3	0	0		
+move	x10	0	1	3	0	0	0		
+wheel	x10	0	194	2	0	0	0	-1000	33	1	20	text	\u001b[<64;195;3M
+wheel	x10	1	2	1	0	0	0	0.25	33	1	0		
+down	x10	0	3	0	3	1	1	text	\u001b[<0;4;1M
+wheel	x10	4	4	90	0	0	1	2.5	33	1	2	text	\u001b[<65;5;91M
+down	x10	0	0	0	4	1	1	text	\u001b[<0;1;1M
+wheel	x10	5	4	0	0	0	0	1	33	1	0		
+reset
+sgr	1
+up	vt200	0	2	2	0	0		
+wheel	vt200	0	3	0	0	1	0	1	0	1	0		
+down	vt200	0	4	1	3	1	1	text	\u001b[<0;5;2M
+move	vt200	0	2	3	0	0	0		
+wheel	vt200	2	0	3	0	0	0	2.5	0	1	0		
+move	vt200	3	2	1	1	0	0		
+move	vt200	5	5	2	0	0	0		
+wheel	vt200	0	3	3	0	0	0	-120	0	1	6	text	\u001b[<64;4;4M
+wheel	vt200	0	2	18	0	0	0	-4	0	1	0		
+reset
+sgr	1
+wheel	vt200	0	3	0	0	1	0	-33	0	1	1	text	\u001b[<64;4;1M
+up	vt200	0	4	2	0	0		
+move	vt200	0	0	0	1	0	0		
+move	vt200	0	4	3	1	0	0		
+wheel	drag	0	259	2	0	1	0	1000	0	1	20	text	\u001b[<65;260;3M
+move	drag	6	254	0	1	0	0		
+down	drag	0	44	2	0	1	1	text	\u001b[<0;45;3M
+move	drag	0	3	1	1	0	1	text	\u001b[<32;4;2M
+wheel	drag	0	103	2	0	1	0	16.5	0	1	0		
+wheel	drag	0	164	154	0	1	0	16.5	0	1	1	text	\u001b[<65;165;155M
+down	drag	6	4	3	2	1	1	text	\u001b[<26;5;4M
+down	drag	4	5	3	0	1	1	text	\u001b[<16;6;4M
+move	drag	1	1	3	1	0	1	text	\u001b[<36;2;4M
+move	drag	0	5	3	1	0	1	text	\u001b[<32;6;4M
+sgr	0
+wheel	drag	0	5	2	0	1	0	1	0	1	0		
+wheel	drag	4	1	1	0	1	0	33	0	1	2	legacy	\u001b[Mq""
+wheel	drag	0	0	1	0	1	0	120	0	1	6	legacy	\u001b[Ma!"
+move	drag	0	3	2	1	0	1	legacy	\u001b[M@$#
+reset
+sgr	1
+wheel	any	0	0	2	0	1	0	1000	28.5	1	20	text	\u001b[<65;1;3M
+up	any	0	3	0	0	0		
+wheel	any	0	0	1	0	1	0	-66	28.5	1	2	text	\u001b[<64;1;2M
+move	any	0	5	4	1	0	1	text	\u001b[<35;6;5M
+down	any	0	5	1	0	1	1	text	\u001b[<0;6;2M
+sgr	0
+down	any	0	2	0	4	1	1	legacy	\u001b[M #!
+wheel	any	0	1	1	0	1	0	8	28.5	1	0		
+reset
+sgr	1
+down	x10	0	5	3	2	1	1	text	\u001b[<2;6;4M
+wheel	x10	0	5	2	1	0	0	120	17.25	1	6	text	\u001b[<65;6;3M
+move	x10	7	4	2	1	0	0		
+wheel	x10	0	3	0	1	0	1	-120	17.25	1	20	text	\u001b[<64;4;1M
+wheel	x10	6	5	1	1	0	0	40	17.25	1	2	text	\u001b[<65;6;2M
+wheel	x10	0	2	2	1	0	0	33	17.25	1	2	text	\u001b[<65;3;3M
+wheel	x10	4	2	3	1	0	0	0	17.25	1	0		
+wheel	x10	0	0	2	1	0	0	40	17.25	1	2	text	\u001b[<65;1;3M
+move	x10	0	245	2	1	0	0		
+down	x10	3	52	2	0	0	0		
+wheel	x10	6	3	1	1	0	0	-120	17.25	1	6	text	\u001b[<64;4;2M
+move	x10	1	2	0	1	0	0		
+wheel	x10	1	1	2	1	0	1	1000	17.25	1	20	text	\u001b[<65;2;3M
+move	x10	2	2	2	1	0	0		
+move	x10	4	2	1	1	0	0		
+reset
+sgr	1
+move	none	0	4	2	0	0	0		
+wheel	none	0	5	2	0	1	0	0	33	1	0		
+up	none	7	3	0	0	0		
+move	none	0	157	2	0	0	0		
+move	none	0	2	0	1	0	0		
+move	none	0	0	3	1	0	0		
+wheel	none	0	5	205	0	1	0	4	33	1	0		
+move	none	1	4	3	0	0	0		
+wheel	none	3	2	0	0	1	1	-16.5	33	1	1	text	\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A\u001b[A
+down	none	0	3	3	0	0	0		
+move	none	2	2	0	1	0	0		
+wheel	none	6	4	3	0	1	0	-4	33	1	0		
+move	none	5	0	2	0	0	0		
+up	none	0	3	1	0	0		
+move	none	0	1	3	1	0	0		
+wheel	drag	0	3	1	0	1	0	33	33	1	1	text	\u001b[<65;4;2M
+sgr	0
+move	drag	1	0	0	1	0	0		
+wheel	drag	7	0	2	0	1	0	33	33	1	1	legacy	\u001b[M}!#
+wheel	drag	0	1	3	0	1	0	0	33	1	0		
+wheel	drag	5	255	1	0	1	0	8	33	1	0		
+wheel	drag	0	2	1	0	1	1	-8	33	1	8	legacy	\u001b[M`#"
+move	none	0	4	2	1	0	0		
+move	none	0	1	2	1	0	0		
+down	none	0	4	0	1	0	0		
+up	none	0	4	2	0	0		
+reset
+move	any	0	2	0	1	0	1	legacy	\u001b[MC#!
+wheel	any	2	4	0	0	1	0	120	28.5	1	4	legacy	\u001b[Mi%!
+wheel	any	0	3	3	0	1	0	-2.5	28.5	1	0		
+wheel	any	0	4	14	0	1	0	2.5	28.5	1	0		
+up	any	0	0	2	0	0		
+wheel	any	0	200	0	0	1	0	33	28.5	1	1	legacy	\u001b[Ma\u00e9!
+move	any	6	5	1	1	0	1	legacy	\u001b[M[&"
+wheel	any	0	5	0	0	1	0	33	28.5	1	1	legacy	\u001b[Ma&!
+down	any	0	0	1	0	1	1	legacy	\u001b[M !"
+wheel	any	0	2	0	0	1	1	1	28.5	1	1	legacy	\u001b[Ma#!
+wheel	any	2	5	1	0	1	0	4	28.5	1	0		
+up	any	0	3	3	1	1	legacy	\u001b[M#$$
+move	any	0	2	1	1	0	1	legacy	\u001b[MC#"
+wheel	any	0	3	1	0	1	0	0	28.5	1	0		
+wheel	any	0	2	3	0	1	0	120	28.5	1	4	legacy	\u001b[Ma#$
+move	any	0	5	2	1	0	1	legacy	\u001b[MC&#
+down	any	5	145	2	1	0	0		
+wheel	any	0	4	0	0	1	0	40	28.5	1	1	legacy	\u001b[Ma%!
+wheel	any	6	1	1	0	0	0	-33	28.5	1	1	legacy	\u001b[Mx""
+wheel	any	0	2	0	0	0	0	66	28.5	1	2	legacy	\u001b[Ma#!
+down	any	0	0	1	0	1	1	legacy	\u001b[M !"
+wheel	any	0	4	2	0	0	1	-33	28.5	1	20	legacy	\u001b[M`%#
+wheel	x10	0	0	3	0	0	1	8	28.5	1	8	legacy	\u001b[Ma!$
+reset
+move	any	0	2	0	1	0	1	legacy	\u001b[MC#!
+up	any	0	1	1	0	0		
+down	any	0	3	0	4	1	1	legacy	\u001b[M $!
+up	any	0	2	1	1	1	legacy	\u001b[M##"
+down	any	0	0	215	3	1	1	legacy	\u001b[M !\u00f8
+move	any	0	4	0	0	0	1	legacy	\u001b[M@%!
+wheel	any	0	4	1	0	1	0	0	33	1	0		
+wheel	any	0	1	0	0	1	0	8	33	1	0		
+wheel	any	4	3	3	0	1	0	1000	33	1	20	legacy	\u001b[Mq$$
+up	any	3	0	175	1	1	legacy	\u001b[M/!\u00d0
+wheel	any	0	5	2	0	1	0	0.25	33	1	0		
+down	none	3	2	0	1	0	0		
+wheel	none	4	2	3	0	1	0	0	33	1	0		
+move	none	3	1	1	0	0	0		
+wheel	none	3	4	1	0	1	0	40	33	1	1	text	\u001b[B
+up	none	7	4	1	0	0		
+up	none	0	3	2	0	0		
+down	none	7	5	3	4	0	0		
+reset
+sgr	1
+down	x10	0	5	0	2	1	1	text	\u001b[<2;6;1M
+up	x10	7	4	2	0	0		
+move	x10	0	3	1	1	0	0		
+move	x10	5	3	0	1	0	0		
+move	x10	4	1	0	1	0	0		
+up	x10	0	3	1	0	0		
+wheel	x10	0	0	1	1	0	1	16.5	0	1	16	text	\u001b[<65;1;2M
+move	x10	0	2	1	1	0	0		
+down	x10	5	1	1	2	0	0		
+down	x10	6	3	135	1	1	1	text	\u001b[<1;4;136M
+move	x10	0	4	2	1	0	0		
+down	x10	3	0	0	2	0	0		
+reset
+sgr	1
+down	vt200	1	1	149	0	0	0		
+wheel	vt200	7	5	0	0	0	0	8	20	1	0		
+down	vt200	0	1	1	1	1	1	text	\u001b[<1;2;2M
+down	vt200	0	5	1	4	1	1	text	\u001b[<0;6;2M
+up	vt200	0	1	0	1	1	text	\u001b[<0;2;1m
+move	vt200	7	91	2	1	0	0		
+up	vt200	2	4	1	0	0		
+wheel	vt200	0	0	2	0	0	0	120	20	1	6	text	\u001b[<65;1;3M
+down	vt200	0	3	3	0	1	1	text	\u001b[<0;4;4M
+wheel	vt200	0	2	1	0	0	0	-120	20	1	6	text	\u001b[<64;3;2M
+wheel	vt200	0	3	1	0	0	0	-33	20	1	1	text	\u001b[<64;4;2M
+wheel	vt200	0	4	1	0	0	0	33	20	1	1	text	\u001b[<65;5;2M
+move	vt200	2	0	2	1	0	0		
+move	vt200	0	5	1	1	0	0		
+up	vt200	0	79	3	1	1	text	\u001b[<0;80;4m
+wheel	vt200	0	4	2	0	0	0	1000	20	1	20	text	\u001b[<65;5;3M
+move	vt200	7	5	0	1	0	0		
+down	vt200	0	0	0	4	1	1	text	\u001b[<0;1;1M
+up	vt200	0	5	0	1	1	text	\u001b[<0;6;1m
+down	vt200	0	0	1	0	1	1	text	\u001b[<0;1;2M
+move	vt200	0	5	2	1	0	0		
+move	vt200	0	2	1	0	0	0		
+sgr	1
+down	vt200	0	5	2	0	1	1	text	\u001b[<0;6;3M
+wheel	vt200	0	191	3	0	0	0	-1	20	1	0		
+move	vt200	0	1	2	1	0	0		
+move	vt200	0	0	3	0	0	0		
+move	vt200	5	3	3	1	0	0		
+move	vt200	0	4	0	1	0	0		
+reset
+sgr	1
+wheel	any	0	3	2	0	0	0	66	17.25	1	3	text	\u001b[<65;4;3M
+move	any	0	70	1	0	0	0		
+down	any	0	4	3	0	1	1	text	\u001b[<0;5;4M
+up	any	0	0	2	1	1	text	\u001b[<0;1;3m
+wheel	any	5	4	3	0	0	0	-8	17.25	1	0		
+wheel	any	0	156	1	0	0	0	4	17.25	1	0		
+wheel	any	0	5	0	0	0	0	8	17.25	1	0		
+reset
+move	vt200	4	2	2	1	0	0		
+move	vt200	0	3	2	1	0	0		
+wheel	vt200	0	5	3	1	0	0	2.5	0	1	0		
+wheel	vt200	1	5	68	1	0	0	1000	0	1	20	legacy	\u001b[Me&e
+move	vt200	0	4	0	1	0	0		
+move	vt200	0	4	1	1	0	0		
+wheel	vt200	0	3	1	1	0	0	2.5	0	1	0		
+move	vt200	0	3	0	1	0	0		
+move	vt200	0	1	0	1	0	0		
+wheel	vt200	0	0	0	1	1	0	-0.25	0	1	0		
+move	vt200	0	69	1	1	0	0		
+down	vt200	0	4	1	0	1	1	legacy	\u001b[M %"
+up	vt200	0	0	2	1	1	legacy	\u001b[M#!#
+reset
+sgr	1
+wheel	vt200	0	1	194	0	0	0	4	33	1	0		
+wheel	vt200	0	3	200	0	0	0	8	33	1	0		
+move	vt200	0	4	2	1	0	0		
+wheel	vt200	0	2	2	0	0	0	-120	33	1	3	text	\u001b[<64;3;3M
+wheel	vt200	0	3	3	0	0	1	-1	33	1	1	text	\u001b[<64;4;4M
+move	vt200	0	45	1	0	0	0		
+reset
+sgr	1
+down	any	1	3	0	2	0	0		
+wheel	any	2	5	3	1	0	0	33	17.25	1	1	text	\u001b[<73;6;4M
+down	any	0	5	3	0	1	1	text	\u001b[<0;6;4M
+down	any	0	5	1	4	1	1	text	\u001b[<0;6;2M
+up	any	3	4	3	1	1	text	\u001b[<12;5;4m
+wheel	any	2	0	2	1	0	0	4	17.25	1	1	text	\u001b[<73;1;3M
+wheel	any	4	2	2	1	0	0	0.25	17.25	1	0		
