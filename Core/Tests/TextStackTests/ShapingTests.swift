@@ -1,4 +1,5 @@
 import Basics
+import CoreText
 import XCTest
 @testable import TextStack
 
@@ -27,6 +28,56 @@ final class ShapingTests: XCTestCase {
     func testKerning() throws {
         let font = try Fixtures.font("Helvetica")
         XCTAssertLessThan(font.shape("AV").width, font.shape("A").width + font.shape("V").width - 1)
+    }
+
+    /// 位置要和 CoreText 画的一样。这款字体里，这个记号的锚点排在锚点表的最前面，偏移是 0
+    func testMarkWhoseAnchorsComeFirst() throws {
+        let font = try Fixtures.font("\"Arial Hebrew\""), text = Array("\u{5D1}\u{5B0}".utf16)
+        try XCTSkipUnless(font.primaryFace.name == "ArialHebrew")
+        let run = try XCTUnwrap(font.shape(text, 0, 2, isRightToLeft: true).runs.first)
+        let line = CTLineCreateWithAttributedString(CFAttributedStringCreate(nil, "\u{5D1}\u{5B0}" as CFString, [kCTFontAttributeName: font.primaryFace.ctFont] as CFDictionary))
+        let expected = try XCTUnwrap((CTLineGetGlyphRuns(line) as? [CTRun])?.first)
+        var glyphs = [CGGlyph](repeating: 0, count: 2), points = [CGPoint](repeating: .zero, count: 2)
+        CTRunGetGlyphs(expected, CFRange(), &glyphs)
+        CTRunGetPositions(expected, CFRange(), &points)
+        XCTAssertEqual(run.glyphs, glyphs)
+        var pen = 0.0
+        for i in 0..<2 {
+            XCTAssertEqual(pen + run.offsets[i].dx, points[i].x, accuracy: 0.5)
+            pen += Double(run.advances[i]) / 65536
+        }
+    }
+
+    /// 缩写线拉长了盖在后面的词上，自己不占宽度
+    func testSyriacAbbreviationCoversTheWord() throws {
+        let font = try Fixtures.font("\"Noto Sans Syriac\""), word = Array("\u{72B}\u{71F}\u{72B}\u{71F}\u{72B}\u{71F}".utf16)
+        try XCTSkipUnless(font.primaryFace.name.hasPrefix("NotoSansSyriac"))
+        let plain = font.shape(word, 0, word.count, isRightToLeft: true), marked = font.shape([0x70F] + word, 0, word.count + 1, isRightToLeft: true)
+        XCTAssertEqual(marked.width, plain.width, accuracy: 0.01)
+        var pen = 0.0, line: [Double] = []
+        for run in marked.runs {
+            for i in run.glyphs.indices {
+                if run.characters[i] == 0 { line.append(pen + run.offsets[i].dx) }
+                pen += Double(run.advances[i]) / 65536
+            }
+        }
+        XCTAssertGreaterThan(line.count, 5, "中间的几截要重复")
+        XCTAssertEqual(try XCTUnwrap(line.min()), 0, accuracy: 1)
+        XCTAssertLessThan(try XCTUnwrap(line.max()), Double(plain.width))
+    }
+
+    /// 太长的文字 CoreText 不肯一口气排，分成几截排的结果要和一个词一个词排的一样
+    func testVeryLongText() throws {
+        for (family, word, isRightToLeft) in [("Kohinoor Devanagari", "\u{915}\u{94D}\u{937}\u{93F}", false), ("Noto Sans NKo", "\u{7D2}\u{7DE}\u{7CF} ", true)] {
+            let font = try Fixtures.font("\"\(family)\""), count = 4000
+            let one = Array(word.utf16), all = Array(String(repeating: word, count: count).utf16)
+            let short = font.shape(one, 0, one.count, isRightToLeft: isRightToLeft), long = font.shape(all, 0, all.count, isRightToLeft: isRightToLeft)
+            XCTAssertFalse(short.glyphs.contains(0), family)
+            XCTAssertEqual(long.glyphs, Array(repeatElement(short.glyphs, count: count).joined()), family)
+            XCTAssertEqual(long.runs.flatMap(\.advances), Array(repeatElement(short.runs.flatMap(\.advances), count: count).joined()), family)
+            let characters = long.runs.flatMap(\.characters)
+            XCTAssertEqual(characters, isRightToLeft ? characters.sorted(by: >) : characters.sorted(), family)
+        }
     }
 
     // MARK: 插入点

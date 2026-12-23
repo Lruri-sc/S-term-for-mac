@@ -1,4 +1,5 @@
 import InputLogic
+import TerminalHost
 import XCTest
 @_spi(Inspection) @testable import TerminalSurface
 
@@ -115,6 +116,27 @@ final class TypingTests: XCTestCase {
         XCTAssertEqual(stage.takeSent(), "你好")
         XCTAssertNil(stage.inspector.cursorRow?.box.preeditRect)
         XCTAssertNotNil(stage.inspector.cursorRow?.box.cursorRect)
+    }
+
+    /// 笔画会伸出文字的框：g 的尾巴在左边，汉字的头顶在上边。画的时候不能缺，取消之后不能留
+    func testCompositionIsRepaintedToItsLastPixel() {
+        for lineHeight in ["1.3", "1"] {
+            for isAlternate in [false, true] {
+                var settings = Settings()
+                settings.lineHeight = lineHeight
+                let stage = Stage(settings, width: 420, height: 260)
+                stage.write((isAlternate ? "\u{1B}[?1049h" : "") + "first line\r\nab ")
+                for text in ["g", "gong", "j", "jia you", "加油", "你好", "f", ""] {
+                    stage.compose(text)
+                    XCTAssertFalse(stage.hasStalePixels, "行距 \(lineHeight)，\(text.debugDescription)")
+                }
+                // 上屏的字回显和下一次组字赶在同一帧
+                stage.compose("gfj")
+                stage.surface.feed("加油")
+                stage.compose("")
+                XCTAssertFalse(stage.hasStalePixels, "行距 \(lineHeight)，回显")
+            }
+        }
     }
 
     func testCancelledCompositionSendsNothing() {

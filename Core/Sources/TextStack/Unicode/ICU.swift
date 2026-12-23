@@ -114,8 +114,14 @@ enum GeneralCategory {
     static let privateUse: UInt8 = 17
     static let openPunctuation: UInt8 = 20
     static let closePunctuation: UInt8 = 21
+    static let mathSymbol: UInt8 = 24
     static let modifierSymbol: UInt8 = 26
+    static let otherSymbol: UInt8 = 27
 
     @inline(__always) static func isMark(_ category: UInt8) -> Bool { category >= nonspacingMark && category <= spacingMark }
     @inline(__always) static func isLetter(_ category: UInt8) -> Bool { category >= uppercaseLetter && category <= otherLetter }
+    /// 没有大小写的文种里算作词的一部分：字母、记号、数字、符号，不算标点和空格
+    static func isPartOfWord(_ category: UInt8) -> Bool {
+        category == unassigned || category == privateUse || (modifierLetter...otherNumber).contains(category) || (mathSymbol...otherSymbol).contains(category)
+    }
 }

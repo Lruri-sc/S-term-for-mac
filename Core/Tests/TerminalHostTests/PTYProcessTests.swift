@@ -83,9 +83,26 @@ final class PTYProcessTests: XCTestCase {
         }
     }
 
+    /// 进程一起来就退，快到监听退出的事件源还没装好（机器忙的时候会这样）。系统马上补报一个"已退出"，
+    /// 其实它还在等输出被读完才能真的退掉：这时得接着读，光等它就谁也等不到谁
+    func testProcessThatExitsBeforeItIsWatched() throws {
+        for _ in 0..<3 {
+            let terminal = try PseudoTerminal(columns: 80, rows: 30)
+            let pid = try terminal.spawn("/bin/sh", arguments: ["-c", "echo hi; exit 3"], environment: ShellEnvironment(inherited: [], homeDirectory: "/", appVersion: "1.0.0"), directory: "/")
+            Thread.sleep(forTimeInterval: 0.2)
+            var output: [UInt32] = [], statuses: [PTYProcess.ExitStatus] = []
+            let channel = PTYChannel(terminal: terminal, pid: pid, onOutput: { output += $0 }, onExit: { statuses.append($0) })
+            XCTAssertTrue(wait(upTo: 5) { !statuses.isEmpty }, "没有等到退出事件")
+            XCTAssertEqual(text(output), "hi\r\n")
+            XCTAssertEqual(statuses, [.init(exitCode: 3, signal: 0)])
+            withExtendedLifetime(channel) {}
+        }
+    }
+
     /// shell 退出后留在后台、还占着终端的进程不能拖住退出事件
     func testBackgroundProcessDoesNotDelayExit() throws {
-        let run = try Run("(trap '' HUP; while :; do echo tick; sleep 0.05; done) & sleep 0.2; exit 0")
+        // 终端一断开 echo 就会失败，后台那个随即退出，不会留在机器上空转
+        let run = try Run("(trap '' HUP; while echo tick; do sleep 0.05; done) & sleep 0.2; exit 0")
         let start = Date()
         XCTAssertEqual(finished(run).statuses.count, 1)
         XCTAssertLessThan(Date().timeIntervalSince(start), 2)
@@ -166,6 +183,27 @@ final class PTYProcessTests: XCTestCase {
         XCTAssertTrue(wait { self.openDescriptors().subtracting(before).isEmpty })
     }
 
+    /// 窗口刚开就关：SIGHUP 发到时，子进程可能还没换成 shell，用的还是 app 的信号处理函数
+    func testTerminateRightAfterLaunch() throws {
+        signal(SIGHUP) { signal($0, SIG_DFL) }                      // 和 TerminationSignals 装的一样
+        defer { signal(SIGHUP, SIG_DFL) }
+        for _ in 0..<100 { try Run("exec sleep 100").process.terminate() }
+        XCTAssertTrue(wait { !self.hasChildren() }, "有 shell 没收到挂断信号")
+    }
+
+    /// 输出被 Ctrl+S 停住时关窗：shell 退出前要等输出排空，得有人放行
+    func testTerminateReleasesStoppedOutput() throws {
+        let before = openDescriptors()
+        let run = try Run("echo ready; while :; do echo 0123456789; done")
+        XCTAssertTrue(wait { run.output.count > 100_000 })
+        run.process.write([0x13])
+        var count = -1
+        XCTAssertTrue(wait { defer { count = run.output.count }; self.wait(upTo: 0.3) { false }; return run.output.count == count }, "输出没停下来")
+        run.process.terminate()
+        XCTAssertTrue(wait { !self.hasChildren() }, "shell 卡住了")
+        XCTAssertTrue(wait { self.openDescriptors().subtracting(before).isEmpty })
+    }
+
     // MARK: 数据量
     // 下面都先关掉终端的换行转换：输出队列恰好写满时，macOS 内核会把一个换行写成 \r\r\n，逐字节比不了
 
@@ -202,6 +240,32 @@ final class PTYProcessTests: XCTestCase {
         XCTAssertEqual(finished(run, within: 60).statuses, [.init(exitCode: 0, signal: 0)])
         let digest = SHA256.hash(data: paste).map { String(format: "%02x", $0) }.joined()
         XCTAssertTrue(run.text.contains(digest), run.text)
+    }
+
+    /// 程序不停地查询、却从来不读应答：应答攒到上限就不再加，用户敲的一个都不能丢
+    func testUnreadRepliesStopPilingUp() throws {
+        let home = temporaryHome()
+        let run = try Run("stty raw -echo min 0 time 10; echo ready; while [ ! -e \(home.path)/go ]; do sleep 0.02; done; wc -c")
+        XCTAssertTrue(wait { run.text.contains("ready\n") })
+        let piece = [UInt8](repeating: 0x61, count: 1 << 16)
+        for _ in 0..<64 { run.process.write(piece, isReply: true) }
+        run.process.write(piece)
+        for _ in 0..<64 { run.process.write(piece, isReply: true) }
+        home.write("", to: "go")
+        let count = Int(finished(run, within: 30).text.split(whereSeparator: \.isWhitespace).last ?? "") ?? 0
+        XCTAssertGreaterThan(count, (1 << 20) + (1 << 16))
+        XCTAssertLessThan(count, (1 << 20) + (4 << 16))
+    }
+
+    /// 用户贴的一大段还没被读走时，排在后面的应答也要送到
+    func testReplyAfterLargePaste() throws {
+        let home = temporaryHome(), paste = [UInt8](repeating: 0x61, count: 2 << 20), reply = Array("[reply]".utf8)
+        let run = try Run("stty raw -echo; echo ready; while [ ! -e \(home.path)/go ]; do sleep 0.02; done; head -c \(paste.count + reply.count) | tail -c \(reply.count)")
+        XCTAssertTrue(wait { run.text.contains("ready\n") })
+        run.process.write(paste)
+        run.process.write(reply, isReply: true)
+        home.write("", to: "go")
+        XCTAssertEqual(finished(run, within: 30).text, "ready\n[reply]")
     }
 
     /// 两个方向同时满负荷：写进去的全部原样回显出来

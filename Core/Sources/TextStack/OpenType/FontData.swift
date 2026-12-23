@@ -65,6 +65,16 @@ func tag(_ text: StaticString) -> UInt32 {
     }
 }
 
+/// 覆盖表里有几条，只算表里真有的
+func coverageCount(_ coverage: FontData) -> Int {
+    guard coverage.count >= 4 else { return 0 }
+    switch coverage.u16(0) {
+    case 1: return min(coverage.u16(2), (coverage.count - 4) / 2)
+    case 2: return min(coverage.u16(2), (coverage.count - 4) / 6)
+    default: return 0
+    }
+}
+
 /// 覆盖表：返回字形的覆盖序号，没覆盖返回 -1
 @inline(__always)
 func coverageIndex(_ coverage: FontData, _ glyph: UInt32) -> Int {
@@ -156,9 +166,10 @@ struct GlyphDigest {
     }
 
     mutating func insert(coverage: FontData) {
+        let count = coverageCount(coverage)
         switch coverage.u16(0) {
-        case 1: for i in 0..<coverage.u16(2) { insert(UInt32(coverage.u16(4 + i * 2))) }
-        case 2: for i in 0..<coverage.u16(2) { insert(UInt32(coverage.u16(4 + i * 6)), through: UInt32(coverage.u16(6 + i * 6))) }
+        case 1: for i in 0..<count { insert(UInt32(coverage.u16(4 + i * 2))) }
+        case 2: for i in 0..<count { insert(UInt32(coverage.u16(4 + i * 6)), through: UInt32(coverage.u16(6 + i * 6))) }
         default: break
         }
     }

@@ -33,9 +33,11 @@ extension TerminalSurface {
         func pixels(_ rect: CGRect) -> CGRect { CGRect(x: rect.minX * scale, y: rect.minY * scale, width: rect.width * scale, height: rect.height * scale) }
         let cursor = row.box.cursorRect.map { RowPicture.Cursor(frame: pixels($0), text: row.box.cursorText, isVisible: isBlinkingPaused || cursorBlink?.isVisible(at: time) ?? true) }
         let ink = row.box.inkOverflow
+        var composition: RowPicture.Preedit?
+        if let frame = row.box.preeditRect, let ink = row.box.preeditInk { composition = .init(frame: pixels(frame), ink: ink, text: preedit) }
         return RowPicture(row: row, version: row.version, left: viewport.containerPixels.x, top: container.canvasTop(ofRow: index),
                           height: Int((row.box.height * scale).rounded(.up)), ink: (max(ink.top, rowOverhang), max(ink.bottom, rowOverhang)), decoration: decoration,
-                          cursor: cursor, preedit: row.box.preeditRect.map { .init(frame: pixels($0), text: preedit) })
+                          cursor: cursor, preedit: composition)
     }
 
     /// 视口外面的行，墨迹也可能伸进来

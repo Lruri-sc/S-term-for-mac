@@ -16,14 +16,16 @@ public struct FontMetrics: Equatable {
     public let underlineThickness: Float
 
     init(_ font: CTFont, familyName: String) {
-        var ascent = (Float(CTFontGetAscent(font)) + 0.5).rounded(.down)
-        let descent = (Float(CTFontGetDescent(font)) + 0.5).rounded(.down)
+        // 残缺的字体文件会给出 NaN 或者大得离谱的值
+        func sane(_ value: CGFloat) -> Float { value.isFinite ? Float(min(max(value, -1e6), 1e6)) : 0 }
+        var ascent = (sane(CTFontGetAscent(font)) + 0.5).rounded(.down)
+        let descent = (sane(CTFontGetDescent(font)) + 0.5).rounded(.down)
         // 这三款的行距在苹果平台上历来要多出 15%
         if ["Times", "Helvetica", "Courier"].contains(familyName) { ascent += ((ascent + descent) * 0.15 + 0.5).rounded(.down) }
         self.ascent = Int(ascent)
         self.descent = Int(descent)
-        lineGap = Float(CTFontGetLeading(font))
-        underlineThickness = Float(CTFontGetUnderlineThickness(font))
-        underlinePosition = -Float(CTFontGetUnderlinePosition(font))
+        lineGap = sane(CTFontGetLeading(font))
+        underlineThickness = sane(CTFontGetUnderlineThickness(font))
+        underlinePosition = -sane(CTFontGetUnderlinePosition(font))
     }
 }

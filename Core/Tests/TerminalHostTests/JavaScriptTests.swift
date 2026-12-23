@@ -56,6 +56,18 @@ final class JavaScriptTests: XCTestCase {
         XCTAssertThrowsError(try JSONText.parse(String(repeating: "{\"a\":", count: depth)))
     }
 
+    /// 元素再多也只能按个数花时间
+    func testLargeJSON() throws {
+        let numbers = (0..<200_000).map(String.init)
+        let start = Date()
+        guard case .array(let elements) = try JSONText.parse("[" + numbers.joined(separator: ",") + "]"),
+              case .object(let members) = try JSONText.parse("{" + numbers.map { "\"\($0)\":\($0)" }.joined(separator: ",") + "}") else { return XCTFail() }
+        XCTAssertLessThan(Date().timeIntervalSince(start), 20)
+        XCTAssertEqual(elements.count, 200_000)
+        XCTAssertEqual(members.count, 200_000)
+        guard case .number(199_999)? = elements.last, case .number(199_999)? = members["199999"] else { return XCTFail() }
+    }
+
     // MARK: path
 
     func testJoin() {

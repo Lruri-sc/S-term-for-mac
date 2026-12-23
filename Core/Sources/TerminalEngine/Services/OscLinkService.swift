@@ -10,7 +10,8 @@ final class OscLinkService {
     private final class Entry {
         let id: Int
         let data: OscLinkData
-        var lines: [Marker] = []
+        /// 还占着几行
+        var lineCount = 0
 
         init(_ id: Int, _ data: OscLinkData) {
             self.id = id
@@ -23,6 +24,9 @@ final class OscLinkService {
     private var entriesWithId: [[UInt16]: Entry] = [:]
     private var dataByLinkId: [Int: Entry] = [:]
     private let bufferService: BufferService
+    /// 登记到这么多条就清一次
+    private var sweepThreshold = OscLinkService.minimumSweepThreshold
+    private static let minimumSweepThreshold = 4096
 
     init(_ bufferService: BufferService) {
         self.bufferService = bufferService
@@ -46,11 +50,12 @@ final class OscLinkService {
             entriesWithId[key] = entry
         }
         dataByLinkId[entry.id] = entry
+        if dataByLinkId.count > sweepThreshold { sweep(keeping: entry.id) }
         return entry.id
     }
 
     func addLineToLink(_ linkId: Int, _ y: Int) {
-        guard let entry = dataByLinkId[linkId], entry.lines.allSatisfy({ $0.line != y }) else { return }
+        guard !bufferService.buffer.markers.contains(y, link: linkId), let entry = dataByLinkId[linkId] else { return }
         addMarker(to: entry, y)
     }
 
@@ -59,22 +64,31 @@ final class OscLinkService {
     }
 
     private func addMarker(to entry: Entry, _ y: Int) {
-        let marker = bufferService.buffer.addMarker(y)
-        entry.lines.append(marker)
-        marker.onDispose = { [weak self, weak entry, weak marker] in
-            guard let self, let entry, let marker else { return }
-            self.removeMarkerFromLink(entry, marker)
+        entry.lineCount += 1
+        bufferService.buffer.markers.add(y, link: entry.id) { [weak self] in
+            entry.lineCount -= 1
+            if entry.lineCount == 0 { self?.remove(entry) }
         }
     }
 
-    private func removeMarkerFromLink(_ entry: Entry, _ marker: Marker) {
-        entry.lines.removeAll { $0 === marker }
-        if entry.lines.isEmpty {
-            if let id = entry.data.id {
-                entriesWithId[entryIdKey(id, entry.data.uri)] = nil
-            }
-            dataByLinkId[entry.id] = nil
+    private func remove(_ entry: Entry) {
+        if let id = entry.data.id {
+            entriesWithId[entryIdKey(id, entry.data.uri)] = nil
         }
+        dataByLinkId[entry.id] = nil
+    }
+
+    /// 把哪一格都不再指着的链接销掉。格子被别的内容盖掉时没有谁来通知，程序在同一行上反复重画链接，
+    /// 每画一遍就多登记一条，只要行还在就一直不销；复位换掉两个缓冲区时也是（原版只增不减）
+    private func sweep(keeping current: Int) {
+        let buffers = [bufferService.buffers.normal, bufferService.buffers.alt]
+        var used: Set<Int> = [current]
+        for buffer in buffers {
+            for y in 0..<buffer.lines.length { buffer.lines.get(y)?.collectLinkIds(into: &used) }
+        }
+        for buffer in buffers { buffer.markers.removeAll { !used.contains($0) } }
+        for entry in Array(dataByLinkId.values) where !used.contains(entry.id) { remove(entry) }
+        sweepThreshold = max(Self.minimumSweepThreshold, dataByLinkId.count * 2)
     }
 
     private func entryIdKey(_ id: [UInt16], _ uri: [UInt16]) -> [UInt16] {

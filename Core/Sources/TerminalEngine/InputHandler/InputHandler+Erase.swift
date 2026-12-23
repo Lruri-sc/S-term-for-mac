@@ -19,9 +19,10 @@ extension InputHandler {
     }
 
     private func resetBufferLine(_ y: Int, _ respectProtect: Bool) {
-        guard let line = activeBuffer.lines.get(activeBuffer.ybase + y) else { return }
+        let row = activeBuffer.ybase + y
+        guard let line = activeBuffer.lines.get(row) else { return }
         line.fill(eraseCell, respectProtect)
-        activeBuffer.clearMarkers(activeBuffer.ybase + y)
+        activeBuffer.markers.remove(row..<row + 1)
         line.isWrapped = false
     }
 

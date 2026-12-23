@@ -63,7 +63,7 @@ final class LookupContext {
 
     // MARK: 跑一张查找表
 
-    func run(_ stages: [[FeatureMap.Lookup]]) {
+    func run(_ stages: ArraySlice<[FeatureMap.Lookup]>) {
         for stage in stages {
             for entry in stage {
                 guard let lookup = table.lookup(entry.index), lookup.digest.mayIntersect(bufferDigest) else { continue }

@@ -75,6 +75,17 @@ extension TerminalSurface {
         }
     }
 
+    /// 选中查找框里的一段，接着送来的字替换它；`removing`：没有字要送来，直接删掉。键盘在别处时没有字可选
+    public func selectFindText(_ range: Range<Int>, removing: Bool) {
+        guard selection.focus == .findField, !find.isComposing else { return }
+        selection.focusFindField()
+        find.edit(reveals: removing) {
+            $0.select(.init(base: range.lowerBound, extent: range.upperBound))
+            if removing { $0.delete($0.selection, .insertion, canJoin: false, staysOpen: false) }
+        }
+        requestFrame()
+    }
+
     /// 输入法的预编辑文字变了；空的 = 取消
     public func setMarkedText(_ text: [UInt16], selectedRange: Range<Int>) {
         switch selection.focus {

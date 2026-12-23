@@ -115,6 +115,8 @@ final class ShapingBuffer {
     var followingContext: [UInt32] = []
 
     private var serial: UInt8 = 0
+    /// 最多变成多少个字形
+    private var maximumCount = Int.max
 
     init() {
         capacity = 256
@@ -163,6 +165,12 @@ final class ShapingBuffer {
         info[count] = GlyphInfo(codepoint: codepoint, cluster: cluster)
         count += 1
     }
+
+    /// 坏字体能让几个字没完没了地变多，和 HarfBuzz 一样设个上限
+    func limitGrowth() { maximumCount = max(count * 64, 16384) }
+
+    /// 再多输出 `extra` 个会不会超过上限
+    func hasRoom(for extra: Int) -> Bool { outCount + lookaheadCount + extra <= maximumCount }
 
     func replaceAll(_ glyphs: [(GlyphInfo, GlyphPosition)]) {
         reserve(glyphs.count)

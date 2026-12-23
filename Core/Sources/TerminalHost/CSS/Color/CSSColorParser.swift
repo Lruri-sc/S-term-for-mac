@@ -188,7 +188,8 @@ enum CSSColorParser {
             if isLiteral, !(0...100).contains(percentage) { return nil }
             share = (percentage > 0 ? min(percentage, 100) : 0) / 100
         }
-        if item == nil { item = color(&reader) }
+        // 没有百分比就不用再试：读到的还是同一处，层层嵌套时会越试越多，一层翻一倍
+        if item == nil, share != nil { item = color(&reader) }
         return item.map { ($0, share, isLiteral && share == 0) }
     }
 }

@@ -35,7 +35,8 @@ public final class Buffer {
     var savedX = 0
     var savedCurAttrData = DEFAULT_ATTR_DATA
     var savedCharset: Charset? = DEFAULT_CHARSET
-    private(set) var markers: [Marker] = []
+    /// OSC 8 链接占着哪些行
+    var markers = MarkerList()
 
     /// 从头上丢行时的通知
     var onTrim: ((Int) -> Void)?
@@ -110,10 +111,12 @@ public final class Buffer {
     func resize(_ newCols: Int, _ newRows: Int) {
         let nullCell = getNullCell()
 
-        // 先放宽上限，下面补行时才有地方放
+        // 先放宽上限，下面补行时才有地方放。备用屏里也可能留着几行历史，得算进去，
+        // 否则补行会把它们从头上顶掉而 ybase 不知道，屏幕最后几行就画不出来了（原版如此）
         let newMaxLength = getCorrectBufferLength(newRows)
-        if newMaxLength > lines.maxLength {
-            lines.maxLength = newMaxLength
+        let neededLength = max(newMaxLength, ybase + newRows)
+        if neededLength > lines.maxLength {
+            lines.maxLength = neededLength
         }
 
         // 没有内容的缓冲区（没激活过的备用屏）只更新尺寸
@@ -320,7 +323,8 @@ public final class Buffer {
                     if self.y < newRows - 1 {
                         self.y += 1
                         lines.pop()
-                    } else {
+                    } else if lines.maxLength > newRows {
+                        // 回滚为 0 时没有历史可进，多出来的行从头上丢掉，ybase 不能动（原版没拦，之后打的字会跑到第一行）
                         ybase += 1
                         ydisp += 1
                     }
@@ -357,8 +361,8 @@ public final class Buffer {
                 && toInsert[nextToInsertIndex].start > originalLineIndex + countInsertedSoFar {
                 let newLines = toInsert[nextToInsertIndex].newLines
                 for newLine in newLines.reversed() {
-                    // i 可能减到负数，此时按环形取模落到别的槽上，原版也没拦
-                    lines.set(i, newLine)
+                    // 减到负数的是最老的几行，反正要丢。原版照样去放，按环形取模盖掉的是最底下的几行
+                    if i >= 0 { lines.set(i, newLine) }
                     i -= 1
                 }
                 insertEvents.append((index: originalLineIndex + 1, amount: newLines.count))
@@ -416,61 +420,17 @@ public final class Buffer {
 
     // MARK: 行标记
 
-    func addMarker(_ y: Int) -> Marker {
-        let marker = Marker(y)
-        markers.append(marker)
-        return marker
-    }
-
-    func clearMarkers(_ y: Int) {
-        if markers.isEmpty { return }
-        for marker in markers where marker.line == y {
-            marker.dispose()
-        }
-        removeDisposedMarkers()
-    }
-
-    func clearAllMarkers() {
-        let disposed = markers
-        markers = []
-        for marker in disposed {
-            marker.dispose()
-        }
-    }
-
     private func handleTrim(_ amount: Int) {
         onTrim?(amount)
-        if markers.isEmpty { return }
-        for marker in markers {
-            marker.line -= amount
-            if marker.line < 0 {
-                marker.dispose()
-            }
-        }
-        removeDisposedMarkers()
+        markers.linesTrimmed(amount)
     }
 
     private func handleInsert(_ index: Int, _ amount: Int) {
-        for marker in markers where marker.line >= index {
-            marker.line += amount
-        }
+        markers.linesInserted(at: index, amount)
     }
 
     private func handleDelete(_ index: Int, _ amount: Int) {
-        if markers.isEmpty { return }
-        for marker in markers {
-            if marker.line >= index && marker.line < index + amount {
-                marker.dispose()
-            }
-            if marker.line > index {
-                marker.line -= amount
-            }
-        }
-        removeDisposedMarkers()
-    }
-
-    private func removeDisposedMarkers() {
-        markers.removeAll { $0.isDisposed }
+        markers.linesDeleted(at: index, amount)
     }
 }
 

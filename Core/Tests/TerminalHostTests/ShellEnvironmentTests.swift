@@ -35,6 +35,15 @@ final class ShellEnvironmentTests: XCTestCase {
         XCTAssertEqual(ShellEnvironment.processVariables().filter { $0.name == "STERM_TEST_VARIABLE" }, [.init("STERM_TEST_VARIABLE", "a=b 中")])
     }
 
+    /// 值以组合字符开头，会和等号并成一个 Character；名字只差在合成方式上的两个变量，在 String 里算相等
+    func testProcessVariablesAreSplitByCodePoint() {
+        let variables = [("STERM_TEST_COMBINING", "\u{301}a"), ("STERM_TEST_SKIN", "\u{1F3FD}"), ("STERM_TEST_\u{E9}", "1"), ("STERM_TEST_e\u{301}", "2")]
+        for (name, value) in variables { setenv(name, value, 1) }
+        defer { for (name, _) in variables { unsetenv(name) } }
+        let found = ShellEnvironment.processVariables().filter { $0.name.hasPrefix("STERM_TEST_") }
+        XCTAssertEqual(Set(found.map { Array("\($0.name)=\($0.value)".utf8) }), Set(variables.map { Array("\($0.0)=\($0.1)".utf8) }))
+    }
+
     // MARK: shell 和用户
 
     func testLoginShell() {

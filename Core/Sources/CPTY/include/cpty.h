@@ -9,4 +9,7 @@
 /// 之后的失败（目录进不去、文件不能执行）表现为子进程以退出码 1 结束，和 node-pty 的 spawn-helper 一样。
 pid_t cpty_spawn(const char *slave_path, const char *cwd, char *const candidates[], char *const argv[], char *const envp[]);
 
+/// 输出被 Ctrl+S 停住的话，放行
+void cpty_resume_output(int master);
+
 #endif

@@ -43,9 +43,10 @@ public final class PTYProcess {
 
     deinit { terminate() }
 
-    /// 写给子进程，不会阻塞；对方来不及读时在后台排队，顺序不变
-    public func write(_ bytes: [UInt8]) {
-        channel?.write(bytes)
+    /// 写给子进程，不会阻塞；对方来不及读时在后台排队，顺序不变。
+    /// `isReply`：终端自动发的应答。对方一直不读的话，积压太多之后的会丢掉
+    public func write(_ bytes: [UInt8], isReply: Bool = false) {
+        channel?.write(bytes, isReply: isReply)
     }
 
     /// 改终端大小，立即生效

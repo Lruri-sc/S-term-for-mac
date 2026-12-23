@@ -45,7 +45,7 @@ public final class ShellSession {
     public func send(_ bytes: [UInt8], fromUser: Bool) {
         guard let process, !bytes.isEmpty else { return }
         if fromUser { userTyped = true }
-        process.write(bytes)
+        process.write(bytes, isReply: !fromUser)
     }
 
     /// 改终端大小

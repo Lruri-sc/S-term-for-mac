@@ -101,4 +101,74 @@ enum ArabicShaping {
             i = j
         }
     }
+
+    // MARK: 拉伸
+
+    /// 叙利亚文的缩写线之类：一个字拆成几截，双数的画一次，单数的重复到够长，整条盖在后面的词上
+    private static let fixedPiece: UInt8 = 8, repeatingPiece: UInt8 = 9
+
+    static func recordStretching(_ buffer: ShapingBuffer) {
+        for i in 0..<buffer.count where buffer.info[i].isMultiplied {
+            buffer.info[i].shaperMark = buffer.info[i].ligatureComponent % 2 == 0 ? fixedPiece : repeatingPiece
+        }
+    }
+
+    /// 缓冲区已经是从左到右的视觉顺序
+    static func stretch(_ buffer: ShapingBuffer, _ font: ShapingFont) {
+        func isPiece(_ i: Int) -> Bool { buffer.info[i].shaperMark >= fixedPiece }
+        guard (0..<buffer.count).contains(where: isPiece) else { return }
+        // 被强行从左往右排时，词在线的另一边
+        if !buffer.isRightToLeft { buffer.reverse() }
+        defer { if !buffer.isRightToLeft { buffer.reverse() } }
+
+        var result: [(GlyphInfo, GlyphPosition)] = [], end = buffer.count
+        while end > 0 {
+            guard isPiece(end - 1) else {
+                end -= 1
+                result.append((buffer.info[end], buffer.positions[end]))
+                continue
+            }
+            var start = end, room = 0, repeatingWidth = 0, repeatingCount = 0
+            while start > 0, isPiece(start - 1) {
+                start -= 1
+                let width = Int(font.advance(buffer.info[start].codepoint))
+                if buffer.info[start].shaperMark == fixedPiece {
+                    room -= width
+                } else {
+                    repeatingWidth += width
+                    repeatingCount += 1
+                }
+            }
+            var word = start
+            while word > 0, !isPiece(word - 1), buffer.info[word - 1].isDefaultIgnorable || GeneralCategory.isPartOfWord(buffer.info[word - 1].category) {
+                word -= 1
+                room += Int(buffer.positions[word].xAdvance)
+            }
+            // 重复几遍放得下；还差一点的话多重复一遍，挤紧一些
+            var copies = 0, overlap = 0
+            if repeatingWidth > 0, room > repeatingWidth {
+                copies = (room + repeatingWidth - 1) / repeatingWidth - 1
+                let excess = (copies + 1) * repeatingWidth - room
+                if excess > 0 { (overlap, room) = (excess / (copies * repeatingCount), 0) }
+                if !buffer.hasRoom(for: result.count + copies * repeatingCount) { copies = 0 }
+            }
+
+            buffer.markUnsafeToBreak(word, end)
+            var x = room / 2
+            for piece in (start..<end).reversed() {
+                let width = Int(font.advance(buffer.info[piece].codepoint))
+                var position = buffer.positions[piece]
+                position.xAdvance = 0
+                for copy in 0...(buffer.info[piece].shaperMark == repeatingPiece ? copies : 0) {
+                    let step = copy > 0 ? width - overlap : width
+                    if buffer.isRightToLeft { x -= step }
+                    position.xOffset = Int32(clamping: x)
+                    if !buffer.isRightToLeft { x += step }
+                    result.append((buffer.info[piece], position))
+                }
+            }
+            end = start
+        }
+        buffer.replaceAll(result.reversed())
+    }
 }

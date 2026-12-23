@@ -43,6 +43,7 @@ extension LookupContext {
             buffer.deleteGlyph()
             return true
         }
+        guard buffer.hasRoom(for: count) else { return false }
         let guess = buffer.current.isLigatureGlyph ? GlyphBits.base : 0
         let belongsToLigature = buffer.current.ligatureID != 0
         for i in 0..<count {

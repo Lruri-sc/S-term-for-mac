@@ -100,6 +100,7 @@ struct ShapingLineBreaker {
         }
 
         if reshapesTail {
+            var failures = 0
             while true {
                 if let contentEnd = opportunity.contentEnd { opportunity.offset = max(start + 1, contentEnd) }
                 lastSafe = shape.previousSafe(from: opportunity.offset)
@@ -109,9 +110,11 @@ struct ShapingLineBreaker {
                 tail = reshaped
                 if overflows { break }
                 if reshaped.width <= Float(flip(endPosition - shape.position(of: lastSafe)).double) { break }
-                // 重新整形后反而放不下，退到前一个断点
+                // 重新整形后反而放不下，退到前一个断点。平常退一两步就够了；
+                // 一个字上堆了成千个记号时，得一次退一半，不然每一步都要把它们全部重新整形
                 tail = nil
-                opportunity = previous(opportunity.offset - 1, start)
+                failures += 1
+                opportunity = previous(failures < 16 ? opportunity.offset - 1 : start + (opportunity.offset - start) / 2, start)
                 if opportunity.offset > start { continue }
                 overflows = true
                 opportunity = previous(candidate, start)

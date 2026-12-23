@@ -212,25 +212,39 @@ final class ShapedText {
         return run.storage.safeToBreak[glyph] && Int(run.storage.characters[glyph]) == start
     }
 
+    /// 安全的断口离得再远就不找了，在最近的字之间断开。正常文字隔几个字就有；成堆的记号能把一整行连成一片，
+    /// 每折一行都把剩下的全部重新整形的话，一行就要几十秒
+    private static let farthestSafe = 512
+
     /// offset 处或之后第一个可以安全断开的位置；没有就是段尾
     func nextSafe(from offset: Int) -> Int {
-        if isRTL { return safeOffsets().first { $0 >= offset } ?? end }
-        let table = positionTable()
-        return (offset..<end).first { table.isSafe[$0 - start] } ?? end
+        let safe = firstCluster(from: offset, onlySafe: true)
+        return safe - offset > ShapedText.farthestSafe ? firstCluster(from: offset, onlySafe: false) : safe
     }
 
     /// offset 处或之前最后一个可以安全断开的位置；没有就是段首
     func previousSafe(from offset: Int) -> Int {
         if offset >= end { return end }
-        if isRTL { return safeOffsets().last { $0 <= offset } ?? start }
-        let table = positionTable()
-        return (start...offset).last { table.isSafe[$0 - start] } ?? start
+        let safe = lastCluster(through: offset, onlySafe: true)
+        return offset - safe > ShapedText.farthestSafe ? lastCluster(through: offset, onlySafe: false) : safe
+    }
+
+    private func firstCluster(from offset: Int, onlySafe: Bool) -> Int {
+        if isRTL { return clusterStarts(onlySafe: onlySafe).first { $0 >= offset } ?? end }
+        let table = positionTable(), matches = onlySafe ? table.isSafe : table.isClusterBase
+        return (offset..<end).first { matches[$0 - start] } ?? end
+    }
+
+    private func lastCluster(through offset: Int, onlySafe: Bool) -> Int {
+        if isRTL { return clusterStarts(onlySafe: onlySafe).last { $0 <= offset } ?? start }
+        let table = positionTable(), matches = onlySafe ? table.isSafe : table.isClusterBase
+        return (start...offset).last { matches[$0 - start] } ?? start
     }
 
     /// 从小到大
-    private func safeOffsets() -> [Int] {
+    private func clusterStarts(onlySafe: Bool) -> [Int] {
         var result: [Int] = []
-        for run in runs { for i in run.glyphs where run.storage.safeToBreak[i] { result.append(Int(run.storage.characters[i])) } }
+        for run in runs { for i in run.glyphs where !onlySafe || run.storage.safeToBreak[i] { result.append(Int(run.storage.characters[i])) } }
         return result.sorted()
     }
 }

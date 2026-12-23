@@ -57,14 +57,25 @@ extension RowBox {
 
     public func paintPreedit(on canvas: Canvas, x: Int, y: Int) {
         guard let preedit else { return }
-        let row = frame(x: x, y: y), colors = typesetter.colors(isActive: true)
-        let area = preedit.frame.moved(x: row.x, y: row.y), font = preedit.block.font
-        let underline = TextDecoration(lines: .underline, style: .solid, color: colors.text, fontSize: font.size, ascent: font.ascent)
+        let row = frame(x: x, y: y), area = preedit.frame.moved(x: row.x, y: row.y), painter = painter(of: preedit, at: area)
         canvas.withClip(isAlternate ? row.snapped : canvas.clip) {
-            canvas.fill(area.snapped, colors.page)
-            let painter = TextPainter(block: preedit.block, x: area.x, y: area.y, color: colors.text, decoration: underline, selectionColor: .clear, extendsSelection: false)
+            canvas.fill(area.snapped, typesetter.colors(isActive: true).page)
             for index in preedit.block.layout.fragments.indices { painter.paint(index, marks: TextMarks(), on: canvas) }
         }
+    }
+
+    private func painter(of preedit: RowPreedit, at area: LayoutRect) -> TextPainter {
+        let font = preedit.block.font, color = typesetter.colors(isActive: true).text
+        let underline = TextDecoration(lines: .underline, style: .solid, color: color, fontSize: font.size, ascent: font.ascent)
+        return TextPainter(block: preedit.block, x: area.x, y: area.y, color: color, decoration: underline, selectionColor: .clear, extendsSelection: false)
+    }
+
+    /// 预编辑文字画到哪为止，设备像素，相对行的左上角。g、j 这样的字，笔画会伸出它自己的框
+    public var preeditInk: PixelRect? {
+        guard let preedit else { return nil }
+        let painter = painter(of: preedit, at: preedit.frame)
+        let ink = preedit.block.layout.fragments.indices.reduce(preedit.frame.enclosing) { $0.union(painter.extent(of: $1, marks: TextMarks())) }.outset(by: 1)
+        return isAlternate ? ink.intersection(frame(x: 0, y: 0).snapped) : ink
     }
 
     /// 墨迹可能超出行盒多少设备像素（上、下），局部重绘时要把相邻行一起画
@@ -75,7 +86,7 @@ extension RowBox {
         // 备用屏的行裁在自己的框里
         if !isAlternate {
             let ink = RowPainter(row: row, colors: typesetter.colors(isActive: true), marks: nil, x: .zero, y: .zero).inkBounds
-            for area in [ink, cursor?.frame.enclosing].compactMap({ $0 }) where !area.isEmpty {
+            for area in [ink, cursor?.frame.enclosing, preeditInk].compactMap({ $0 }) where !area.isEmpty {
                 // 字形边缘的平滑会比轮廓再多出一圈
                 (top, bottom) = (max(top, 1 - area.y), max(bottom, area.bottom + 1 - row.height.ceilInt))
             }

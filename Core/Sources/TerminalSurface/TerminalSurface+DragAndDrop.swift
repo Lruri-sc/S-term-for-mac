@@ -39,7 +39,7 @@ extension TerminalSurface {
             find.edit { if moving { $0.moveSelection(to: offset, isWord: isWord) } else { $0.drop(text, at: offset) } }
             requestFrame()
         } else if isOverTerminal(x, y) {
-            let text = ShellPath.commandLineText(forDroppedPaths: paths.map { Array($0.utf16) }) ?? dropped
+            let text = ShellPath.commandLineText(forDroppedPaths: paths.map { Array($0.utf16) }, bracketed: terminal.modes.bracketedPasteMode) ?? dropped
             guard !text.isEmpty else { return }
             pasteToTerminal(text)
             reclaimKeyboard()

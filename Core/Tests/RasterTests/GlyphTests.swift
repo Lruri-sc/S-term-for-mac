@@ -67,6 +67,16 @@ final class GlyphTests: XCTestCase {
         }
     }
 
+    /// 三次曲线要切得够细，圆不能画成八边形
+    func testCubicCurvesAreRound() {
+        for radius in [4.0, 15, 30, 100] {
+            let side = Int(radius * 2) + 4
+            let circle = OutlinePath(CGPath(ellipseIn: CGRect(x: 2, y: -2 - radius * 2, width: radius * 2, height: radius * 2), transform: nil))
+            let area = CoverageScanner.coverage(of: circle, width: side, height: side).reduce(0) { $0 + Double($1) } / 255
+            XCTAssertEqual(area, .pi * radius * radius, accuracy: radius * 0.5, "半径 \(radius)")
+        }
+    }
+
     func testVisualRectCoversTextBoxAndInk() throws {
         let face = try face(26), j = GlyphRun(face: face, glyphs: [.init(glyphs("j", face)[0], x: 0)]), cache = GlyphCache()
         let box = DeviceRect(x: 40.3, y: 20, width: 9.2, height: 30)

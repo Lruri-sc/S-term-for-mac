@@ -11,6 +11,8 @@ final class Stage: TerminalSurfaceHost {
     private(set) var surface: TerminalSurface!
     private(set) var canvas = Canvas(width: 0, height: 0)
     private(set) var now = 1000.0
+    /// 每看一次钟走多少秒：给按时间分批干的活用
+    var clockStep = 0.0
     private var needsFrame = false
     private static let frameInterval = 1.0 / 60
 
@@ -28,7 +30,10 @@ final class Stage: TerminalSurfaceHost {
     /// 内容区默认 800×568，也就是 800×600 的窗口去掉标题栏
     init(_ settings: Settings = Stage.settings, width: Double = 800, height: Double = 568, scale: Double = 2) {
         surface = TerminalSurface(settings: settings, fontsDirectory: Self.fontsDirectory, width: width, height: height, devicePixelRatio: scale, host: self,
-                                  clock: { [unowned self] in now })
+                                  clock: { [unowned self] in
+            now += clockStep
+            return now
+        })
         surface.isBlinkingPaused = true
         surface.setFocused(true)
         settle()

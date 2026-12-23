@@ -62,7 +62,13 @@ public struct LogicalLine: Equatable {
 
     /// 逻辑行里的一段落在哪些网格行上
     public func spans(of range: Range<Int>) -> [RowSpan] {
-        parts.compactMap { part in
+        // 一条能折成几万行、有几万处命中，每处都从头找就太慢了：先跳到第一个沾得上的
+        var low = 0, high = parts.count
+        while low < high {
+            let middle = (low + high) / 2
+            if parts[middle].start + parts[middle].length <= range.lowerBound { low = middle + 1 } else { high = middle }
+        }
+        return parts[low...].prefix { $0.start < range.upperBound }.compactMap { part in
             let from = max(0, range.lowerBound - part.start)
             let to = min(part.length, range.upperBound - part.start)
             return to > from ? RowSpan(row: part.row, range: from..<to) : nil

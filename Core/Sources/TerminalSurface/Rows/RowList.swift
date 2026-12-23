@@ -24,6 +24,8 @@ final class RowList {
     private(set) var width = 0.0
     /// 还欠着几行内容没取
     private(set) var staleCount = 0
+    /// 从这个下标起都不欠了。补的时候从这里往前找，不然每一帧都要先把补完的那些数一遍
+    private var staleEnd = 0
 
     /// 行文本或换行标记变了：查找命中要重算
     var onTextChanged: () -> Void = {}
@@ -101,17 +103,19 @@ final class RowList {
         if !row.isStale {
             row.isStale = true
             staleCount += 1
+            staleEnd = max(staleEnd, y + 1)
         }
         row.isCached = false
         onTextChanged()
     }
 
-    /// 从新到旧把欠着的行补上，直到 `isOutOfTime` 说停。看画面的人往上翻时先碰到的是新的
+    /// 从新到旧把欠着的行补上，直到 `isOutOfTime` 说停，至少补一行。看画面的人往上翻时先碰到的是新的
     func catchUp(_ buffer: BufferView, cols: Int, isOutOfTime: () -> Bool = { false }) {
-        var y = rows.count - 1
-        while staleCount > 0, y >= 0, !isOutOfTime() {
-            catchUp(y..<y + 1, buffer, cols: cols)
-            y -= 1
+        while staleCount > 0, staleEnd > 0 {
+            staleEnd -= 1
+            guard rows[staleEnd].isStale else { continue }
+            catchUp(staleEnd..<staleEnd + 1, buffer, cols: cols)
+            if isOutOfTime() { return }
         }
     }
 
@@ -166,6 +170,7 @@ final class RowList {
     private func dropFront(_ count: Int) {
         if staleCount > 0 { staleCount -= rows.prefix(count).reduce(0) { $0 + ($1.isStale ? 1 : 0) } }
         rows.removeFirst(count)
+        staleEnd = max(0, staleEnd - count)
         paintedUpTo = max(0, paintedUpTo - count)
         stack.removeFirst(count)
         onTextChanged()
@@ -175,7 +180,7 @@ final class RowList {
         rows.removeAll(keepingCapacity: true)
         fitQueue.removeAll()
         paintedUpTo = 0
-        staleCount = 0
+        (staleCount, staleEnd) = (0, 0)
         stack.removeAll()
         onTextChanged()
     }

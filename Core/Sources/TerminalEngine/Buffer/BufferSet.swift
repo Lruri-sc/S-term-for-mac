@@ -40,7 +40,7 @@ final class BufferSet {
         normal.x = alt.x
         normal.y = alt.y
         // 离开时就清空，下次进入时才重新铺行
-        alt.clearAllMarkers()
+        alt.markers.removeAll()
         alt.clear()
         active = normal
         onBufferActivate?(normal)

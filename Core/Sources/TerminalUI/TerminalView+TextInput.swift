@@ -4,15 +4,23 @@ import TerminalSurface
 /// 系统输入法、听写、表情面板都从这里进来
 extension TerminalView: NSTextInputClient {
     func insertText(_ string: Any, replacementRange: NSRange) {
-        keys.insertText(Array(Self.plainText(string).utf16))
+        let text = Array(Self.plainText(string).utf16)
+        selectForReplacement(replacementRange, by: text)
+        keys.insertText(text)
     }
 
     func setMarkedText(_ string: Any, selectedRange: NSRange, replacementRange: NSRange) {
         let text = Array(Self.plainText(string).utf16)
-        let start = selectedRange.location == NSNotFound ? text.count : min(selectedRange.location, text.count)
-        let end = selectedRange.location == NSNotFound ? text.count : min(NSMaxRange(selectedRange), text.count)
-        keys.setMarkedText(text, selection: start..<max(start, end))
+        selectForReplacement(replacementRange, by: text)
+        keys.setMarkedText(text, selection: selectedRange.clamped(to: text.count))
         inputContext?.invalidateCharacterCoordinates()
+    }
+
+    /// 输入法要换掉查找框里已有的一段（日文再变换、听写改错）：先选中它，送来的字自然替换它；送来空的就是要删掉它。
+    /// 正在组字的话不用管，换的总是正在组的那段
+    private func selectForReplacement(_ range: NSRange, by text: [UInt16]) {
+        guard range.location != NSNotFound, !keys.hasMarkedText else { return }
+        surface.selectFindText(range.clamped(to: surface.textInput.text.count), removing: text.isEmpty)
     }
 
     func unmarkText() { keys.unmarkText() }
@@ -33,10 +41,11 @@ extension TerminalView: NSTextInputClient {
         let input = surface.textInput
         var text = input.text
         if keys.hasMarkedText { text.insert(contentsOf: keys.markedText, at: input.selection.lowerBound) }
-        guard range.location != NSNotFound, range.location < text.count, range.length > 0 else { return nil }
-        let end = min(text.count, range.location + range.length)
-        actualRange?.pointee = NSRange(location: range.location, length: end - range.location)
-        return NSAttributedString(string: String(decoding: text[range.location..<end], as: UTF16.self))
+        // 问插入点前一个字的输入法，在开头会问到 -1
+        guard range.location >= 0, range.location < text.count, range.length > 0 else { return nil }
+        let found = range.clamped(to: text.count)
+        actualRange?.pointee = NSRange(found)
+        return NSAttributedString(string: String(decoding: text[found], as: UTF16.self))
     }
 
     func validAttributesForMarkedText() -> [NSAttributedString.Key] {
@@ -61,5 +70,13 @@ extension TerminalView: NSTextInputClient {
 
     private static func plainText(_ string: Any) -> String {
         (string as? NSAttributedString)?.string ?? (string as? String) ?? ""
+    }
+}
+
+private extension NSRange {
+    /// 外面给的范围什么数都可能有，收进长度为 `count` 的文字里；`NSNotFound` 算末尾
+    func clamped(to count: Int) -> Range<Int> {
+        let start = max(0, min(location, count))
+        return start..<start + max(0, min(length, count - start))
     }
 }

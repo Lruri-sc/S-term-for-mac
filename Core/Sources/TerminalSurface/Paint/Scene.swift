@@ -77,6 +77,8 @@ struct RowPicture {
 
     struct Preedit: Equatable {
         let frame: CGRect
+        /// 连同伸出框外的笔画
+        let ink: PixelRect
         let text: [UInt16]
     }
 
@@ -103,8 +105,9 @@ struct RowPicture {
         PixelRect(left: container.x, top: top - ink.top, right: container.right, bottom: top + height + ink.bottom)
     }
 
-    var cursorArea: PixelRect? { cursor.map { area(of: $0.frame) } }
-    var preeditArea: PixelRect? { preedit.map { area(of: $0.frame) } }
+    /// 光标的框先对齐到整像素再画，可能比 `frame` 往外偏一点
+    var cursorArea: PixelRect? { cursor.map { area(of: $0.frame.insetBy(dx: -1, dy: -1)) } }
+    var preeditArea: PixelRect? { preedit.map { PixelRect(x: left + $0.ink.x, y: top + $0.ink.y, width: $0.ink.width, height: $0.ink.height) } }
 
     private func area(of rect: CGRect) -> PixelRect {
         PixelRect(left: left + Int(rect.minX.rounded(.down)), top: top + Int(rect.minY.rounded(.down)),

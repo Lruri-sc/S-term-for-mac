@@ -66,7 +66,8 @@ final class GlyphMetamorphosis {
                     body: chain.from(subtableStart + 12, length: length - 12), glyphCount: glyphCount))
                 subtableStart += length
             }
-            let features = (0..<featureCount).map { i -> Feature in
+            // 坏字体写的个数不可信，别超过装得下的
+            let features = (0..<min(featureCount, chain.count / 12)).map { i -> Feature in
                 let record = 16 + i * 12
                 return Feature(type: chain.u16(record), setting: chain.u16(record + 2), enable: chain.u32(record + 4), disable: chain.u32(record + 8))
             }
@@ -282,6 +283,7 @@ private struct MetamorphosisPass {
             let marked = machine.value(entry, 1)
             if marked != 0xFFFF {
                 let count = entry.flags & 0x1F
+                guard buffer.hasRoom(for: count) else { return }
                 buffer.move(to: mark)
                 output(marked, count, before: entry.flags & 0x0400 != 0)
                 buffer.move(to: position + count)
@@ -291,6 +293,7 @@ private struct MetamorphosisPass {
             let current = machine.value(entry, 0)
             if current != 0xFFFF {
                 let count = entry.flags >> 5 & 0x1F
+                guard buffer.hasRoom(for: count) else { return }
                 let end = buffer.outCount
                 output(current, count, before: entry.flags & 0x0800 != 0)
                 // 停在原地时，刚插进去的字形还要再过一遍状态机

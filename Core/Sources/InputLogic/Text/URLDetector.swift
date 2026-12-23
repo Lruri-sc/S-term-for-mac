@@ -15,17 +15,28 @@ public enum URLDetector {
 
     /// 去掉句子里跟在网址后面的标点和没配对的右括号
     static func trimmed(_ range: Range<Int>, in text: [UInt16]) -> Range<Int> {
-        var url = text[range]
-        while let last = url.last {
-            switch last {
-            case UInt16(ascii: "."), UInt16(ascii: ","), UInt16(ascii: ";"), UInt16(ascii: ":"), UInt16(ascii: "!"), UInt16(ascii: "?"): break
-            case UInt16(ascii: ")") where count("(", in: url) < count(")", in: url): break
-            case UInt16(ascii: "]") where count("[", in: url) < count("]", in: url): break
-            default: return url.indices
+        // 还没配对的右括号有几个。先数好，往回退的时候减：每退一个都重数的话，后面跟着几万个括号就要好几秒
+        var unmatchedParentheses = 0, unmatchedBrackets = 0
+        for unit in text[range] where unit < 0x80 {
+            switch Unicode.Scalar(UInt8(unit)) {
+            case "(": unmatchedParentheses -= 1
+            case ")": unmatchedParentheses += 1
+            case "[": unmatchedBrackets -= 1
+            case "]": unmatchedBrackets += 1
+            default: break
             }
-            url.removeLast()
         }
-        return url.indices
+        var end = range.upperBound
+        while end > range.lowerBound {
+            switch text[end - 1] {
+            case UInt16(ascii: "."), UInt16(ascii: ","), UInt16(ascii: ";"), UInt16(ascii: ":"), UInt16(ascii: "!"), UInt16(ascii: "?"): break
+            case UInt16(ascii: ")") where unmatchedParentheses > 0: unmatchedParentheses -= 1
+            case UInt16(ascii: "]") where unmatchedBrackets > 0: unmatchedBrackets -= 1
+            default: return range.lowerBound..<end
+            }
+            end -= 1
+        }
+        return range.lowerBound..<end
     }
 
     /// 从 position 往后第一处 /https?:\/\/[^\s<>"'`{}|\\^\u0000-\u001f\u007f]+/
@@ -50,10 +61,5 @@ public enum URLDetector {
         case "<", ">", "\"", "'", "`", "{", "}", "|", "\\", "^": return false
         default: return true
         }
-    }
-
-    private static func count(_ character: Unicode.Scalar, in text: ArraySlice<UInt16>) -> Int {
-        let unit = UInt16(ascii: character)
-        return text.reduce(0) { $1 == unit ? $0 + 1 : $0 }
     }
 }

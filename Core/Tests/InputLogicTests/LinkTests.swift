@@ -35,6 +35,27 @@ final class LinkTests: XCTestCase {
         XCTAssertEqual(url(in: screen, row: 2, offset: 10), "https://example.com/in-box")
     }
 
+    /// 每退一个括号都重数一遍的话，十万个要几秒，指针每动一下就卡一次
+    func testThousandsOfBracketsAfterURL() {
+        for (open, close) in [("(", ")"), ("[", "]")] {
+            let text = utf16("http://a/\(open)b" + String(repeating: close, count: 100_000)), start = Date()
+            XCTAssertEqual(URLDetector.url(at: 3, in: text), 0..<12, "配上的那个留着")
+            XCTAssertLessThan(Date().timeIntervalSince(start), 1)
+        }
+    }
+
+    func testSpansOfALongWrappedLine() {
+        let lengths = [3, 0, 5, 4, 0, 0, 7]
+        let screen = FakeScreen(lengths.enumerated().map { ($0.offset == 0 ? "" : "↩") + String(repeating: "x", count: $0.element) })
+        let line = LogicalLine(containing: 3, in: screen), rows = zip(lengths.indices, lengths).flatMap { row, length in (0..<length).map { (row, $0) } }
+        for start in 0...line.text.count {
+            for end in start...line.text.count {
+                let covered = line.spans(of: start..<end).flatMap { span in span.range.map { (span.row, $0) } }
+                XCTAssertTrue(covered.elementsEqual(rows[start..<end], by: ==), "\(start)..<\(end)")
+            }
+        }
+    }
+
     func testWrappedURLIsOneLink() {
         let screen = FakeScreen(["go https://example.com/averylong", "↩paththatwraps end"])
         for (row, offset) in [(0, 5), (1, 3)] {

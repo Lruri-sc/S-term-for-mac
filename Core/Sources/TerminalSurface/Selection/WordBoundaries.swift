@@ -28,8 +28,25 @@ struct WordBoundaries {
         boundaries = found
     }
 
-    private func boundary(before offset: Int) -> Int? { boundaries.last { $0 < offset } }
-    private func boundary(after offset: Int) -> Int? { boundaries.first { $0 > offset } }
+    private func boundary(before offset: Int) -> Int? {
+        let index = firstIndex(notBefore: offset)
+        return index > 0 ? boundaries[index - 1] : nil
+    }
+
+    private func boundary(after offset: Int) -> Int? {
+        let index = firstIndex(notBefore: offset + 1)
+        return index < boundaries.count ? boundaries[index] : nil
+    }
+
+    /// 第一个不小于 `offset` 的词界是第几个。跳词会一个接一个地问，要找得快
+    private func firstIndex(notBefore offset: Int) -> Int {
+        var low = 0, high = boundaries.count
+        while low < high {
+            let middle = (low + high) / 2
+            if boundaries[middle] < offset { low = middle + 1 } else { high = middle }
+        }
+        return low
+    }
 
     // MARK: 选词
 

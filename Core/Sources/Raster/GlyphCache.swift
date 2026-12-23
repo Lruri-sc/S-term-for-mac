@@ -29,7 +29,7 @@ public final class GlyphCache {
         self.byteLimit = byteLimit
     }
 
-    /// 换字体、换字号之后旧字形不会再用到，全部丢掉
+    /// 装了、卸了字体之后全部丢掉。换字号不用管，旧字形自己会被挤出去
     public func removeAll() {
         exactFaces.removeAll()
         extents.removeAll()

@@ -11,6 +11,8 @@ public final class TerminalPane: TerminalContent {
     private let surface: TerminalSurface
     private let terminalView: TerminalView
     private let shell: ShellSession
+    /// 程序刚改的标题，还没告诉窗口
+    private var pendingTitle: String?
 
     public var view: NSView { terminalView }
 
@@ -62,8 +64,19 @@ extension TerminalPane: @preconcurrency TerminalSurfaceHost {
         shell.resize(columns: size.columns, rows: size.rows)
     }
 
+    /// 改窗口标题要花 0.1 毫秒多，满屏都是标题的输出一段就有上万个。反正只有最后一个看得见，一轮只改一次
+    public func surface(_ surface: TerminalSurface, setTitle title: String) {
+        let isScheduled = pendingTitle != nil
+        pendingTitle = title
+        guard !isScheduled else { return }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let title = self.pendingTitle else { return }
+            self.pendingTitle = nil
+            self.window?.setTitle(title)
+        }
+    }
+
     public func surfaceNeedsFrame(_ surface: TerminalSurface) { terminalView.requestFrame() }
-    public func surface(_ surface: TerminalSurface, setTitle title: String) { window?.setTitle(title) }
     public func surface(_ surface: TerminalSurface, openLink url: String) { window?.openExternal(url) }
     public func surface(_ surface: TerminalSurface, setPointer pointer: TerminalSurface.Pointer) { terminalView.setPointer(pointer) }
     public func surfaceRingBell(_ surface: TerminalSurface) { window?.ringBell() }

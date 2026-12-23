@@ -24,10 +24,16 @@ struct SyllabicShaping {
         // 从左往右的文种就算被强行倒过来排，音节里面也还是从左往右，只有音节的先后要倒过来
         let isTargetRightToLeft = buffer.isRightToLeft
         buffer.isRightToLeft = isTargetRightToLeft && Shaper.isRightToLeft(script: plan.script)
-        var glyphs = shape()
-        mergeLigatedClusters(&glyphs)
-        groupClusters(&glyphs)
-        markUnsafe(&glyphs)
+        let hasMarks = (0..<buffer.count).contains { buffer.info[$0].isUnicodeMark }
+        var pieces = pieces().map { piece in
+            var glyphs = shape(piece, hasMarks: hasMarks)
+            mergeLigatedClusters(&glyphs, in: piece)
+            groupClusters(&glyphs)
+            markUnsafe(&glyphs, in: piece)
+            return glyphs
+        }
+        if buffer.isRightToLeft { pieces.reverse() }
+        var glyphs = Array(pieces.joined())
         if buffer.isRightToLeft != isTargetRightToLeft { glyphs = reversedClusters(glyphs) }
         buffer.isRightToLeft = isTargetRightToLeft
         buffer.replaceAll(glyphs.map { ($0.info, $0.position) })
@@ -45,11 +51,22 @@ struct SyllabicShaping {
         return result
     }
 
-    private func shape() -> [Glyph] {
+    /// CoreText 排一段要花的时间按长度的平方涨，超过一万来个字干脆不排，所以太长的分几截排。
+    /// 尽量在互不相连的字之间分；成堆的记号可能一整行都连着，那就不管了
+    private func pieces() -> [Range<Int>] {
+        var result: [Range<Int>] = [], start = 0
+        for i in 1..<buffer.count where i - start >= 2048 && buffer.info[i].cluster != buffer.info[i - 1].cluster {
+            guard i - start >= 4096 || !isJoined(i - 1, i) else { continue }
+            result.append(start..<i)
+            start = i
+        }
+        return result + [start..<buffer.count]
+    }
+
+    private func shape(_ piece: Range<Int>, hasMarks: Bool) -> [Glyph] {
         let space = font.glyph(0x20)
         var units: [UInt16] = [], owners: [Int] = [], hidden: [Glyph] = []
-        let hasMarks = (0..<buffer.count).contains { buffer.info[$0].isUnicodeMark }
-        for i in 0..<buffer.count {
+        for i in piece {
             var characters = [buffer.info[i].codepoint]
             if buffer.info[i].isDefaultIgnorable && font.glyph(characters[0]) == 0 {
                 // 看不见的字（变体选择符等）字体里没有时，CoreText 会连前面的字一起判成缺字，所以不交给它
@@ -142,23 +159,25 @@ struct SyllabicShaping {
 
     /// 没有自己字形的字是被连字吃掉了：它所在的整个簇（比如还带着元音符号）都归那个连字。
     /// 一般归前面的；音节打头的（移到后面去的 reph）归后面的
-    private func mergeLigatedClusters(_ glyphs: inout [Glyph]) {
-        var hasGlyph = [Bool](repeating: false, count: buffer.count)
-        for glyph in glyphs { hasGlyph[glyph.owner] = true }
-        var clusters = (0..<buffer.count).map { buffer.info[$0].cluster }
+    private func mergeLigatedClusters(_ glyphs: inout [Glyph], in piece: Range<Int>) {
+        let first = piece.lowerBound, end = piece.count
+        var hasGlyph = [Bool](repeating: false, count: end)
+        for glyph in glyphs { hasGlyph[glyph.owner - first] = true }
+        let before = piece.map { buffer.info[$0].cluster }
+        var clusters = before
         func merge(from start: Int, through member: Int) {
-            var end = member
-            while end < clusters.count, buffer.info[end].cluster == buffer.info[member].cluster { end += 1 }
-            for k in start..<end { clusters[k] = clusters[start] }
+            var next = member
+            while next < end, before[next] == before[member] { next += 1 }
+            for k in start..<next { clusters[k] = clusters[start] }
         }
         for i in clusters.indices where !hasGlyph[i] {
-            if i > 0 && isJoined(i - 1, i) {
+            if i > 0 && isJoined(first + i - 1, first + i) {
                 if clusters[i] != clusters[i - 1] { merge(from: i - 1, through: i) }
-            } else if let next = (i..<clusters.count).first(where: { hasGlyph[$0] }) {
+            } else if let next = (i..<end).first(where: { hasGlyph[$0] }) {
                 merge(from: i, through: next)
             }
         }
-        for i in glyphs.indices { glyphs[i].info.cluster = clusters[glyphs[i].owner] }
+        for i in glyphs.indices { glyphs[i].info.cluster = clusters[glyphs[i].owner - first] }
     }
 
     /// 重排之后字形和字的先后可能对不上，把交错的并成一簇，保证簇号单调
@@ -178,10 +197,15 @@ struct SyllabicShaping {
     }
 
     /// 音节中间、连写的字母之间断开后字形会变；宁可多标，断行时重新整形就是了
-    private func markUnsafe(_ glyphs: inout [Glyph]) {
+    private func markUnsafe(_ glyphs: inout [Glyph], in piece: Range<Int>) {
+        // 每个字所在的簇从哪个字开始
+        var starts = Array(piece)
+        for k in starts.indices.dropFirst() where buffer.info[piece.lowerBound + k].cluster == buffer.info[piece.lowerBound + k - 1].cluster { starts[k] = starts[k - 1] }
         for i in glyphs.indices {
-            let first = (0...glyphs[i].owner).last { buffer.info[$0].cluster == glyphs[i].info.cluster && ($0 == 0 || buffer.info[$0 - 1].cluster != glyphs[i].info.cluster) } ?? 0
-            glyphs[i].info.mask = first > 0 && isJoined(first - 1, first) ? GlyphFlag.unsafeToBreak : 0
+            // 字形可能并进了前面的簇，一簇一簇往回找
+            var first = starts[glyphs[i].owner - piece.lowerBound]
+            while first > piece.lowerBound, buffer.info[first].cluster != glyphs[i].info.cluster { first = starts[first - 1 - piece.lowerBound] }
+            glyphs[i].info.mask = first > piece.lowerBound && isJoined(first - 1, first) ? GlyphFlag.unsafeToBreak : 0
         }
     }
 

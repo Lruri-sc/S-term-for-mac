@@ -27,6 +27,7 @@ public final class RowTypesetter {
     private let measurer: StackMeasurer
     private var stack: FontStack?
     private var fonts: [FontKey: StyledFont] = [:]
+    let shapedTexts = ShapedTextCache()
     /// 字体或缩放比每换一次加一：按旧字体整形的结果都不能用了
     private(set) var generation = 0
 
@@ -53,6 +54,7 @@ public final class RowTypesetter {
         stack = library.stack(fontFamily) ?? library.stack("Times")
         measurer.use(stack, fontSize: fontSize)
         fonts.removeAll()
+        shapedTexts.removeAll()
         generation += 1
 
         let previous = metrics.rowHeight
@@ -70,7 +72,7 @@ public final class RowTypesetter {
         let key = FontKey(isBold: bold, isItalic: italic, size: size, letterSpacing: letterSpacing)
         if let known = fonts[key] { return known }
         guard let stack else { preconditionFailure("还没 configure 就排版") }
-        let font = StyledFont(stack.font(cssSize: size, scale: devicePixelRatio, bold: bold, italic: italic, letterSpacing: letterSpacing * devicePixelRatio))
+        let font = StyledFont(stack.font(cssSize: size, scale: devicePixelRatio, bold: bold, italic: italic, letterSpacing: letterSpacing * devicePixelRatio), cache: shapedTexts)
         fonts[key] = font
         return font
     }

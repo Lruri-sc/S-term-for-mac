@@ -36,23 +36,32 @@ final class TextInputTests: XCTestCase {
 
     func testShellPathMatchesOriginal() throws {
         try compare(with: "shellpath") { row in
-            let escaped = ShellPath.escaped(row.text(0)!)
+            let escaped = ShellPath.escaped(row.text(0)!, bracketed: true)
             return escaped == row.text(1)! ? nil : readable(escaped)
         }
     }
 
     func testShellPathEscaping() {
-        XCTAssertEqual(ShellPath.escaped(utf16("/a/b-c_d.txt")), utf16("/a/b-c_d.txt"))
-        XCTAssertEqual(ShellPath.escaped(utf16("/a b/$x;y")), utf16("/a\\ b/\\$x\\;y"))
-        XCTAssertEqual(ShellPath.escaped(utf16("/a\nb/it's")), utf16("'/a\nb/it'\\''s'"))
+        for bracketed in [true, false] {
+            XCTAssertEqual(ShellPath.escaped(utf16("/a/b-c_d.txt"), bracketed: bracketed), utf16("/a/b-c_d.txt"))
+            XCTAssertEqual(ShellPath.escaped(utf16("/a b/$x;y"), bracketed: bracketed), utf16("/a\\ b/\\$x\\;y"))
+        }
+        XCTAssertEqual(ShellPath.escaped(utf16("/a\nb/it's"), bracketed: true), utf16("'/a\nb/it'\\''s'"))
+    }
+
+    /// shell 没开括号粘贴时，文件名里的控制字符等于按键：Ctrl+U 加回车就能执行命令
+    func testControlCharactersInFileNamesAreNotTyped() {
+        XCTAssertEqual(ShellPath.escaped(utf16("/a\u{15}touch x\r"), bracketed: false), utf16("$'/a\\025touch x\\015'"))
+        XCTAssertEqual(ShellPath.escaped(utf16("/it's\\\t12 你\u{7F}"), bracketed: false), utf16("$'/it\\'s\\\\\\01112 你\\177'"))
+        XCTAssertEqual(ShellPath.commandLineText(forDroppedPaths: [utf16("/a\u{3}"), utf16("/b c")], bracketed: false), utf16("$'/a\\003' /b\\ c "))
     }
 
     func testDroppedFilesBecomeOneCommandLineFragment() {
-        XCTAssertEqual(ShellPath.commandLineText(forDroppedPaths: [utf16("/x/drop 测试 (1).txt"), utf16("/x/it's&plain.txt")]),
+        XCTAssertEqual(ShellPath.commandLineText(forDroppedPaths: [utf16("/x/drop 测试 (1).txt"), utf16("/x/it's&plain.txt")], bracketed: true),
                        utf16("/x/drop\\ 测试\\ \\(1\\).txt /x/it\\'s\\&plain.txt "))
-        XCTAssertEqual(ShellPath.commandLineText(forDroppedPaths: [[], utf16("/a b")]), utf16("/a\\ b "))
-        XCTAssertNil(ShellPath.commandLineText(forDroppedPaths: []))
-        XCTAssertNil(ShellPath.commandLineText(forDroppedPaths: [[], []]), "没有可用的路径，改用拖进来的文字")
+        XCTAssertEqual(ShellPath.commandLineText(forDroppedPaths: [[], utf16("/a b")], bracketed: true), utf16("/a\\ b "))
+        XCTAssertNil(ShellPath.commandLineText(forDroppedPaths: [], bracketed: true))
+        XCTAssertNil(ShellPath.commandLineText(forDroppedPaths: [[], []], bracketed: true), "没有可用的路径，改用拖进来的文字")
     }
 
     // MARK: 窗口标题

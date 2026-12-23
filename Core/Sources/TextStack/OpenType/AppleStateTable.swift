@@ -39,7 +39,8 @@ struct AppleLookup {
         case 10:
             let index = glyph - data.u16(4), size = data.u16(2)
             guard index >= 0, index < data.u16(6) else { return nil }
-            return (0..<size).reduce(0) { $0 << 8 | data.u8(8 + index * size + $1) }
+            // 比 4 字节长的只留低 32 位
+            return (max(0, size - 4)..<size).reduce(0) { $0 << 8 | data.u8(8 + index * size + $1) }
         default:
             return nil
         }

@@ -64,14 +64,15 @@ public struct ShellEnvironment: Equatable {
     /// 本进程当前的环境，和 node 的 `process.env` 看到的一样：没有 "=" 的丢掉，重名的取第一个
     public static func processVariables() -> [Variable] {
         var result: [Variable] = []
-        var seen = Set<String>()
+        var seen = Set<[UInt8]>()
         var entry = _NSGetEnviron().pointee
         while let line = entry?.pointee {
             defer { entry = entry?.advanced(by: 1) }
-            let text = String(cString: line)
+            // 按码点找等号、按字节比名字：值以组合字符开头时，它在 String 里会和等号并成一个字符
+            let text = String(cString: line).unicodeScalars
             guard let separator = text.firstIndex(of: "="), separator != text.startIndex else { continue }
             let name = String(text[..<separator])
-            if seen.insert(name).inserted { result.append(Variable(name, String(text[text.index(after: separator)...]))) }
+            if seen.insert(Array(name.utf8)).inserted { result.append(Variable(name, String(text[text.index(after: separator)...]))) }
         }
         return result
     }

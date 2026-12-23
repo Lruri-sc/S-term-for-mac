@@ -180,6 +180,8 @@ public final class BufferLine {
         guard contains(index) else { return }
         var content = getContent(index)
         if content & Content.IS_COMBINED_MASK != 0 {
+            // 叠多少个由程序说了算，再多就不收了：每次重画这一行都要把它们全排一遍。最长的表情 15 个，乱码艺术字也就四十来个
+            guard combined[index, default: []].count < 64 else { return }
             combined[index, default: []].append(codePoint: codePoint)
         } else if content & Content.CODEPOINT_MASK != 0 {
             var text: [UInt16] = []
@@ -204,6 +206,17 @@ public final class BufferLine {
         cell[Cell.CONTENT] = content
         cell[Cell.FG] = fg
         cell[Cell.BG] = bg
+    }
+
+    /// 这一行的格子指着哪些链接
+    func collectLinkIds(into ids: inout Set<Int>) {
+        guard let extendedAttrs else { return }
+        var last = 0
+        for x in 0..<length where getBg(x) & BgFlags.HAS_EXTENDED != 0 {
+            let id = extendedAttrs[x].urlId
+            if id != last { ids.insert(id) }
+            last = id
+        }
     }
 
     private func extendedAttrsStorage() -> UnsafeMutablePointer<ExtendedAttrs> {

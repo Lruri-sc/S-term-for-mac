@@ -138,10 +138,16 @@ extension InputHandler {
         let joinState = parser.precedingJoinState
         if joinState == 0 { return }
         guard let line = cursorLine else { return }
-        let text = line.getCodePoints(activeBuffer.x - Int(UnicodeService.extractWidth(joinState)))
+        let width = Int(UnicodeService.extractWidth(joinState))
+        let text = line.getCodePoints(activeBuffer.x - width)
         if text.isEmpty { return }
 
-        text.withUnsafeBufferPointer { print($0.baseAddress!, 0, text.count, times: params.orOne(0)) }
+        // 次数由程序给，最大能到 2^31 - 1，照做要卡十几秒。屏幕和历史都写满之后，多打几整行内容也不变，只留余数
+        let perRow = max(1, bufferService.cols / max(1, width))
+        let full = perRow * (bufferService.rows + optionsService.rawOptions.scrollback + 2)
+        var times = params.orOne(0)
+        if times > full { times = full + (times - full) % perRow }
+        text.withUnsafeBufferPointer { print($0.baseAddress!, 0, text.count, times: times) }
     }
 
     /// ESC # 8（DECALN）：满屏的 E

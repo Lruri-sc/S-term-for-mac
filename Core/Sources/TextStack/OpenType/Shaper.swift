@@ -10,6 +10,7 @@ struct Shaper {
 
     func run() {
         let isTargetRightToLeft = buffer.isRightToLeft
+        buffer.limitGrowth()
         prepareCharacters()
         if plan.shaper.isSyllabic, SyllabicShaping(buffer: buffer, font: font, plan: plan).run() {
             applyTracking()
@@ -31,6 +32,7 @@ struct Shaper {
         if buffer.isRightToLeft { buffer.reverse() }
         if plan.usesMetamorphosis && !plan.usesPositioning { removeDeletedGlyphs() }
         hideIgnorables()
+        if plan.shaper == .arabic { ArabicShaping.stretch(buffer, font) }
         spreadFlagsOverClusters()
         buffer.isRightToLeft = isTargetRightToLeft
     }
@@ -173,7 +175,12 @@ struct Shaper {
         if let metamorphosis = font.program.metamorphosis {
             metamorphosis.apply(to: buffer, definitions: definitions, chainFlags: plan.metamorphosisFlags)
         } else if plan.map.stages[0].contains(where: { !$0.isEmpty }) {
-            LookupContext(table: font.program.substitution, font: font, buffer: buffer).run(plan.map.stages[0])
+            let stages = plan.map.stages[0], context = LookupContext(table: font.program.substitution, font: font, buffer: buffer)
+            // 要拉长的线刚拆成几截就得记下来，后面的特性还会拆别的字
+            let firstStages = plan.shaper == .arabic ? plan.map.feature(tag("stch")).map { $0.stages[0] + 1 } ?? 0 : 0
+            context.run(stages[..<firstStages])
+            if firstStages > 0 { ArabicShaping.recordStretching(buffer) }
+            context.run(stages[firstStages...])
         }
     }
 
@@ -190,7 +197,7 @@ struct Shaper {
         if plan.markWidths == .zeroedEarly { zeroMarkWidths(shiftsMarks: shiftsMarks) }
 
         if plan.usesPositioning {
-            LookupContext(table: font.program.positioning, font: font, buffer: buffer).run(plan.map.stages[1])
+            LookupContext(table: font.program.positioning, font: font, buffer: buffer).run(plan.map.stages[1][...])
         } else if plan.usesExtendedKerning {
             applyKerning(font.program.extendedKerning)
         }

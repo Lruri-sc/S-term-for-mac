@@ -1,12 +1,15 @@
+import CPTY
 import Darwin
 import Dispatch
 import Foundation
 
-/// `PTYProcess` 的后台一侧：读输出、写输入、等退出，都在 `queue` 上。
+/// `PTYProcess` 的后台一侧：读输出、写输入都在 `queue` 上；等进程退出要阻塞，在别的线程上。
 /// 事件源持有它，直到进程退出且输出读完才放手 —— 所以窗口关掉之后，不肯退的 shell 仍有人读空它的输出、替它收尸。
 final class PTYChannel {
     /// 主线程来不及取，攒到这么多码点就停止读；内核的缓冲随之写满，输出的程序会自己停下来等
     private static let highWater = 1 << 20
+    /// 程序一直不读输入时，自动应答攒到这么多字节就不再加了
+    private static let replyLimit = 1 << 20
     /// 取到剩这么多时接着读
     private static let lowWater = 1 << 18
     /// 一次最多交给主线程这么多，中间让键盘鼠标事件有机会插进来
@@ -34,6 +37,8 @@ final class PTYChannel {
     /// 还没写出去的输入，`outgoingStart` 之前的已经写掉了
     private var outgoing: [UInt8] = []
     private var outgoingStart = 0
+    /// 上次写空之后来了多少字节的自动应答
+    private var repliesSinceEmpty = 0
 
     // 以下两边都碰，要拿着 lock
     private let lock = NSLock()
@@ -54,7 +59,7 @@ final class PTYChannel {
         self.onExit = onExit
         reader = SwitchableSource(DispatchSource.makeReadSource(fileDescriptor: terminal.master, queue: queue))
         writer = SwitchableSource(DispatchSource.makeWriteSource(fileDescriptor: terminal.master, queue: queue))
-        exitWatcher = DispatchSource.makeProcessSource(identifier: pid, eventMask: .exit, queue: queue)
+        exitWatcher = DispatchSource.makeProcessSource(identifier: pid, eventMask: .exit, queue: .global(qos: .userInteractive))
 
         // 两个源都彻底停下来之后才能关 fd，否则可能监听到复用了同一个编号的别的文件
         let sources = DispatchGroup()
@@ -66,16 +71,25 @@ final class PTYChannel {
 
         reader.setEventHandler { self.readAvailableOutput() }
         writer.setEventHandler { self.flushOutgoing() }
-        exitWatcher.setEventHandler { self.processExited() }
-        reader.isRunning = true
+        exitWatcher.setEventHandler {
+            self.exitWatcher.cancel()
+            let status = self.reap()
+            self.queue.async { self.processExited(status) }
+        }
+        queue.async { self.reader.isRunning = true }
         exitWatcher.resume()
     }
 
     // MARK: 主线程一侧
 
-    func write(_ bytes: [UInt8]) {
+    func write(_ bytes: [UInt8], isReply: Bool) {
         queue.async {
             guard !self.isFinished, !bytes.isEmpty else { return }
+            if isReply {
+                // 只算应答：排在用户粘贴的一大段后面的，照样要送到
+                guard min(self.repliesSinceEmpty, self.outgoing.count - self.outgoingStart) <= PTYChannel.replyLimit else { return }
+                self.repliesSinceEmpty += bytes.count
+            }
             self.outgoing.append(contentsOf: bytes)
             self.flushOutgoing()
         }
@@ -93,9 +107,25 @@ final class PTYChannel {
         isAbandoned = true
         pending = []
         pendingCount = 0
-        if !isReaped { kill(pid, SIGHUP) }
+        let mustDisconnect = !isReaped && (kill(pid, SIGHUP) != 0 || runsAsAnotherUser)
         lock.unlock()
-        queue.async { self.resumeReadingIfDrained() }
+        queue.async {
+            if mustDisconnect {
+                self.finish()
+                return
+            }
+            // 输出被 Ctrl+S 停住的话，shell 退出时会一直等它排空，得先放行
+            if !self.isFinished { cpty_resume_output(self.terminal.master) }
+            self.resumeReadingIfDrained()
+        }
+    }
+
+    /// 进程换了用户，比如 `exec sudo -s`。这样的 sudo 不理会我们发的 SIGHUP，要等终端真的断开才退，
+    /// 不断开就会留下一个看不见的 root shell
+    private var runsAsAnotherUser: Bool {
+        var info = proc_bsdshortinfo()
+        let size = Int32(MemoryLayout<proc_bsdshortinfo>.size)
+        return proc_pidinfo(pid, PROC_PIDT_SHORTBSDINFO, 0, &info, size) == size && info.pbsi_uid != geteuid()
     }
 
     private func deliver() {
@@ -137,10 +167,15 @@ final class PTYChannel {
         }
     }
 
-    /// 把解码好的交给主线程；攒得太多就先停止读
-    private func publishDecoded() {
+    /// 把解码好的交给主线程；攒得太多就先停止读。
+    /// `closing`：这是最后一批。退出状态要和它一起亮出来，分两次拿锁的话主线程可能在中间先报了退出，丢掉这一批
+    private func publishDecoded(closing: Bool = false) {
         lock.lock()
         defer { lock.unlock() }
+        if closing {
+            isClosed = true
+            deliverableExit = exitStatus
+        }
         if !isAbandoned, !decoded.isEmpty {
             pendingCount += decoded.count
             if let last = pending.indices.last, pending[last].count + decoded.count <= PTYChannel.deliveryLimit {
@@ -183,6 +218,10 @@ final class PTYChannel {
                 outgoingStart += written
             } else if errno == EAGAIN {
                 writer.isRunning = true                         // 等对方读走一些
+                if outgoingStart > outgoing.count / 2 {
+                    outgoing.removeFirst(outgoingStart)
+                    outgoingStart = 0
+                }
                 return
             } else if errno != EINTR {
                 break                                           // 对方已经没了，剩下的写给谁都没意义
@@ -190,20 +229,21 @@ final class PTYChannel {
         }
         outgoing = []
         outgoingStart = 0
+        repliesSinceEmpty = 0
         writer.isRunning = false
     }
 
     // MARK: 退出
 
-    private func processExited() {
-        exitWatcher.cancel()
-        exitStatus = reap()
+    private func processExited(_ status: PTYProcess.ExitStatus) {
+        exitStatus = status
         if outputEnded { finish() } else { waitForQuiet() }
     }
 
+    /// 不能在 `queue` 上调：退出通知来的时候进程只是开始退，内核要等它的输出被读完才让它真的退掉，
+    /// 在读输出的那条队列上等，就谁也等不到谁
     private func reap() -> PTYProcess.ExitStatus {
-        // 退出通知可能比"可以收尸"早一点。先不带锁地等到能收，再拿着锁收：
-        // 收掉之后这个 pid 随时会分给别的进程，abandon() 不能再对它发信号。
+        // 先不带锁地等到能收，再拿着锁收：收掉之后这个 pid 随时会分给别的进程，abandon() 不能再对它发信号
         var info = siginfo_t()
         while waitid(P_PID, id_t(pid), &info, WEXITED | WNOWAIT) != 0, errno == EINTR {}
         lock.lock()
@@ -232,11 +272,7 @@ final class PTYChannel {
         reader.cancel()
         writer.cancel()
         decoder.finish(into: &decoded)
-        lock.lock()
-        isClosed = true
-        deliverableExit = exitStatus
-        lock.unlock()
-        publishDecoded()
+        publishDecoded(closing: true)
     }
 }
 

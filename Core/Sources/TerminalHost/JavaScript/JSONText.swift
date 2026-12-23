@@ -55,9 +55,11 @@ enum JSONText {
 
         /// 还没收尾的容器。用显式的栈而不是递归，并且嵌得太深的部分只查语法、不保留：
         /// 配置文件里堆几十万个 "[" 不该把调用栈撑爆（释放这种值也是递归的）。
-        private enum Container {
-            case array([JSONValue])
-            case object([String: JSONValue], pendingKey: String)
+        private struct Container {
+            var elements: [JSONValue] = []
+            var members: [String: JSONValue] = [:]
+            /// 正在读的这个值的键；数组没有
+            var pendingKey: String?
         }
 
         private static let maximumKeptDepth = 64
@@ -71,7 +73,7 @@ enum JSONText {
                 case UInt8(ascii: "["):
                     skipWhitespace()
                     if peek() != UInt8(ascii: "]") {
-                        stack.append(.array([]))
+                        stack.append(Container())
                         continue
                     }
                     position += 1
@@ -79,7 +81,7 @@ enum JSONText {
                 case UInt8(ascii: "{"):
                     skipWhitespace()
                     if peek() != UInt8(ascii: "}") {
-                        stack.append(.object([:], pendingKey: try parseKey()))
+                        stack.append(Container(pendingKey: try parseKey()))
                         continue
                     }
                     position += 1
@@ -96,27 +98,27 @@ enum JSONText {
                 // 一个值读完了：填进外层容器；容器跟着收尾的话，它自己又成了一个读完的值
                 attach: while true {
                     skipWhitespace()
-                    guard let container = stack.popLast() else {
+                    guard let last = stack.indices.last else {
                         guard position == bytes.count else { throw JSONSyntaxError() }
                         return value
                     }
-                    if stack.count > Parser.maximumKeptDepth { value = .null }
-                    switch container {
-                    case .array(var elements):
-                        elements.append(value)
-                        switch try next() {
-                        case UInt8(ascii: ","): stack.append(.array(elements)); break attach
-                        case UInt8(ascii: "]"): value = .array(elements)
-                        default: throw JSONSyntaxError()
-                        }
-                    case .object(var members, let key):
-                        members[key] = value                    // 重名的键：后面的赢
+                    if last > Parser.maximumKeptDepth { value = .null }
+                    // 就地改，不要取出来改完再放回去：那样每加一个元素都会把整个容器复制一遍
+                    if let key = stack[last].pendingKey {
+                        stack[last].members[key] = value        // 重名的键：后面的赢
                         switch try next() {
                         case UInt8(ascii: ","):
                             skipWhitespace()
-                            stack.append(.object(members, pendingKey: try parseKey()))
+                            stack[last].pendingKey = try parseKey()
                             break attach
-                        case UInt8(ascii: "}"): value = .object(members)
+                        case UInt8(ascii: "}"): value = .object(stack.removeLast().members)
+                        default: throw JSONSyntaxError()
+                        }
+                    } else {
+                        stack[last].elements.append(value)
+                        switch try next() {
+                        case UInt8(ascii: ","): break attach
+                        case UInt8(ascii: "]"): value = .array(stack.removeLast().elements)
                         default: throw JSONSyntaxError()
                         }
                     }

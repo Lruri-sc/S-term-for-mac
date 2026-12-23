@@ -193,8 +193,8 @@ struct AnalyticEdge {
         if (y0 &+ 32) >> 6 == (y3 &+ 32) >> 6 { return false }
 
         func bulge(_ a: Int32, _ b: Int32, _ c: Int32, _ d: Int32) -> Int32 {
-            let third = (a &* 8 &- b &* 15 &+ c &* 6 &+ d) &* 19 >> 9
-            let twoThirds = (a &+ b &* 6 &- c &* 15 &+ d &* 8) &* 19 >> 9
+            let third = ((a &* 8 &- b &* 15 &+ c &* 6 &+ d) &* 19) >> 9
+            let twoThirds = ((a &+ b &* 6 &- c &* 15 &+ d &* 8) &* 19) >> 9
             return max(abs(third), abs(twoThirds))
         }
         let steps = min(6, AnalyticEdge.subdivisions(bulge(x0, x1, x2, x3), bulge(y0, y1, y2, y3)) + 1)

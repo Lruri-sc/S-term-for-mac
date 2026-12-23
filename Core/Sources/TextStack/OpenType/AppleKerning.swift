@@ -22,18 +22,21 @@ final class AppleKerning {
 
     init?(kerx: FontData, anchors: FontData, glyphCount: Int) {
         guard kerx.u16(0) >= 2 else { return nil }
-        var start = 8
-        subtables = (0..<kerx.u32(4)).map { _ in
+        var start = 8, subtables: [Subtable] = []
+        for _ in 0..<kerx.u32(4) {
+            // 坏字体写的张数不可信，到表尾为止
+            guard start + 12 <= kerx.count else { break }
             let length = kerx.u32(start), coverage = kerx.u32(start + 4), format = coverage & 0xFF
             let data = kerx.from(start, length: length)
             start += max(length, 12)
-            return Subtable(
+            subtables.append(Subtable(
                 format: format, isVertical: coverage & 0x80000000 != 0, isCrossStream: coverage & 0x40000000 != 0,
                 isVariation: coverage & 0x20000000 != 0, isBackwards: coverage & 0x10000000 != 0, data: data, headerSize: 12,
                 machine: format == 1 || format == 4 ? AppleStateTable(data.from(12), isExtended: true, entryDataSize: 2, glyphCount: glyphCount) : nil,
                 left: format == 2 ? AppleLookup(data.table32(16), glyphCount: glyphCount) : nil,
-                right: format == 2 ? AppleLookup(data.table32(20), glyphCount: glyphCount) : nil)
+                right: format == 2 ? AppleLookup(data.table32(20), glyphCount: glyphCount) : nil))
         }
+        self.subtables = subtables
         isExtended = true
         self.anchors = anchors
         anchorLookup = AppleLookup(anchors.table32(4), glyphCount: glyphCount)
@@ -46,22 +49,24 @@ final class AppleKerning {
         let isApple = kern.u16(0) == 1
         let count = isApple ? kern.u32(4) : kern.u16(2)
         guard count > 0 else { return nil }
-        var start = isApple ? 8 : 4
-        subtables = (0..<count).map { i in
+        let headerSize = isApple ? 8 : 6
+        var start = isApple ? 8 : 4, subtables: [Subtable] = []
+        for i in 0..<count {
+            guard start + headerSize <= kern.count else { break }
             let length = isApple ? kern.u32(start) : kern.u16(start + 2)
             let coverage = isApple ? kern.u8(start + 4) : kern.u8(start + 5)
             let format = isApple ? kern.u8(start + 5) : kern.u8(start + 4)
             // 最后一张子表的长度字段常常是错的（超过 64 KB 溢出），直接用到表尾
             let data = i == count - 1 ? kern.from(start) : kern.from(start, length: length)
-            let headerSize = isApple ? 8 : 6
             start += max(length, headerSize)
-            return Subtable(
+            subtables.append(Subtable(
                 format: format, isVertical: isApple ? coverage & 0x80 != 0 : coverage & 0x01 == 0,
                 isCrossStream: coverage & (isApple ? 0x40 : 0x04) != 0, isVariation: isApple && coverage & 0x20 != 0, isBackwards: false,
                 data: data, headerSize: headerSize,
                 machine: format == 1 ? AppleStateTable(data.from(headerSize), isExtended: false, entryDataSize: 0, glyphCount: glyphCount) : nil,
-                left: nil, right: nil)
+                left: nil, right: nil))
         }
+        self.subtables = subtables
         isExtended = false
         anchors = .empty
         anchorLookup = AppleLookup(.empty, glyphCount: 0)
@@ -243,7 +248,8 @@ final class AppleKerning {
     }
 
     private func anchor(_ glyph: UInt32, _ index: Int) -> (x: Int, y: Int) {
-        guard let offset = anchorLookup.value(glyph), offset != 0 else { return (0, 0) }
+        // 0 也是有效的位置：排在最前面的那组锚点
+        guard let offset = anchorLookup.value(glyph) else { return (0, 0) }
         let points = anchors.from(anchors.u32(8) + offset)
         return index < points.u32(0) ? (points.i16(4 + index * 4), points.i16(6 + index * 4)) : (0, 0)
     }

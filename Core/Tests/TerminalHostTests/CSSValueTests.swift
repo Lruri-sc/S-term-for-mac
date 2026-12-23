@@ -148,6 +148,19 @@ final class ValidatedStylesTests: XCTestCase {
         }
     }
 
+    /// 层层嵌套的 color-mix() 最里面写错了，也要马上判出来，不能每深一层就多花一倍时间
+    func testDeeplyNestedColorMix() {
+        func color(_ innermost: String, depth: Int) -> RGBA {
+            var settings = Settings()
+            settings.textColor = String(repeating: "color-mix(in srgb, red, ", count: depth) + innermost + String(repeating: ")", count: depth)
+            settings.cursorColor = String(repeating: "color-mix(in srgb, ", count: depth) + innermost + String(repeating: ", red)", count: depth)
+            let styles = ValidatedStyles(settings)
+            return innermost == "red" ? styles.cursorColor : styles.textColor
+        }
+        XCTAssertEqual(color("red", depth: 60), RGBA(rgb: 0xFF0000))
+        XCTAssertEqual(color("nonsense", depth: 60), .black)
+    }
+
     /// 引号里、字体名里的 var( 也算；`my-var(` 前面是连字符，照样算；`xvar(` 不算
     func testVariableDetectionIsTextual() {
         func family(_ text: String) -> String {

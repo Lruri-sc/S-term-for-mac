@@ -1,5 +1,6 @@
 import Basics
 import CoreGraphics
+import Raster
 import RowLayout
 import TerminalHost
 
@@ -59,6 +60,7 @@ extension TerminalSurface {
     /// 系统里装了、卸了字体：按配置重新挑一遍，全部重排
     public func reloadFonts() {
         fonts.systemFontsChanged()
+        GlyphCache.shared.removeAll()              // 旧字体的字形不会再用到
         measured = nil
         measureWindow()
         rows.invalidateAll()
@@ -66,11 +68,11 @@ extension TerminalSurface {
     }
 
     /// 选中的底色、空格上的装饰线最多伸到行外多少设备像素。行距压得比字还矮时才明显；
-    /// `RowBox.inkOverflow` 只管看得见的字，不含它们
+    /// `RowBox.inkOverflow` 只管看得见的字，不含它们。至少算 1：▏ 这种比一个像素还细的竖条，平滑的边会多出一排
     private func overhangOfText(scale: Double) -> Int {
-        guard let font = fonts.stack(styles.fontFamily)?.font(cssSize: typesetter.metrics.fontSize, scale: scale) else { return 0 }
+        guard let font = fonts.stack(styles.fontFamily)?.font(cssSize: typesetter.metrics.fontSize, scale: scale) else { return 1 }
         let textHeight = Double(font.metrics.ascent + font.metrics.descent), lineThickness = typesetter.metrics.fontSize * scale / 10
-        return max(0, Int(((textHeight - typesetter.metrics.lineBoxHeight * scale) / 2 + lineThickness + 1).rounded(.up)))
+        return max(1, Int(((textHeight - typesetter.metrics.lineBoxHeight * scale) / 2 + lineThickness + 1).rounded(.up)))
     }
 
     /// 按窗口的实际大小定网格（原版 getWindowSize）。引擎和 PTY 必须用同一组行列数，不然 shell 认为的换行点和网格对不上

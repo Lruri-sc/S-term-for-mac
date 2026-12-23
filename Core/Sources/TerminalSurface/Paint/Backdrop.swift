@@ -72,12 +72,13 @@ private extension Canvas {
 
     func resampled(width: Int, height: Int) -> Canvas {
         let result = Canvas(width: width, height: height, colorSpace: colorSpace)
+        // 照片放大到两倍有几千万个像素，都在主线程上算
+        let columns = (0..<result.width).map { min(self.width - 1, (2 * $0 + 1) * self.width / (2 * result.width)) }
         for y in 0..<result.height {
-            for x in 0..<result.width {
-                let column = min(self.width - 1, (2 * x + 1) * self.width / (2 * result.width))
-                let row = min(self.height - 1, (2 * y + 1) * self.height / (2 * result.height))
-                result.copy(from: self, PixelRect(x: column, y: row, width: 1, height: 1), toX: x, y: y)
-            }
+            let row = min(self.height - 1, (2 * y + 1) * self.height / (2 * result.height))
+            let from = (memory + row * bytesPerRow).assumingMemoryBound(to: UInt32.self)
+            let to = (result.memory + y * result.bytesPerRow).assumingMemoryBound(to: UInt32.self)
+            for x in columns.indices { to[x] = from[columns[x]] }
         }
         return result
     }

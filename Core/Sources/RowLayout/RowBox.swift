@@ -40,8 +40,8 @@ public final class RowBox {
 
     private var width = LayoutUnit.zero
     private(set) var isAlternate = false
-    /// 备用屏的行整行收过的字距 / 缩过的字号
-    private var fit: (letterSpacing: Double, fontSize: Double)?
+    /// 备用屏的行整行收过的字距 / 缩过的字号。只收了字距时字号不记，之后缩放还跟着变
+    private var fit: (letterSpacing: Double, fontSize: Double?)?
     /// 按旧行距排的，等着重画：内容相同也要当成变了
     private var isStale = false
     private var arranged: (row: RowArrangement, generation: Int)?
@@ -95,7 +95,7 @@ public final class RowBox {
     var arrangement: RowArrangement {
         if let arranged, arranged.generation == typesetter.generation { return arranged.row }
         var fonts = RowFonts(typesetter)
-        if let fit { (fonts.letterSpacing, fonts.fontSize) = fit }
+        if let fit { (fonts.letterSpacing, fonts.fontSize) = (fit.letterSpacing, fit.fontSize ?? fonts.fontSize) }
         let row = RowArrangement(content, fonts: fonts, width: width, wraps: !isAlternate)
         arranged = (row, typesetter.generation)
         knownInkOverflow = nil
@@ -121,7 +121,7 @@ public final class RowBox {
         let shrunk = JSNumber.rounded(fontSize * (max(0, Double(box) - fixed) / (Double(natural) - fixed + 1)), 2)
         let spacing = glyphs > 1 ? Double(box - natural - 1) / Double(glyphs - 1) : -.infinity
         if -spacing <= typesetter.metrics.columnWidth / 3 {
-            fit = (JSNumber.rounded(spacing, 2), fontSize)
+            fit = (JSNumber.rounded(spacing, 2), nil)
             discardArrangement()
             guard scrollWidth > box else { return }
         }

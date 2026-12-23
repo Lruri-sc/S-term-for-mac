@@ -14,7 +14,7 @@ final class LayoutLookup {
     let digest: GlyphDigest
     let isReverse: Bool
 
-    init(_ data: FontData, isSubstitution: Bool, markSetCount: Int) {
+    init(_ data: FontData, isSubstitution: Bool, markSetCount: Int, entriesLeft: inout Int) {
         let type = data.u16(0), flag = data.u16(2), count = data.u16(4)
         var properties = flag
         if flag & LookupFlag.useMarkFilteringSet != 0 {
@@ -43,11 +43,15 @@ final class LayoutLookup {
             } else {
                 coverage = subtable.table16(2)
             }
+            entriesLeft -= 1 + coverageCount(coverage)
+            guard entriesLeft > 0 else { break }
             var subtableDigest = GlyphDigest()
             subtableDigest.insert(coverage: coverage)
             digest.formUnion(subtableDigest)
             subtables.append(LookupSubtable(type: subtableType, format: format, data: subtable, digest: subtableDigest))
         }
+        // 扩展子表的类型必须一致：反向的和普通的混在一起会原地打转。HarfBuzz 也是整张不要
+        if subtables.contains(where: { $0.type != subtables[0].type }) { subtables = [] }
         self.subtables = subtables
         self.digest = digest
         isReverse = isSubstitution && (subtables.first?.type ?? type) == 8
@@ -72,6 +76,8 @@ final class LayoutTable {
     private let scripts: FontData, features: FontData, lookupList: FontData, featureVariations: FontData
     private let markSetCount: Int
     private var lookups: [LayoutLookup?]
+    /// 覆盖表还能看多少条。坏字体的几万张子表可以指着同一张几万条的覆盖表，看完要几分钟；正常字体远远用不完
+    private var entriesLeft: Int
 
     init(_ data: FontData, isSubstitution: Bool, markSetCount: Int) {
         self.isSubstitution = isSubstitution
@@ -84,6 +90,7 @@ final class LayoutTable {
         lookupList = isUsable ? data.table16(8) : .empty
         featureVariations = isUsable && data.u16(2) >= 1 ? data.table32(10) : .empty
         lookups = Array(repeating: nil, count: lookupList.u16(0))
+        entriesLeft = max(data.count * 64, 16384)
     }
 
     var hasData: Bool { !lookupList.isEmpty || !features.isEmpty || !scripts.isEmpty }
@@ -92,7 +99,7 @@ final class LayoutTable {
     func lookup(_ index: Int) -> LayoutLookup? {
         guard index < lookups.count else { return nil }
         if let lookup = lookups[index] { return lookup }
-        let lookup = LayoutLookup(lookupList.table16(2 + index * 2), isSubstitution: isSubstitution, markSetCount: markSetCount)
+        let lookup = LayoutLookup(lookupList.table16(2 + index * 2), isSubstitution: isSubstitution, markSetCount: markSetCount, entriesLeft: &entriesLeft)
         lookups[index] = lookup
         return lookup
     }

@@ -1,3 +1,4 @@
+import TerminalHost
 import XCTest
 @_spi(Inspection) @testable import TerminalSurface
 
@@ -18,6 +19,30 @@ final class OutputTests: XCTestCase {
     func testHugeOutputIsCompletedLater() {
         let stage = Stage()
         stage.write((0..<5000).map { "line \($0)\r\n" }.joined())
+        XCTAssertEqual(stage.allLines, bufferLines(of: stage))
+        XCTAssertFalse(stage.hasStalePixels)
+    }
+
+    /// 每帧只有几毫秒用来补欠着的行，已经补完的再多也不能占这点时间，不然永远补不完，一直空转
+    func testPostponedRowsAreFinishedInTheEnd() {
+        let stage = Stage()
+        stage.clockStep = 0.001
+        stage.surface.feed((0..<1000).map { "line \($0)\r\n" }.joined())
+        for _ in 0..<500 where !stage.inspector.isSettled { stage.frame() }
+        XCTAssertTrue(stage.inspector.isSettled)
+        XCTAssertEqual(stage.allLines, bufferLines(of: stage))
+    }
+
+    /// 欠着一部分的时候回滚区又从头上丢掉几行
+    func testRowsAreDroppedWhileOthersArePostponed() {
+        let stage = Stage()
+        stage.clockStep = 0.001
+        for batch in 0..<6 {
+            stage.surface.feed((0..<900).map { "\(batch) \($0)\r\n" }.joined())
+            for _ in 0..<20 { stage.frame() }
+        }
+        stage.clockStep = 0
+        stage.settle()
         XCTAssertEqual(stage.allLines, bufferLines(of: stage))
         XCTAssertFalse(stage.hasStalePixels)
     }
@@ -99,6 +124,28 @@ final class OutputTests: XCTestCase {
         XCTAssertGreaterThan(stage.cursorX ?? 0, 0)
     }
 
+    /// 缩放之后光标的框对不齐整像素：往哪边取整都不能把旧的留在画面上
+    func testMovingTheCursorLeavesNothingBehind() {
+        for zoom in [0, 3, 7, 18] {
+            let stage = Stage(Settings())
+            stage.write("one two three\r\n$ some command")
+            for _ in 0..<zoom { stage.perform(.fontBigger) }
+            for _ in 0..<4 { stage.write("\u{1B}[D") }
+            XCTAssertFalse(stage.hasStalePixels, "放大 \(zoom) 级")
+        }
+    }
+
+    /// 比一个像素还细的竖条，平滑的边会多出一排
+    func testThinBarsLeaveNothingBehind() {
+        var settings = Settings()
+        (settings.fontFamily, settings.fontSize, settings.lineHeight) = ("Menlo", "11px", "2")
+        let stage = Stage(settings, width: 300, height: 200, scale: 1)
+        for text in ["a\r\nb\r\nc\r\n", "\u{1B}[2;1H|▏▕\u{1FB70}\u{1FB7F}⣿|", "\u{1B}[2;1H\u{1B}[2K", "\u{1B}[1;1Hxx\u{1B}[3;1Hyy"] {
+            stage.write(text)
+            XCTAssertFalse(stage.hasStalePixels, text.debugDescription)
+        }
+    }
+
     // MARK: 全屏程序
 
     /// 备用屏里比窗口宽的行：超得不多收字距，超得多缩字号，总之不能被裁掉
@@ -110,6 +157,23 @@ final class OutputTests: XCTestCase {
         let text = try XCTUnwrap(rows[0].box.boundingRect(0..<cols))
         XCTAssertLessThanOrEqual(text.maxX, rows[0].frame.width + 0.5)
         XCTAssertEqual(rows[0].frame.height, rows[1].frame.height)
+    }
+
+    /// 收过字距的行，放大之后也要跟着变大。行距写死、窗口又窄时网格不变，程序不会重画它
+    func testFittedRowsFollowTheZoom() throws {
+        var settings = Settings(), checked = 0
+        (settings.fontFamily, settings.lineHeight) = ("Helvetica", "26px")
+        for width in stride(from: 240.0, through: 400, by: 7) {
+            let stage = Stage(settings, width: width, height: 300), grid = stage.gridSize
+            stage.write("\u{1B}[?1049h\u{1B}[H" + String("WMW你好MWM文字 WWWMMM".prefix(grid.cols * 2 / 3)))
+            func height() throws -> CGFloat { try XCTUnwrap(stage.inspector.rows(margin: 0).first?.box.boundingRect(0..<1)).height }
+            let before = try height()
+            stage.perform(.fontSmaller)
+            guard stage.gridSize == grid else { continue }
+            checked += 1
+            XCTAssertLessThan(try height(), before, "宽 \(width)")
+        }
+        XCTAssertGreaterThan(checked, 0)
     }
 
     /// 普通屏上同样的行照常折行

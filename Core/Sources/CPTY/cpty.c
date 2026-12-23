@@ -3,9 +3,11 @@
 #include <errno.h>
 #include <fcntl.h>
 #include <paths.h>
+#include <pthread.h>
 #include <signal.h>
 #include <spawn.h>
 #include <stdlib.h>
+#include <sys/ioctl.h>
 #include <unistd.h>
 
 // 为什么不直接 posix_spawn：它的 POSIX_SPAWN_SETSID 在文件动作之后才生效，没有办法让子进程以会话首进程的身份
@@ -51,15 +53,24 @@ pid_t cpty_spawn(const char *slave_path, const char *cwd, char *const candidates
     posix_spawnattr_setsigmask(&attributes, &no_signals);
     posix_spawnattr_setflags(&attributes, POSIX_SPAWN_SETEXEC | POSIX_SPAWN_CLOEXEC_DEFAULT | POSIX_SPAWN_SETSIGDEF | POSIX_SPAWN_SETSIGMASK);
 
+    // 子进程换成目标程序之前，用的还是主进程的信号处理函数。这时发来的 SIGHUP（窗口刚开就关）会被它吞掉，
+    // 所以先全部挡住，等换好了、处理方式也恢复成默认了，再由 posix_spawn 放行。
+    sigset_t previous_mask;
+    pthread_sigmask(SIG_SETMASK, &all_signals, &previous_mask);
     pid_t pid = fork();
     if (pid == 0) {
         run_child(slave_path, cwd, candidates, argv, script_argv, envp, &actions, &attributes);
         _exit(1);
     }
     int error = errno;
+    pthread_sigmask(SIG_SETMASK, &previous_mask, NULL);
     posix_spawnattr_destroy(&attributes);
     posix_spawn_file_actions_destroy(&actions);
     free(script_argv);
     errno = error;
     return pid;
+}
+
+void cpty_resume_output(int master) {
+    ioctl(master, TIOCSTART, 0);
 }

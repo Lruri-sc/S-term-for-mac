@@ -124,6 +124,7 @@ extension RowBox {
 
     /// 在 spot 处画输入法预编辑文字（nil = 不画）
     public func setPreedit(_ text: [UInt16]?, at spot: CursorSpot?) {
+        knownInkOverflow = nil
         guard let text, !text.isEmpty, let spot else { return preedit = nil }
         let row = arrangement
         let block = TextBlock(text, font: row.fonts.strut, lineHeight: row.lineHeight)
