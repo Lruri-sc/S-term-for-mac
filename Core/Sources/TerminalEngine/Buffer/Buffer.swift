@@ -106,6 +106,18 @@ public final class Buffer {
         setupTabStops()
     }
 
+    /// 历史上限变了：多出来的从头上裁掉，别的都不动
+    func historyLimitChanged() {
+        let limit = getCorrectBufferLength(rows), amountToTrim = lines.length - limit
+        if amountToTrim > 0 {
+            lines.trimStart(amountToTrim)
+            ybase = max(ybase - amountToTrim, 0)
+            ydisp = max(ydisp - amountToTrim, 0)
+            savedY = max(savedY - amountToTrim, 0)
+        }
+        lines.maxLength = limit
+    }
+
     // MARK: 改尺寸
 
     func resize(_ newCols: Int, _ newRows: Int) {

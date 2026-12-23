@@ -18,9 +18,9 @@ extension TerminalSurface {
 
     private var mouseMode: MouseTrackingMode { MouseTrackingMode(rawValue: terminal.modes.mouseTrackingMode) ?? .none }
 
-    /// 指针在终端容器里，而且没被查找条挡着
+    /// 指针在终端容器里，而且没被查找条、提示挡着
     func isOverTerminal(_ x: Double, _ y: Double) -> Bool {
-        container.viewport.container.contains(CGPoint(x: x, y: y)) && find.part(atX: x, y: y) == nil
+        container.viewport.container.contains(CGPoint(x: x, y: y)) && find.part(atX: x, y: y) == nil && !isOverNotice(x, y)
     }
 
     // MARK: 按下
@@ -33,6 +33,7 @@ extension TerminalSurface {
         clickTarget = isInTerminal ? target(atX: x, y: y) : .page
         selection.cancelPress()
         requestFrame()
+        if isOverNotice(x, y) { return noticePress = button }
 
         if isInTerminal {
             if button == .left, modifiers.contains(.command), let link = linkFinder.link(atX: x.rounded(.down), y: y.rounded(.down)) {
@@ -57,6 +58,11 @@ extension TerminalSurface {
     // MARK: 松开
 
     public func mouseUp(x: Double, y: Double, button: MouseButton, clickCount: Int, modifiers: KeyModifiers, at time: Double) {
+        if button == noticePress {
+            noticePress = nil
+            if button == .left, isOverNotice(x, y) { dismissNotice() }
+            return
+        }
         let outcome = mouse.mouseUp(modifiers: modifiers, mode: mouseMode) { cell(atX: x, y: y) }
         deliver(outcome)
         if button == .left, !modifiers.contains(.control), isClick(endingAtX: x, y: y) { clicked() }
@@ -128,7 +134,7 @@ extension TerminalSurface {
     private func updatePointer() {
         guard let point = pointerLocation else { return }
         let new: Pointer
-        switch find.part(atX: point.x, y: point.y) {
+        switch isOverNotice(point.x, point.y) ? .padding : find.part(atX: point.x, y: point.y) {
         case .input: new = .text
         case .counter, .padding: new = .arrow
         case nil: new = hoveredLink != nil && isOverTerminal(point.x, point.y) ? .link : .text
@@ -144,6 +150,7 @@ extension TerminalSurface {
 
     /// 右键（或者按住 Control 点左键）按下之后紧接着调用。返回 true：弹出上下文菜单
     public func contextMenu(x: Double, y: Double, modifiers: KeyModifiers) -> Bool {
+        if isOverNotice(x, y) { return false }
         selection.cancelPress()                    // 菜单弹出来之后收不到松开
         clickTarget = nil
         if isOverTerminal(x, y), MouseReporter.suppressesContextMenu(modifiers: modifiers, mode: mouseMode) { return false }

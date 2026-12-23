@@ -8,7 +8,7 @@ import TerminalHost
 /// 对应原版 buildFindBar 里的那几段样式；长度都是设备像素，照浏览器那样截到 1/64。
 struct FindBarLayout {
     /// 样式里写死的几个数，CSS px
-    private enum Style {
+    enum Style {
         static let top = 8.0, right = 12.0
         static let border = 1.0, verticalPadding = 2.0, horizontalPadding = 10.0, gap = 10.0
         static let radius = 4.0

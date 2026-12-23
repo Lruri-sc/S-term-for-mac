@@ -7,7 +7,7 @@ import XCTest
 final class TerminalWindowControllerTests: XCTestCase {
     private let frame = NSRect(x: 100, y: 100, width: 800, height: 600)
     private var events: [String] = []
-    private lazy var app = AppController(options: LaunchOptions(arguments: []), makeContent: { _ in fatalError("这里不经过 AppController 开窗口") })
+    private lazy var app = AppController(options: LaunchOptions(arguments: []), makeContent: { _, _ in fatalError("这里不经过 AppController 开窗口") })
 
     func testContentStartsInAWindowOfItsFinalSize() {
         let controller = makeController()
@@ -59,6 +59,9 @@ private final class RecordingContent: TerminalContent {
 
     init(record: @escaping (String) -> Void) { self.record = record }
     deinit { MainActor.assumeIsolated { record("content freed") } }
+
+    var runningPrograms: [String] { [] }
+    var currentDirectory: String? { nil }
 
     func start() { record("start \(view.frame.size)") }
     func perform(_ command: AppCommand) { record(command.rawValue) }

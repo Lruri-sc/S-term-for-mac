@@ -18,10 +18,12 @@ public struct ShellEnvironment: Equatable {
 
     /// - Parameters:
     ///   - inherited: app 自己的环境
-    ///   - homeDirectory: shell 的起始目录，也是它看到的 $HOME
+    ///   - homeDirectory: shell 看到的 $HOME
+    ///   - directory: shell 的起始目录
     ///   - appVersion: 报给 shell 的 TERM_PROGRAM_VERSION
     public init(inherited: [Variable] = ShellEnvironment.processVariables(),
                 homeDirectory: String = HostUser.homeDirectory,
+                directory: String? = nil,
                 userName: String = HostUser.name,
                 appVersion: String) {
         variables = inherited
@@ -46,7 +48,8 @@ public struct ShellEnvironment: Equatable {
         self["USER"] = userName
         for name in ["LANG", "LC_ALL"] where (self[name] ?? "").isEmpty { self[name] = "en_US.UTF-8" }
         // node-pty 按起始目录写的；不改的话 shell 继承到的是启动 app 的那个目录。$HOME 是空串时，起始目录才真的是那里
-        self["PWD"] = homeDirectory.isEmpty ? FileManager.default.currentDirectoryPath : homeDirectory
+        let directory = directory ?? homeDirectory
+        self["PWD"] = directory.isEmpty ? FileManager.default.currentDirectoryPath : directory
     }
 
     /// 赋值时已有的留在原位，没有的加到末尾；赋 nil 是删掉

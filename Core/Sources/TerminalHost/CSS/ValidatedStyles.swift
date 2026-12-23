@@ -42,23 +42,24 @@ public struct ValidatedStyles {
     /// 重新读了配置时，传入原来的 `fontZoom` 就能保住缩放
     public init(_ settings: Settings, fontZoom: Double = 0) {
         let defaults = Settings()
+        /// 写得不合法就用默认值
+        func usable(_ item: KeyPath<Settings, String>) -> String {
+            let text = settings[keyPath: item]
+            return ValidatedStyles.accepts(text, as: item) ? text : defaults[keyPath: item]
+        }
 
-        fontFamily = ValidatedStyles.usable(settings.fontFamily, or: defaults.fontFamily, CSSFontFamily.isValid)
-        lineHeight = CSSLineHeight.parse(ValidatedStyles.usable(settings.lineHeight, or: defaults.lineHeight) { CSSLineHeight.parse($0) != nil })!
+        fontFamily = usable(\.fontFamily)
+        lineHeight = CSSLineHeight.parse(usable(\.lineHeight))!
 
         configuredFontSize = JSText.parseFloat(settings.fontSize)
-        func cursorLength(_ path: KeyPath<Settings, String>, allowsNegative: Bool = false) -> CursorLength {
-            let parse = { (text: String) in CSSLength.parse(text, allowsNegative: allowsNegative) }
-            let text = ValidatedStyles.usable(settings[keyPath: path], or: defaults[keyPath: path]) { parse($0) != nil }
+        func cursorLength(_ item: KeyPath<Settings, String>) -> CursorLength {
+            let text = usable(item)
             let isPlain = JSText.trim(text).range(of: "^-?[0-9]+(\\.[0-9]+)?px$", options: .regularExpression) != nil
-            return CursorLength(length: parse(text)!, pixels: isPlain ? JSText.parseFloat(text) : nil)
+            return CursorLength(length: CSSLength.parse(text, allowsNegative: ValidatedStyles.allowsNegative(item))!, pixels: isPlain ? JSText.parseFloat(text) : nil)
         }
-        configuredCursor = (cursorLength(\.cursorWidth), cursorLength(\.cursorHeight), cursorLength(\.cursorTranslateY, allowsNegative: true))
+        configuredCursor = (cursorLength(\.cursorWidth), cursorLength(\.cursorHeight), cursorLength(\.cursorTranslateY))
 
-        func color(_ path: KeyPath<Settings, String>) -> CSSColor {
-            ValidatedStyles.color(settings[keyPath: path]) ?? CSSColor.parse(defaults[keyPath: path])!
-        }
-        let text = color(\.textColor), background = color(\.backgroundColor)
+        let text = CSSColor.parse(usable(\.textColor))!, background = CSSColor.parse(usable(\.backgroundColor))!
         // currentcolor 指所在元素的字色：正文和底色外面是网页默认的黑字，反显的字外面是正文，反显的底跟着反显的字
         let textColor = text.resolved(current: .black), backgroundColor = background.resolved(current: .black)
         let inverseTextColor = background.resolved(current: textColor)
@@ -66,7 +67,8 @@ public struct ValidatedStyles {
         self.backgroundColor = backgroundColor.rgba
         self.inverseTextColor = inverseTextColor.rgba
         inverseBackgroundColor = text.resolved(current: inverseTextColor).rgba
-        cursorColor = (settings.cursorColor.flatMap(ValidatedStyles.color) ?? .absolute(AbsoluteColor(rgb: 0x444444))).resolved(current: textColor).rgba
+        let cursor = settings.cursorColor.flatMap { ValidatedStyles.isColor($0) ? CSSColor.parse($0) : nil } ?? .absolute(AbsoluteColor(rgb: 0x444444))
+        cursorColor = cursor.resolved(current: textColor).rgba
         textColorSpec = ValidatedStyles.spec(textColor) ?? "rgb:0000/0000/0000"
         backgroundColorSpec = ValidatedStyles.spec(backgroundColor) ?? "rgb:ffff/ffff/ffff"
 
@@ -103,13 +105,20 @@ public struct ValidatedStyles {
 
     // MARK: 校验
 
-    private static func usable(_ text: String, or fallback: String, _ isValid: (String) -> Bool) -> String {
-        isValid(text) && !mentionsVariable(text) ? text : fallback
+    /// 这一项写得合不合法
+    static func accepts(_ text: String, as item: KeyPath<Settings, String>) -> Bool {
+        if mentionsVariable(text) { return false }
+        switch item {
+        case \Settings.fontFamily: return CSSFontFamily.isValid(text)
+        case \Settings.lineHeight: return CSSLineHeight.parse(text) != nil
+        case \Settings.cursorWidth, \Settings.cursorHeight, \Settings.cursorTranslateY: return CSSLength.parse(text, allowsNegative: allowsNegative(item)) != nil
+        default: return isColor(text)
+        }
     }
 
-    private static func color(_ text: String) -> CSSColor? {
-        mentionsVariable(text) ? nil : CSSColor.parse(text)
-    }
+    static func isColor(_ text: String) -> Bool { !mentionsVariable(text) && CSSColor.parse(text) != nil }
+
+    private static func allowsNegative(_ item: KeyPath<Settings, String>) -> Bool { item == \Settings.cursorTranslateY }
 
     /// 原版直接在原文里找 `var(`（`/\bvar\s*\(/i`），写在引号或注释里也算
     private static func mentionsVariable(_ text: String) -> Bool {

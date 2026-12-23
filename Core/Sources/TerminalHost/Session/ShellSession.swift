@@ -9,22 +9,21 @@ public final class ShellSession {
     public var onClose: (() -> Void)?
 
     private let shell: String
-    private let homeDirectory: String
+    /// 从哪儿开始，依次去试
+    private let directories: [String]
     private let environment: ShellEnvironment
     private var process: PTYProcess?
     private var userTyped = false
 
     /// - Parameters:
     ///   - appVersion: 报给 shell 的 TERM_PROGRAM_VERSION
+    ///   - directory: 从哪个目录开始；没给，或者进不去，就从家目录开始
     ///   - shell: 默认取 $SHELL
-    public convenience init(appVersion: String, shell: String = LoginShell.resolve(), homeDirectory: String = HostUser.homeDirectory) {
-        self.init(environment: ShellEnvironment(homeDirectory: homeDirectory, appVersion: appVersion), shell: shell, homeDirectory: homeDirectory)
-    }
-
-    init(environment: ShellEnvironment, shell: String, homeDirectory: String) {
-        self.environment = environment
+    public init(appVersion: String, directory: String? = nil, shell: String = LoginShell.resolve(), homeDirectory: String = HostUser.homeDirectory) {
         self.shell = shell
-        self.homeDirectory = homeDirectory
+        // 能不能进留给子进程去试：目录在断了的网络盘上时，问一下就会卡住，不能在主线程上问
+        directories = [directory, homeDirectory].compactMap { $0 }
+        environment = ShellEnvironment(homeDirectory: homeDirectory, directory: directory, appVersion: appVersion)
     }
 
     deinit { end() }
@@ -53,6 +52,12 @@ public final class ShellSession {
         process?.resize(columns: columns, rows: rows)
     }
 
+    /// 除了 shell 还在跑的程序，关窗会把它们一起结束。用户一个键都没敲过的话，在跑的只是 shell 自己的启动脚本，不算
+    public var runningPrograms: [String] { userTyped ? process?.otherPrograms ?? [] : [] }
+
+    /// 用户现在所在的目录；shell 已经退了就不知道了
+    public var currentDirectory: String? { process?.currentDirectory }
+
     /// 窗口关闭：给 shell 发 SIGHUP，之后不再有回调
     public func end() {
         process?.terminate()
@@ -61,7 +66,7 @@ public final class ShellSession {
 
     private func launch(_ executable: String, _ arguments: [String], _ columns: Int, _ rows: Int) -> PTYProcess? {
         try? PTYProcess(executable: executable, arguments: arguments, environment: environment,
-                        directory: homeDirectory, columns: columns, rows: rows)
+                        directories: directories, columns: columns, rows: rows)
     }
 
     /// shell 自己退出就关窗。只有一种情况留着：用户一个键都没敲、shell 就异常退出了 ——

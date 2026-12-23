@@ -2,7 +2,7 @@ import Basics
 import Raster
 import RowLayout
 
-/// 把一帧画面画到画布上：底图 → 正文 → 输入法预编辑 → 查找条
+/// 把一帧画面画到画布上：底图 → 正文 → 输入法预编辑 → 查找条 → 提示
 final class ScenePainter {
     private let backdrop = Backdrop()
     private let typesetter: RowTypesetter
@@ -31,6 +31,7 @@ final class ScenePainter {
                 let colors = typesetter.selectionColors
                 bar.paint(on: canvas, colors: scene.backdrop.colors, selectionColor: scene.isActive ? colors.active : colors.inactive)
             }
+            if let box = scene.notice, !box.frame.intersection(canvas.clip).isEmpty { box.paint(on: canvas, colors: scene.backdrop.colors) }
         }
     }
 

@@ -23,15 +23,15 @@ public final class PTYProcess {
 
     private var channel: PTYChannel?
 
-    /// 在 `directory` 下拉起 `executable`；`directory` 是空串就在本进程的当前目录下。
+    /// 拉起 `executable`。工作目录是 `directories` 里第一个进得去的，空串是本进程的当前目录。
     /// 只有系统资源不够时才抛错；文件不存在、不可执行、目录进不去，都表现为进程以退出码 1 结束。
-    public init(executable: String, arguments: [String], environment: ShellEnvironment, directory: String,
+    public init(executable: String, arguments: [String], environment: ShellEnvironment, directories: [String],
                 columns: Int, rows: Int) throws {
         _ = FileDescriptorLimit.raiseOnce
         let terminal = try PseudoTerminal(columns: columns, rows: rows)
         let pid: pid_t
         do {
-            pid = try terminal.spawn(executable, arguments: arguments, environment: environment, directory: directory)
+            pid = try terminal.spawn(executable, arguments: arguments, environment: environment, directories: directories)
         } catch {
             terminal.closeBoth()
             throw error
@@ -53,6 +53,12 @@ public final class PTYProcess {
     public func resize(columns: Int, rows: Int) {
         channel?.resize(columns: columns, rows: rows)
     }
+
+    /// 终端里除了这个进程，还在跑的程序。tmux 和 screen 不算，关掉终端不影响它们
+    public var otherPrograms: [String] { channel?.inspectJobs { $0.programs } ?? [] }
+
+    /// 前台程序所在的目录；不知道时是 nil
+    public var currentDirectory: String? { channel?.inspectJobs { $0.directory } ?? nil }
 
     /// 发 SIGHUP，之后不再有任何回调。进程不肯退也没关系：后台会一直读掉它的输出，等它真的退出再收尾。
     public func terminate() {

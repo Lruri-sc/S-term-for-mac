@@ -40,6 +40,41 @@ final class TerminalTests: XCTestCase {
         XCTAssertEqual(term.buffer.normal.cursorX, 0)
     }
 
+    /// 程序跑着的时候换历史上限：只从头上裁，滚动区、写满一行还没折行的光标都不动
+    func testChangingScrollback() {
+        for isAlternate in [false, true] {
+            let term = Terminal(cols: 4, rows: 4, scrollback: 10)
+            var trimmed = 0
+            term.onNormalTrim = { trimmed += $0 }
+            term.write((1...12).map { "\($0)\r\n" }.joined())
+            if isAlternate { term.write("\u{1B}[?1049h\u{1B}[Htop\u{1B}[4;1Hend") }
+            term.write("\u{1B}[2;3r\u{1B}[3;1Habcd")
+            let first = isAlternate ? "top" : "10", last = isAlternate ? "end" : ""
+
+            term.changeScrollback(to: 3)
+            XCTAssertEqual(trimmed, 6)
+            XCTAssertEqual(term.scrollback, 3)
+            XCTAssertEqual(term.buffer.normal.length, 7)
+            XCTAssertEqual(term.buffer.normal.getLine(0)?.translateToString(trimRight: true), Array("7".utf16))
+            func screen() -> [String] {
+                let buffer = term.buffer.active
+                return (0..<4).map { String(decoding: buffer.getLine(buffer.baseY + $0)!.translateToString(trimRight: true), as: UTF16.self) }
+            }
+            XCTAssertEqual(screen().first, first)
+            XCTAssertEqual(term.buffer.active.cursorX, 4)
+            term.write("e")
+            XCTAssertEqual(screen(), [first, "abcd", "e", last], "只有滚动区里的行往上滚")
+
+            term.write("\u{1B}[r\u{1B}[?1049l")
+            term.changeScrollback(to: 5)
+            term.write("\u{1B}[4;1H" + (1...20).map { "\r\n\($0)" }.joined())
+            XCTAssertEqual(term.buffer.normal.length, 9)
+            term.changeScrollback(to: 0)
+            XCTAssertEqual(term.buffer.normal.length, 4)
+            XCTAssertEqual(screen(), ["17", "18", "19", "20"])
+        }
+    }
+
     /// 监听都装上，用过各种会登记回调的功能之后，整个引擎仍然能释放
     func testReleasesEverything() {
         weak var core: CoreTerminal?

@@ -46,13 +46,16 @@ struct PseudoTerminal {
     }
 
     /// 在从端上拉起一个进程。文件不存在、不可执行、目录进不去时不抛错，表现为进程以退出码 1 结束。
-    func spawn(_ executable: String, arguments: [String], environment: ShellEnvironment, directory: String) throws -> pid_t {
+    /// `directories` 依次去试，第一个进得去的算数
+    func spawn(_ executable: String, arguments: [String], environment: ShellEnvironment, directories: [String]) throws -> pid_t {
         // 名字里没有 "/" 的到 PATH 里挨个目录找，execvp（node-pty 用的）就是这样
         let candidates = executable.contains("/") ? [executable] : (environment["PATH"] ?? "").split(separator: ":").map { "\($0)/\(executable)" }
         let variables = environment.variables.map { "\($0.name)=\($0.value)" }
         let pid = withCStrings(candidates) { candidates in
             withCStrings([executable] + arguments) { argv in
-                withCStrings(variables) { envp in cpty_spawn(slavePath, directory, candidates, argv, envp) }
+                withCStrings(variables) { envp in
+                    withCStrings(directories) { directories in cpty_spawn(slavePath, directories, candidates, argv, envp) }
+                }
             }
         }
         guard pid > 0 else { throw PTYError(operation: "fork", code: errno) }

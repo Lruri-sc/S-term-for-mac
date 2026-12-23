@@ -11,6 +11,7 @@ struct Scene {
     /// 看得见的行，从上到下
     var rows: [RowPicture]
     var findBar: FindBarPicture?
+    var notice: NoticeBox?
     /// 字体、颜色换过之后，内容一样也要全部重画
     var generation: Int
 
@@ -29,6 +30,9 @@ struct Scene {
         for change in rowChanges(since: old) { region.insert(change.intersection(viewport.containerPixels)) }
         if old.findBar != findBar {
             for bar in [old.findBar, findBar] { if let bar { region.insert(bar.frame) } }
+        }
+        if old.notice != notice {
+            for box in [old.notice, notice] { if let box { region.insert(box.frame) } }
         }
         return region.rects
     }

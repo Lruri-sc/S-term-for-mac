@@ -47,49 +47,99 @@ public struct Settings: Equatable {
 }
 
 extension Settings {
-    /// 逐项校验（原版 `sanitizeSettings`）：哪一项写错了就只把那一项退回默认值。
+    /// 逐项校验（原版 `sanitizeSettings`）：哪一项写错了就只把那一项退回默认值，并往 `mistakes` 里记一句，直接给用户看。
+    /// 写成 null 或者空着的当作没写，不算错。
     /// `backgroundImage` 这里还是用户写的原文，转成绝对路径是 `SettingsStore` 的事。
-    init(sanitizing user: JSONValue) {
+    init(sanitizing user: JSONValue, mistakes: inout [String]) {
         self.init()
 
-        func text(_ key: String, _ path: WritableKeyPath<Settings, String>) {
-            guard let value = user[key]?.stringValue, !JSText.trim(value).isEmpty else { return }
-            self[keyPath: path] = value
+        func written(_ key: String) -> JSONValue? {
+            switch user[key] {
+            case nil, .null: return nil
+            case .string(let text) where JSText.trim(text).isEmpty: return nil
+            case let value: return value
+            }
         }
-        text("fontFamily", \.fontFamily)
-        text("cursorWidth", \.cursorWidth)
-        text("cursorHeight", \.cursorHeight)
-        text("cursorTranslateY", \.cursorTranslateY)
-        text("textColor", \.textColor)
-        text("backgroundColor", \.backgroundColor)
-
-        let size = JSText.trim(user["fontSize"]?.stringValue ?? "")
-        if Settings.isPixelSize(size), Settings.isPositive(JSText.parseFloat(size)) { fontSize = size }
-
-        let height: String
-        switch user["lineHeight"] {
-        case .number(let value): height = JSText.string(from: value)
-        case .string(let value): height = JSText.trim(value)
-        default: height = ""
+        func text(_ key: String, _ item: WritableKeyPath<Settings, String>, _ expected: String) {
+            guard let value = written(key) else { return }
+            if let text = value.stringValue { self[keyPath: item] = text }
+            if value.stringValue.map({ !ValidatedStyles.accepts($0, as: item) }) ?? true { mistakes.append("\(key) must be \(expected)") }
         }
-        if Settings.isPositive(JSText.parseFloat(height)) { lineHeight = height }
+        text("fontFamily", \.fontFamily, "a font list like \"Menlo, monospace\"")
 
-        backgroundImage = user["backgroundImage"]?.stringValue
-
-        if case .number(let lines) = user["scrollback"], lines.rounded() == lines, lines >= 0, lines.isFinite {
-            scrollback = Int(min(lines, Settings.maximumScrollback))
+        if let value = written("fontSize") {
+            let size = JSText.trim(value.stringValue ?? "")
+            if Settings.isPixelSize(size), Settings.isPositive(JSText.parseFloat(size)) { fontSize = size } else { mistakes.append("fontSize must look like \"22px\"") }
         }
 
-        if case .array(let entries) = user["palette"], entries.count == 16 {
-            let colors = entries.compactMap { $0.stringValue.flatMap(HexColor.parse) }
-            if colors.count == 16 { palette = colors }
+        if let value = written("lineHeight") {
+            let height: String
+            switch value {
+            case .number(let value): height = JSText.string(from: value)
+            case .string(let value): height = JSText.trim(value)
+            default: height = ""
+            }
+            let isPositive = Settings.isPositive(JSText.parseFloat(height))
+            if isPositive { lineHeight = height }
+            if !isPositive || !ValidatedStyles.accepts(height, as: \.lineHeight) { mistakes.append("lineHeight must be a number like 1.3") }
         }
 
-        if let color = user["cursorColor"]?.stringValue, color.utf16.count <= 64 {
-            let trimmed = JSText.trim(color)
-            if !trimmed.isEmpty { cursorColor = trimmed }
+        text("cursorWidth", \.cursorWidth, "a length like \"10px\"")
+        text("cursorHeight", \.cursorHeight, "a length like \"20px\"")
+        text("cursorTranslateY", \.cursorTranslateY, "a length like \"-5px\"")
+
+        if let value = written("cursorColor") {
+            let text = value.stringValue ?? "", color = JSText.trim(text)
+            let isShort = !color.isEmpty && text.utf16.count <= 64
+            if isShort { cursorColor = color }
+            if !isShort || !ValidatedStyles.isColor(color) { mistakes.append("cursorColor must be a color like \"#444444\"") }
+        }
+
+        // 旧配置里文字颜色叫 color
+        let usesOldName = user["color"]?.isTruthy == true && user["textColor"]?.isTruthy != true
+        text(usesOldName ? "color" : "textColor", \.textColor, "a color like \"#000000\"")
+        text("backgroundColor", \.backgroundColor, "a color like \"#ffffff\"")
+
+        if let value = written("backgroundImage") {
+            backgroundImage = value.stringValue
+            if backgroundImage == nil { mistakes.append("backgroundImage must be the path of a picture") }
+        }
+
+        if let value = written("scrollback") {
+            if case .number(let lines) = value, lines.rounded() == lines, lines >= 0, lines.isFinite {
+                scrollback = Int(min(lines, Settings.maximumScrollback))
+            } else {
+                mistakes.append("scrollback must be a whole number like 1200")
+            }
+        }
+
+        if let value = written("palette") {
+            if case .array(let entries) = value {
+                let colors = entries.map { $0.stringValue.flatMap(HexColor.parse) }
+                if entries.count != 16 {
+                    mistakes.append("palette needs 16 colors, not \(entries.count)")
+                } else if let wrong = colors.firstIndex(of: nil) {
+                    mistakes.append("palette color \(wrong + 1) must look like \"#ff0000\"")
+                } else {
+                    palette = colors.compactMap { $0 }
+                }
+            } else {
+                mistakes.append("palette must be a list of 16 colors like \"#ff0000\"")
+            }
+        }
+
+        // 不是英文字母开头的，像 "//"、"_旧的"、"说明"，是用户写的注释
+        if case .object(let members) = user {
+            for key in members.keys.sorted() where key.first.map({ $0.isASCII && $0.isLetter }) == true && !Settings.names.contains(key) {
+                mistakes.append("unknown setting \"\(key.prefix(40))\"")
+            }
         }
     }
+
+    private static let names: Set<String> = [
+        "fontFamily", "fontSize", "lineHeight", "cursorWidth", "cursorHeight", "cursorTranslateY", "cursorColor",
+        "textColor", "color", "backgroundColor", "backgroundImage", "scrollback", "palette"
+    ]
 
     private static func isPositive(_ value: Double) -> Bool { value.isFinite && value > 0 }
 

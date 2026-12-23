@@ -5,7 +5,7 @@ import InputLogic
 @MainActor
 final class AppController: NSObject, NSApplicationDelegate {
     private let options: LaunchOptions
-    private let makeContent: (TerminalWindowHost) -> TerminalContent
+    private let makeContent: MakeContent
 
     private var windows: [Int: TerminalWindowController] = [:]
     private var order = WindowOrder()
@@ -17,12 +17,15 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     private var bell = BellThrottle()
     private var terminationSignals: TerminationSignals?
+    /// 用户确认过了，或者是收到信号要退，就不再问
+    private var asksBeforeQuitting = true
+    private var isAskingToQuit = false
     private lazy var menuTarget = MenuTarget(
         onCommand: { [weak self] in self?.commandTarget?.perform($0) },
         onNewWindow: { [weak self] in self?.openWindow() }
     )
 
-    init(options: LaunchOptions, makeContent: @escaping (TerminalWindowHost) -> TerminalContent) {
+    init(options: LaunchOptions, makeContent: @escaping MakeContent) {
         self.options = options
         self.makeContent = makeContent
         super.init()
@@ -30,15 +33,17 @@ final class AppController: NSObject, NSApplicationDelegate {
 
     // MARK: - 窗口
 
-    func openWindow() {
+    /// `directory`：从哪个目录开始。没指定就接着当前窗口的，一个窗口都没有就从家目录开始。
+    func openWindow(in directory: String? = nil) {
         let all = orderedWindows
         let anchor = focusedWindow ?? all.last
+        let directory = directory ?? anchor?.currentDirectory
         let frame = placement.nextFrame(
             anchor: anchor?.window.frame,
             screens: NSScreen.screens.map(ScreenArea.init),
             focusedScreen: NSScreen.main.map(ScreenArea.init)
         )
-        let controller = TerminalWindowController(app: self, frame: frame, makeContent: makeContent)
+        let controller = TerminalWindowController(app: self, frame: frame) { [makeContent] in makeContent($0, directory) }
         lastWindowID += 1
         windows[lastWindowID] = controller
         order.insert(lastWindowID)
@@ -58,8 +63,9 @@ final class AppController: NSObject, NSApplicationDelegate {
         order.ids.compactMap { windows[$0] }
     }
 
+    /// 正问着要不要关窗时，接收键盘的是窗口上挂着的那张表单。
     private var focusedWindow: TerminalWindowController? {
-        windows.values.first { $0.window.isKeyWindow }
+        windows.values.first { $0.window.isKeyWindow || $0.window.attachedSheet?.isKeyWindow == true }
     }
 
     /// 菜单命令发给谁：当前窗口；关于面板在前或窗口都最小化时没有当前窗口，发给列表里的第一个。
@@ -88,11 +94,15 @@ final class AppController: NSObject, NSApplicationDelegate {
         NSApp.mainMenu = menu
         NSApp.servicesMenu = services
         NSApp.windowsMenu = windowList
-        terminationSignals = TerminationSignals { NSApp.terminate(nil) }
+        terminationSignals = TerminationSignals { [weak self] in
+            self?.asksBeforeQuitting = false
+            NSApp.terminate(nil)
+        }
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        openWindow()
+        // 把文件夹拖到图标上启动的，这时窗口已经开好了
+        if windows.isEmpty { openWindow() }
     }
 
     /// 点 Dock 图标：没有窗口就新开一个，窗口都藏着就拿一个出来。有窗口可见时系统自己会把刚才用的提到前面。
@@ -105,9 +115,40 @@ final class AppController: NSObject, NSApplicationDelegate {
         return hasVisibleWindows
     }
 
-    /// 把文件拖到 Dock 图标上（或 `open -a`）时什么都不做。不实现这个方法的话，系统会弹框说打不开。
-    func application(_ sender: NSApplication, openFile filename: String) -> Bool {
-        false
+    /// 把文件夹拖到 Dock 图标上（或 `open -a`）：在那儿开个窗口。文件不管；不实现这个方法的话，系统会弹框说打不开。
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls {
+            var isDirectory: ObjCBool = false
+            if FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory), isDirectory.boolValue { openWindow(in: url.path) }
+        }
+    }
+
+    /// 还有程序在跑就先问一声。注销、重启、关机时系统已经问过了，再问只会把它们卡住。
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard asksBeforeQuitting, !isEndingLoginSession else { return .terminateNow }
+        let programs = orderedWindows.flatMap(\.runningPrograms).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
+        if programs.isEmpty { return .terminateNow }
+        // 不能就在这里弹：在这个方法里等回答的时候再按一次 Cmd+Q（按住不放也算），系统会不问就退
+        if !isAskingToQuit {
+            isAskingToQuit = true
+            RunLoop.main.perform { [weak self] in MainActor.assumeIsolated { self?.askToQuit(programs) } }
+        }
+        return .terminateCancel
+    }
+
+    private func askToQuit(_ programs: [String]) {
+        // 从 Dock 上退出时 app 不在前面，不激活的话提示会被别的窗口挡住
+        if !options.noActivate { NSApp.activate(ignoringOtherApps: true) }
+        let isConfirmed = TerminationAlert.quitting(programs).runModal() == .alertFirstButtonReturn
+        isAskingToQuit = false
+        guard isConfirmed else { return }
+        asksBeforeQuitting = false
+        NSApp.terminate(nil)
+    }
+
+    private var isEndingLoginSession: Bool {
+        let reason = NSAppleEventManager.shared().currentAppleEvent?.attributeDescriptor(forKeyword: AEKeyword(kAEQuitReason))?.typeCodeValue
+        return [kAEReallyLogOut, kAERestart, kAEShutDown].map(OSType.init).contains(reason)
     }
 
     func applicationWillTerminate(_ notification: Notification) {

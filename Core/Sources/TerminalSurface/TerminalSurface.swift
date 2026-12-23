@@ -36,7 +36,6 @@ public final class TerminalSurface {
 
     let fonts: FontLibrary
     let typesetter: RowTypesetter
-    let colors: PageColors
     let rows: RowList
     let container: ScrollContainer
     let find: FindController
@@ -45,14 +44,17 @@ public final class TerminalSurface {
 
     // MARK: 状态
 
-    /// 样式和当前的缩放
+    var settings: Settings
+    /// 由配置算出来的样式，加上当前的缩放
     var styles: ValidatedStyles
+    var colors: PageColors
     /// 上次量测用的字号、缩放比、行高；没变就不用重来
     var measured: Measurement?
     /// 选中的底色、装饰线可能伸到行外几个设备像素，见 `overhangOfText`
     var rowOverhang = 0
     /// 上次算网格时容器有多宽
     var measuredWidth = 0
+    let loadImage: BackgroundImageLoader.Load
     var backgroundImage: BackgroundImage?
 
     var queue = FrameQueue()
@@ -97,6 +99,14 @@ public final class TerminalSurface {
     var hoveredLink: HoveredLink?
     var pointer = Pointer.text
 
+    /// 贴在右上角的提示，一个元素一行；空的就是没有
+    public var notice: [String] = [] {
+        didSet { if notice != oldValue { requestFrame() } }
+    }
+    var cachedNoticeBox: NoticeBox?
+    /// 正按在提示上的是哪个键
+    var noticePress: MouseButton?
+
     var isFocused = false
     var title = WindowTitle.fallback
 
@@ -112,18 +122,17 @@ public final class TerminalSurface {
     /// settings 是已经读好、校验好的配置；fontsDirectory 是随包字体目录。
     /// 引擎从 80×30 开始，第一帧按窗口的实际大小改
     public init(settings: Settings, fontsDirectory: URL, width: Double, height: Double, devicePixelRatio: Double, host: TerminalSurfaceHost?,
-                loadImage: BackgroundImageLoader.Load = BackgroundImageLoader.load, clock: @escaping () -> Double = { ProcessInfo.processInfo.systemUptime }) {
+                loadImage: @escaping BackgroundImageLoader.Load = BackgroundImageLoader.load, clock: @escaping () -> Double = { ProcessInfo.processInfo.systemUptime }) {
         self.host = host
         self.clock = clock
+        self.loadImage = loadImage
+        self.settings = settings
         styles = ValidatedStyles(settings)
-        colors = PageColors(styles, window: HexColor.parse(settings.backgroundColor) ?? .white)
+        colors = PageColors(styles, settings)
         terminal = Terminal(cols: 80, rows: 30, scrollback: settings.scrollback)
 
         fonts = Self.fonts(in: fontsDirectory)
         typesetter = RowTypesetter(fonts: fonts)
-        typesetter.textColor = styles.textColor
-        typesetter.pageColor = styles.inverseTextColor
-        typesetter.builder.palette = Palette(settings.palette?.map(\.rgb))
         rows = RowList(typesetter: typesetter)
         container = ScrollContainer(rows: rows, viewport: Viewport(width: width, height: height, scale: devicePixelRatio))
         find = FindController(container: container, typesetter: typesetter)
@@ -133,16 +142,11 @@ public final class TerminalSurface {
         rows.onTextChanged = { [unowned find] in find.rowsChanged() }
         selection.willMoveFocus = { [unowned self] in finishComposition() }
         connectTerminal()
+        useColors()
         measureFont()
         requestRender()
         schedule(.resize)
-        if let path = settings.backgroundImage, !path.isEmpty {
-            loadImage(path) { [weak self] image in
-                guard let self else { return }
-                self.backgroundImage = BackgroundImage(image, devicePixelRatio: self.container.viewport.scale)
-                self.requestFrame()
-            }
-        }
+        loadBackgroundImage()
     }
 
     /// 字形、字体匹配的缓存都在字体库里，几个窗口共用一份

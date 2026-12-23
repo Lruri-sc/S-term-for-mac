@@ -7,8 +7,8 @@ final class ShellSessionTests: XCTestCase {
     private var output = ""
     private var closed = 0
 
-    private func start(_ shell: String) -> ShellSession {
-        let session = ShellSession(environment: ShellEnvironment(homeDirectory: home.path, appVersion: "1.0.0"), shell: shell, homeDirectory: home.path)
+    private func start(_ shell: String, in directory: String? = nil) -> ShellSession {
+        let session = ShellSession(appVersion: "1.0.0", directory: directory, shell: shell, homeDirectory: home.path)
         session.onOutput = { [unowned self] in output += text($0) }
         session.onClose = { [unowned self] in closed += 1 }
         session.start(columns: 80, rows: 30)
@@ -29,6 +29,23 @@ final class ShellSessionTests: XCTestCase {
         session.send(Array("exit\r".utf8), fromUser: true)
         XCTAssertTrue(wait { closed > 0 }, output)
         XCTAssertFalse(output.contains("Process exited"))
+    }
+
+    /// 从指定的目录开始，$PWD 也是那里；进不去就从家目录开始
+    func testStartDirectory() {
+        let shell = home.script("echo \"[$PWD] [$(/bin/pwd -P)]\"\n")
+        let session = start(shell, in: "/usr/share")
+        XCTAssertTrue(wait { closed == 1 })
+        XCTAssertTrue(output.hasSuffix("\r\n[/usr/share] [/usr/share]\r\n"), output)
+        withExtendedLifetime(session) {}
+        for missing in [home.path + "/gone", home.path + "/script"] {
+            output = ""
+            closed = 0
+            let session = start(shell, in: missing)
+            XCTAssertTrue(wait { closed == 1 })
+            XCTAssertNotNil(output.range(of: #"\[.*/\#((home.path as NSString).lastPathComponent)\]\r\n$"#, options: .regularExpression), output)
+            withExtendedLifetime(session) {}
+        }
     }
 
     func testShellGetsLoginArgument() {

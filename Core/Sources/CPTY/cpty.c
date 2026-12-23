@@ -15,11 +15,13 @@
 // 所以先 fork，在子进程里建会话、开终端，再用 posix_spawn 原地换成目标程序（SETEXEC）。
 // 主进程是多线程的，fork 出来的子进程里只能碰 async-signal-safe 的函数：要分配内存的都提前在父进程里备好。
 
-static void run_child(const char *slave_path, const char *cwd, char *const candidates[], char *const argv[], char *script_argv[],
+static void run_child(const char *slave_path, char *const directories[], char *const candidates[], char *const argv[], char *script_argv[],
                       char *const envp[], const posix_spawn_file_actions_t *actions, const posix_spawnattr_t *attributes) {
     setsid();
     int slave = open(slave_path, O_RDWR);           // 会话首进程第一次打开终端，它就成了控制终端
-    if (slave < 0 || (*cwd && chdir(cwd) != 0)) return;
+    if (slave < 0) return;
+    while (*directories && **directories && chdir(*directories) != 0) directories++;
+    if (!*directories) return;
     for (int fd = 0; fd <= 2; fd++) {
         if (dup2(slave, fd) < 0) return;
     }
@@ -32,7 +34,7 @@ static void run_child(const char *slave_path, const char *cwd, char *const candi
     }
 }
 
-pid_t cpty_spawn(const char *slave_path, const char *cwd, char *const candidates[], char *const argv[], char *const envp[]) {
+pid_t cpty_spawn(const char *slave_path, char *const directories[], char *const candidates[], char *const argv[], char *const envp[]) {
     size_t argc = 0;
     while (argv[argc]) argc++;
     char **script_argv = calloc(argc + 2, sizeof(char *));
@@ -59,7 +61,7 @@ pid_t cpty_spawn(const char *slave_path, const char *cwd, char *const candidates
     pthread_sigmask(SIG_SETMASK, &all_signals, &previous_mask);
     pid_t pid = fork();
     if (pid == 0) {
-        run_child(slave_path, cwd, candidates, argv, script_argv, envp, &actions, &attributes);
+        run_child(slave_path, directories, candidates, argv, script_argv, envp, &actions, &attributes);
         _exit(1);
     }
     int error = errno;

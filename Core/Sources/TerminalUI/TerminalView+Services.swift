@@ -36,6 +36,8 @@ extension TerminalView: NSServicesMenuRequestor {
 extension TerminalView {
     override func isAccessibilityElement() -> Bool { true }
     override func accessibilityRole() -> NSAccessibility.Role? { surface.isFindFieldFocused ? .textField : .textArea }
+    /// 右上角的提示是画出来的，旁白只能从这里知道
+    override func accessibilityLabel() -> String? { surface.notice.isEmpty ? super.accessibilityLabel() : surface.notice.joined(separator: "\n") }
     override func accessibilityValue() -> Any? { surface.accessibleText }
     override func accessibilitySelectedText() -> String? { surface.selectedText }
     override func accessibilitySelectedTextRange() -> NSRange { NSRange(surface.textInput.selection) }

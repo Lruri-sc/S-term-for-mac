@@ -19,6 +19,8 @@ public protocol TerminalSurfaceHost: AnyObject {
     func surfaceTextInputChanged(_ surface: TerminalSurface)
     /// 组到一半的字已经就地上屏：系统输入法手里的那份要丢掉
     func surfaceFinishedComposition(_ surface: TerminalSurface)
+    /// 用户点掉了 `notice`
+    func surfaceNoticeDismissed(_ surface: TerminalSurface)
     /// 用户开始把选中的文字往外拖。image 是拖动时跟着指针的图，frame 是它此刻在内容区里的位置（CSS px）。
     /// 拖放结束后要回调 `dragOutEnded()`
     func surface(_ surface: TerminalSurface, dragOut text: String, image: CGImage, frame: CGRect)

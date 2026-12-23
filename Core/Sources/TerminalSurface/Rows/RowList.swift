@@ -46,6 +46,13 @@ final class RowList {
 
     func noteTrim(_ count: Int) { pendingTrim += count }
 
+    /// 历史上限改小了：裁掉的行当场丢掉，剩下的还认得。等到渲染时再看，行比画面上的少，会当成清过屏全部重建
+    func dropTrimmedRows() {
+        guard !isAlternate, pendingTrim > 0, pendingTrim < rows.count else { return }
+        dropFront(pendingTrim)
+        pendingTrim = 0
+    }
+
     /// 下次渲染时把整个缓冲区重新对一遍。这期间报的丢行数不算数，反正全部重画。
     /// `keepingCache`：屏幕上内容没变的行仍然不用重画
     func invalidateAll(keepingCache: Bool = false) {

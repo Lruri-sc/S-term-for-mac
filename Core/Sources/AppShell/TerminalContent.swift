@@ -16,6 +16,9 @@ public enum AppCommand: String, CaseIterable, Sendable {
     case resetFontSize = "font-reset"
 }
 
+/// 给一个窗口造内容。`directory`：shell 从哪个目录开始，nil 是家目录。
+public typealias MakeContent = @MainActor (_ window: TerminalWindowHost, _ directory: String?) -> TerminalContent
+
 /// 一个窗口里的终端内容。外壳只管窗口、菜单和生命周期，内容由 TerminalUI 实现。
 @MainActor
 public protocol TerminalContent: AnyObject {
@@ -24,6 +27,12 @@ public protocol TerminalContent: AnyObject {
 
     /// 窗口的大小和所在屏幕都定了、还没显示时调用一次。
     func start()
+
+    /// 除了 shell 还在跑的程序，关掉窗口会把它们一起结束。
+    var runningPrograms: [String] { get }
+
+    /// 用户现在所在的目录，从这个窗口新开的窗口接着用；不知道时是 nil。
+    var currentDirectory: String? { get }
 
     /// 执行菜单命令。
     func perform(_ command: AppCommand)

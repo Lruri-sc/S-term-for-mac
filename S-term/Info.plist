@@ -71,6 +71,22 @@
 		<string>zh_CN</string>
 		<string>zh_TW</string>
 	</array>
+	<!-- 让 Dock 图标接受文件夹。None：只接拖放，不参与"打开方式"，也不会变成文件夹的默认应用 -->
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Folder</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>None</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.directory</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleName</key>
 	<string>$(PRODUCT_NAME)</string>
 	<key>CFBundlePackageType</key>

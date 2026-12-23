@@ -2,6 +2,9 @@ import XCTest
 
 /// 测试用的临时 $HOME，用 `XCTestCase.temporaryHome()` 建
 final class TemporaryHome {
+    /// 一张 1×1 的图
+    static let picture = "GIF89a\u{1}\0\u{1}\0\0\0\0,\0\0\0\0\u{1}\0\u{1}\0\0\u{2}\u{2}L\u{1}\0;"
+
     let path: String
 
     fileprivate init() {

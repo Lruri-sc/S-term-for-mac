@@ -57,9 +57,14 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
         window.makeKeyAndOrderFront(nil)
     }
 
+    /// 正问着要不要关窗的时候不理会：粘贴这样的命令不能越过它落到终端上。
     func perform(_ command: AppCommand) {
-        content?.perform(command)
+        if window.attachedSheet == nil { content?.perform(command) }
     }
+
+    /// 现在关掉这个窗口会结束的程序。
+    var runningPrograms: [String] { content?.runningPrograms ?? [] }
+    var currentDirectory: String? { content?.currentDirectory }
 
     /// 结束终端内容（和里面的 shell）；重复调用没有副作用。
     func closeContent() {
@@ -79,7 +84,10 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
             closesAfterFullScreenChange = true
             return
         }
-        window.performClose(nil)
+        // 正问着要不要关窗，shell 自己退了：不用答了
+        if let sheet = window.attachedSheet { window.endSheet(sheet) }
+        // 不用 performClose：正问着要不要退出 app 的时候，它不起作用
+        window.close()
     }
 
     func showContextMenu() {
@@ -95,6 +103,19 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
     }
 
     // MARK: - NSWindowDelegate
+
+    /// 用户要关窗，还有程序在跑就先问一声。
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        let programs = runningPrograms
+        guard !programs.isEmpty else { return true }
+        let alert = TerminationAlert.closingWindow(programs)
+        // 默认是挂着它就不许退出，那样 SIGTERM 和关机也会被它挡住
+        alert.window.preventsApplicationTerminationWhenModal = false
+        alert.beginSheetModal(for: window) { [weak window] response in
+            if response == .alertFirstButtonReturn { window?.close() }
+        }
+        return false
+    }
 
     func windowWillClose(_ notification: Notification) {
         closeContent()

@@ -12,7 +12,7 @@ final class BackdropTests: XCTestCase {
         let image = try XCTUnwrap(source.makeImage())
         for (loadedAt, shownAt) in [(1.0, 1.0), (1, 2), (2, 1), (1, 1.5)] {
             let viewport = Viewport(width: 20, height: 12, scale: shownAt), size = viewport.pixelSize
-            let content = Backdrop.Content(viewport: viewport, colors: PageColors(ValidatedStyles(Settings()), window: .black), image: BackgroundImage(image, devicePixelRatio: loadedAt), paddingExtension: nil)
+            let content = Backdrop.Content(viewport: viewport, colors: PageColors(ValidatedStyles(Settings()), Settings()), image: BackgroundImage(image, devicePixelRatio: loadedAt), paddingExtension: nil)
             guard case .canvas(let page) = Backdrop().backdrop(content, for: Canvas(width: size.width, height: size.height)) else { return XCTFail() }
             let width = Int((7 / loadedAt * shownAt).rounded()), height = Int((5 / loadedAt * shownAt).rounded())
             for y in 0..<size.height {

@@ -27,6 +27,13 @@ public final class Terminal {
         set { core.optionsService.scrollback = newValue }
     }
 
+    /// 程序正跑着的时候换历史行数上限。直接改 `scrollback` 的话，原版还会重设滚动区、挪动写满一行的光标：
+    /// tmux 这类程序记着自己设过的滚动区，画面就乱了
+    public func changeScrollback(to limit: Int) {
+        core.optionsService.rawOptions.scrollback = max(0, min(limit, MAX_BUFFER_SIZE))
+        core.bufferService.buffers.normal.historyLimitChanged()
+    }
+
     // MARK: 操作
 
     /// 解析一段文本，返回时已全部处理完

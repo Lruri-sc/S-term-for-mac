@@ -9,9 +9,9 @@ struct PageColors: Equatable {
     /// 窗口本身的底色，背景色半透明时从下面透出来
     let window: RGBA
 
-    init(_ styles: ValidatedStyles, window: RGBA) {
+    init(_ styles: ValidatedStyles, _ settings: Settings) {
         (text, background) = (styles.textColor, styles.backgroundColor)
-        self.window = window
+        window = HexColor.parse(settings.backgroundColor) ?? .white
     }
 
     func resolve(_ color: CellColor) -> RGBA {

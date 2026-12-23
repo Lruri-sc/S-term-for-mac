@@ -25,7 +25,7 @@ extension TerminalSurface {
             pictures.append(picture(of: row, at: index, decoration, time))
         }
         return Scene(backdrop: .init(viewport: container.viewport, colors: colors, image: backgroundImage, paddingExtension: paddingExtension),
-                     isActive: isFocused, rows: pictures, findBar: find.isOpen ? findBarPicture(caret: caretBlink) : nil, generation: styleGeneration)
+                     isActive: isFocused, rows: pictures, findBar: find.isOpen ? findBarPicture(caret: caretBlink) : nil, notice: noticeBox, generation: styleGeneration)
     }
 
     private func picture(of row: Row, at index: Int, _ decoration: RowPicture.Decoration, _ time: Double) -> RowPicture {

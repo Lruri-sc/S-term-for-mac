@@ -1,5 +1,6 @@
 import AppKit
 import AppShell
+import Combine
 import InputLogic
 import TerminalHost
 import TerminalSurface
@@ -13,34 +14,49 @@ public final class TerminalPane: TerminalContent {
     private let shell: ShellSession
     /// 程序刚改的标题，还没告诉窗口
     private var pendingTitle: String?
+    private var settingsChanges: AnyCancellable?
 
     public var view: NSView { terminalView }
 
-    /// fontsDirectory：随包字体和 fonts.json 所在的目录
-    public init(window: TerminalWindowHost, fontsDirectory: URL, appVersion: String) {
+    /// - Parameters:
+    ///   - directory: shell 从哪个目录开始，nil 是家目录
+    ///   - fontsDirectory: 随包字体和 fonts.json 所在的目录
+    public init(window: TerminalWindowHost, directory: String?, fontsDirectory: URL, appVersion: String) {
         self.window = window
-        let settings = SettingsStore().load()
+        let live = LiveSettings.shared
+        live.refresh()
         // 尺寸先随便给一个，视图放进窗口时会按实际大小重排
-        surface = TerminalSurface(settings: settings, fontsDirectory: fontsDirectory, width: 800, height: 600,
+        surface = TerminalSurface(settings: live.state.settings, fontsDirectory: fontsDirectory, width: 800, height: 600,
                                   devicePixelRatio: Double(NSScreen.main?.backingScaleFactor ?? 2), host: nil, loadImage: BackgroundPicture.load)
         terminalView = TerminalView(surface: surface, frame: NSRect(x: 0, y: 0, width: 800, height: 600))
-        shell = ShellSession(appVersion: appVersion)
+        shell = ShellSession(appVersion: appVersion, directory: directory)
 
         surface.host = self
         terminalView.showContextMenu = { [weak window] in window?.showContextMenu() }
         shell.onOutput = { [weak self] output in output.withUnsafeBufferPointer { self?.surface.feed($0) } }
         shell.onClose = { [weak window] in window?.closeWindow() }
+        settingsChanges = live.$state.sink { [weak self] in self?.adopt($0) }
+    }
+
+    /// 配置文件改过了
+    private func adopt(_ state: LiveSettings.State) {
+        surface.apply(state.settings)
+        surface.notice = state.notice
     }
 
     public func start() {
         shell.start(columns: surface.terminal.cols, rows: surface.terminal.rows)
     }
 
+    public var runningPrograms: [String] { shell.runningPrograms }
+    public var currentDirectory: String? { shell.currentDirectory }
+
     public func perform(_ command: AppCommand) {
         surface.perform(TerminalSurface.Command(command))
     }
 
     public func close() {
+        settingsChanges = nil
         shell.end()
         terminalView.shutDown()
     }
@@ -96,6 +112,7 @@ extension TerminalPane: @preconcurrency TerminalSurfaceHost {
     }
 
     public func surfaceFinishedComposition(_ surface: TerminalSurface) { terminalView.keys.compositionFinished() }
+    public func surfaceNoticeDismissed(_ surface: TerminalSurface) { LiveSettings.shared.dismissMistakes() }
 
     public func surface(_ surface: TerminalSurface, dragOut text: String, image: CGImage, frame: CGRect) {
         terminalView.dragOut(text, image: image, frame: frame)

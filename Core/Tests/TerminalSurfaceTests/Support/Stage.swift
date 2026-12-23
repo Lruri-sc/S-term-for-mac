@@ -25,12 +25,13 @@ final class Stage: TerminalSurfaceHost {
     private(set) var bellCount = 0
     private(set) var gridSize = (cols: 0, rows: 0)
     private(set) var pointer = TerminalSurface.Pointer.text
+    private(set) var dismissedNotices = 0
     var clipboard: String?
 
     /// 内容区默认 800×568，也就是 800×600 的窗口去掉标题栏
-    init(_ settings: Settings = Stage.settings, width: Double = 800, height: Double = 568, scale: Double = 2) {
+    init(_ settings: Settings = Stage.settings, width: Double = 800, height: Double = 568, scale: Double = 2, loadImage: @escaping BackgroundImageLoader.Load = BackgroundImageLoader.load) {
         surface = TerminalSurface(settings: settings, fontsDirectory: Self.fontsDirectory, width: width, height: height, devicePixelRatio: scale, host: self,
-                                  clock: { [unowned self] in
+                                  loadImage: loadImage, clock: { [unowned self] in
             now += clockStep
             return now
         })
@@ -77,6 +78,14 @@ final class Stage: TerminalSurfaceHost {
         } else {
             for change in changes { surface.paint(on: canvas, region: change) }
         }
+    }
+
+    /// 换上改过的配置
+    func apply(_ change: (inout Settings) -> Void) {
+        var settings = surface.settings
+        change(&settings)
+        surface.apply(settings)
+        settle()
     }
 
     /// 从头画一遍，和一点点补出来的比；不一样说明有地方该重画没重画
@@ -215,5 +224,6 @@ final class Stage: TerminalSurfaceHost {
     func surface(_ surface: TerminalSurface, writeClipboard text: String) { copied.append(text) }
     func surfaceTextInputChanged(_ surface: TerminalSurface) {}
     func surfaceFinishedComposition(_ surface: TerminalSurface) {}
+    func surfaceNoticeDismissed(_ surface: TerminalSurface) { dismissedNotices += 1 }
     func surface(_ surface: TerminalSurface, dragOut text: String, image: CGImage, frame: CGRect) { dragged.append((text, frame)) }
 }

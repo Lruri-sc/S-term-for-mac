@@ -101,6 +101,13 @@ final class PTYChannel {
         if !isClosed { PseudoTerminal.setSize(of: terminal.master, columns: columns, rows: rows) }
     }
 
+    /// 看看终端里在跑什么。进程已经退了就没得看了
+    func inspectJobs<Result>(_ inspect: (TerminalJobs) -> Result) -> Result? {
+        lock.lock()
+        defer { lock.unlock() }
+        return isClosed || isReaped ? nil : inspect(TerminalJobs(terminal: terminal, leader: pid))
+    }
+
     /// 发 SIGHUP 并断开回调；输出照读，读到就丢
     func abandon() {
         lock.lock()

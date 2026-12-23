@@ -15,7 +15,7 @@ final class PTYProcessTests: XCTestCase {
         init(_ script: String, executable: String = "/bin/sh", arguments: [String]? = nil, directory: String = "/", columns: Int = 80, rows: Int = 30) throws {
             process = try PTYProcess(executable: executable, arguments: arguments ?? ["-c", script],
                                      environment: ShellEnvironment(inherited: [], homeDirectory: "/", appVersion: "1.0.0"),
-                                     directory: directory, columns: columns, rows: rows)
+                                     directories: [directory], columns: columns, rows: rows)
             process.onOutput = { [unowned self] in output += $0 }
             process.onExit = { [unowned self] in statuses.append($0) }
         }
@@ -88,7 +88,7 @@ final class PTYProcessTests: XCTestCase {
     func testProcessThatExitsBeforeItIsWatched() throws {
         for _ in 0..<3 {
             let terminal = try PseudoTerminal(columns: 80, rows: 30)
-            let pid = try terminal.spawn("/bin/sh", arguments: ["-c", "echo hi; exit 3"], environment: ShellEnvironment(inherited: [], homeDirectory: "/", appVersion: "1.0.0"), directory: "/")
+            let pid = try terminal.spawn("/bin/sh", arguments: ["-c", "echo hi; exit 3"], environment: ShellEnvironment(inherited: [], homeDirectory: "/", appVersion: "1.0.0"), directories: ["/"])
             Thread.sleep(forTimeInterval: 0.2)
             var output: [UInt32] = [], statuses: [PTYProcess.ExitStatus] = []
             let channel = PTYChannel(terminal: terminal, pid: pid, onOutput: { output += $0 }, onExit: { statuses.append($0) })
