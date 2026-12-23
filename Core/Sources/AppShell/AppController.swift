@@ -78,6 +78,8 @@ final class AppController: NSObject, NSApplicationDelegate {
     func ringBell() {
         guard bell.shouldRing(at: Date().timeIntervalSince1970 * 1000), !options.noActivate else { return }
         NSSound.beep()
+        // app 不在前面的话，Dock 图标跳一下；在前面时系统会忽略
+        NSApp.requestUserAttention(.informationalRequest)
     }
 
     func openExternal(_ link: String) {

@@ -44,11 +44,7 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
 
     /// 新窗口第一次显示。
     func open(activating: Bool) {
-        // 原版的窗口先以小写的应用名显示，页面加载完才换成 S-term。眼睛来不及看见，
-        // 但系统是按标题把它插进窗口列表的，所以 Dock 图标的右键菜单里新窗口排在前面
-        window.title = "s-term"
         if activating { show() } else { window.orderFrontRegardless() }
-        window.title = WindowTitle.fallback
     }
 
     /// 显示并激活应用。
@@ -75,7 +71,7 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
     // MARK: - TerminalWindowHost
 
     func setTitle(_ title: String) {
-        window.title = title
+        if title != window.title { window.title = title }          // 改一次要花 0.1 毫秒多
     }
 
     func closeWindow() {

@@ -108,7 +108,6 @@ public final class TerminalSurface {
     var noticePress: MouseButton?
 
     var isFocused = false
-    var title = WindowTitle.fallback
 
     /// 单元测试用：光标一直亮着，查找框的插入点不画，画面才能和原版的截图比
     @_spi(Inspection) public var isBlinkingPaused = false
@@ -175,7 +174,7 @@ public final class TerminalSurface {
 
         terminal.onNormalTrim = { [unowned self] in rows.noteTrim($0) }
         terminal.onNormalBufferReplaced = { [unowned self] in terminalWasReset() }
-        terminal.onTitleChange = { [unowned self] in setTitle(WindowTitle.displayed(for: Array($0.utf16))) }
+        terminal.onTitleChange = { [unowned self] in self.host?.surface(self, setTitle: $0) }
         terminal.onBell = { [unowned self] in self.host?.surfaceRingBell(self) }
         terminal.onWriteParsed = { [unowned self] in requestRender() }
         terminal.onScroll = { [unowned self] _ in requestRender() }
@@ -189,12 +188,6 @@ public final class TerminalSurface {
         mouse.reset()
         synchronizedOutput.reset()
         requestRender()
-    }
-
-    private func setTitle(_ title: String) {
-        guard title != self.title else { return }
-        self.title = title
-        host?.surface(self, setTitle: title)
     }
 
     // MARK: 发给程序

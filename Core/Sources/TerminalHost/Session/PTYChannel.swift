@@ -18,6 +18,8 @@ final class PTYChannel {
     private static let quietPeriod = DispatchTimeInterval.milliseconds(200)
 
     private let queue = DispatchQueue(label: "S-term.pty", qos: .userInteractive)
+    /// 打听前台在跑什么。可能卡很久，不能占着上面那条
+    private let inspector = DispatchQueue(label: "S-term.jobs", qos: .userInitiated)
     private let terminal: PseudoTerminal
     private let pid: pid_t
     private let onOutput: ([UInt32]) -> Void
@@ -101,11 +103,22 @@ final class PTYChannel {
         if !isClosed { PseudoTerminal.setSize(of: terminal.master, columns: columns, rows: rows) }
     }
 
-    /// 看看终端里在跑什么。进程已经退了就没得看了
-    func inspectJobs<Result>(_ inspect: (TerminalJobs) -> Result) -> Result? {
+    /// 除了这个进程，终端里还在跑的程序。它已经退了就没得看了
+    var programs: [String] {
         lock.lock()
         defer { lock.unlock() }
-        return isClosed || isReaped ? nil : inspect(TerminalJobs(terminal: terminal, leader: pid))
+        return isClosed || isReaped ? [] : TerminalJobs(terminal: terminal, leader: pid).programs
+    }
+
+    /// 看看前台是谁，看完回主线程说。没有人就是 nil：上一个程序刚退，shell 还没接手；或者 shell 也退了
+    func inspectForeground(_ completion: @escaping (ForegroundJob?) -> Void) {
+        inspector.async {
+            self.lock.lock()
+            let group = self.isClosed || self.isReaped ? 0 : tcgetpgrp(self.terminal.master)
+            self.lock.unlock()                                  // 下面可能卡住，不能拿着锁
+            let job = group > 0 ? ForegroundJob(group: group, shell: self.pid) : nil
+            DispatchQueue.main.async { completion(job) }
+        }
     }
 
     /// 发 SIGHUP 并断开回调；输出照读，读到就丢

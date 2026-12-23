@@ -55,10 +55,10 @@ public final class PTYProcess {
     }
 
     /// 终端里除了这个进程，还在跑的程序。tmux 和 screen 不算，关掉终端不影响它们
-    public var otherPrograms: [String] { channel?.inspectJobs { $0.programs } ?? [] }
+    public var otherPrograms: [String] { channel?.programs ?? [] }
 
-    /// 前台程序所在的目录；不知道时是 nil
-    public var currentDirectory: String? { channel?.inspectJobs { $0.directory } ?? nil }
+    /// 看一眼前台是谁，看完告诉 `completion`；那一刻没有人的话是 nil
+    public func inspectForeground(_ completion: @escaping (ForegroundJob?) -> Void) { channel?.inspectForeground(completion) }
 
     /// 发 SIGHUP，之后不再有任何回调。进程不肯退也没关系：后台会一直读掉它的输出，等它真的退出再收尾。
     public func terminate() {

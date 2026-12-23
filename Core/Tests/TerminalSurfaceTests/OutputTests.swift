@@ -196,10 +196,10 @@ final class OutputTests: XCTestCase {
 
     func testTitle() {
         let stage = Stage()
-        stage.write("\u{1B}]0;my title \u{01}here\u{07}")
-        XCTAssertEqual(stage.titles.last, "my title here")
+        stage.write("\u{1B}]0;my title\u{07}")
+        XCTAssertEqual(stage.titles, ["my title"])
         stage.write("\u{1B}]2;\u{07}")
-        XCTAssertEqual(stage.titles.last, "S-term")
+        XCTAssertEqual(stage.titles, ["my title", ""])
     }
 
     func testBell() {

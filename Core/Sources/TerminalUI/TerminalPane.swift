@@ -12,8 +12,7 @@ public final class TerminalPane: TerminalContent {
     private let surface: TerminalSurface
     private let terminalView: TerminalView
     private let shell: ShellSession
-    /// 程序刚改的标题，还没告诉窗口
-    private var pendingTitle: String?
+    private var title = WindowTitle()
     private var settingsChanges: AnyCancellable?
 
     public var view: NSView { terminalView }
@@ -35,6 +34,7 @@ public final class TerminalPane: TerminalContent {
         terminalView.showContextMenu = { [weak window] in window?.showContextMenu() }
         shell.onOutput = { [weak self] output in output.withUnsafeBufferPointer { self?.surface.feed($0) } }
         shell.onClose = { [weak window] in window?.closeWindow() }
+        shell.onForeground = { [weak self] in self?.updateTitle($0) }
         settingsChanges = live.$state.sink { [weak self] in self?.adopt($0) }
     }
 
@@ -46,6 +46,11 @@ public final class TerminalPane: TerminalContent {
 
     public func start() {
         shell.start(columns: surface.terminal.cols, rows: surface.terminal.rows)
+        window?.setTitle(WindowTitle.describing(in: shell.currentDirectory, home: HostUser.homeDirectory))
+    }
+
+    private func updateTitle(_ job: ForegroundJob) {
+        window?.setTitle(title.text(job: job.group, shell: job.shell, program: job.program, directory: shell.currentDirectory, home: HostUser.homeDirectory))
     }
 
     public var runningPrograms: [String] { shell.runningPrograms }
@@ -80,17 +85,8 @@ extension TerminalPane: @preconcurrency TerminalSurfaceHost {
         shell.resize(columns: size.columns, rows: size.rows)
     }
 
-    /// 改窗口标题要花 0.1 毫秒多，满屏都是标题的输出一段就有上万个。反正只有最后一个看得见，一轮只改一次
-    public func surface(_ surface: TerminalSurface, setTitle title: String) {
-        let isScheduled = pendingTitle != nil
-        pendingTitle = title
-        guard !isScheduled else { return }
-        DispatchQueue.main.async { [weak self] in
-            guard let self, let title = self.pendingTitle else { return }
-            self.pendingTitle = nil
-            self.window?.setTitle(title)
-        }
-    }
+    /// 先记下，马上就会去看前台是谁，那时一起写上去
+    public func surface(_ surface: TerminalSurface, setTitle title: String) { self.title.rename(to: title) }
 
     public func surfaceNeedsFrame(_ surface: TerminalSurface) { terminalView.requestFrame() }
     public func surface(_ surface: TerminalSurface, openLink url: String) { window?.openExternal(url) }

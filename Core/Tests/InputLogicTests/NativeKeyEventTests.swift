@@ -16,7 +16,8 @@ final class NativeKeyEventTests: XCTestCase {
             if way == "-", !event.modifiers.isDisjoint(with: [.control, .command]), let typed = KeypressText.inserted(by: native) {
                 (sent, way) = (typed, "type")
             }
-            let matches = Array(event.key.string.utf16) == row.text(5)! && event.code == row[6] && sent == row.text(7) && way == row[8]
+            let matches = Array(event.key.string.utf16) == row.text(5)! && event.code == row[6]
+                && (KeyEncoder.isAdded(event.key, event.modifiers) || sent == row.text(7) && way == row[8])
             return matches ? nil : "\(event) \(readable(sent)) \(way)"
         }
     }

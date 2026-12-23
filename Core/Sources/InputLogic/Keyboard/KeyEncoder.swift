@@ -21,6 +21,9 @@ public struct KeyDownResult: Equatable {
 public enum KeyEncoder {
     /// applicationCursorKeys 是引擎的 DECCKM 状态（\e[?1h）
     public static func encode(_ event: DOMKeyEvent, applicationCursorKeys: Bool) -> KeyDownResult {
+        if event.modifiers == .command, case .named(let key) = event.key, let control = lineEditing[key] {
+            return KeyDownResult(output: [control], reclaimsKeyboard: true)
+        }
         if event.modifiers.contains(.command) || isModifierKey(event.key) { return .ignored }
         let output = controlCharacter(for: event)
             ?? metaSequence(for: event)
@@ -99,7 +102,8 @@ public enum KeyEncoder {
         }
         let option = modifiers.contains(.option)
         switch key {
-        case .enter: return option ? [escape, 0x0D] : [0x0D]
+        // Shift+回车发 Ctrl+J：能写好几行的输入框拿它换行，shell、编辑器里它就是回车，打字时 Shift 松晚了也不碍事
+        case .enter: return option ? [escape, 0x0D] : modifiers == .shift ? [0x0A] : [0x0D]
         case .backspace: return option ? [escape, 0x7F] : [0x7F]
         case .tab: return modifiers.contains(.shift) ? utf16("\u{1B}[Z") : [0x09]
         case .escape: return [escape]
@@ -113,6 +117,10 @@ public enum KeyEncoder {
     }
 
     private static let escape: UInt16 = 0x1B
+
+    /// Mac 上编辑一行文字的习惯：Cmd+← 到行首，Cmd+→ 到行尾，Cmd+⌫ 删掉整行。
+    /// 发的是命令行里做这三件事的 Ctrl+A、Ctrl+E、Ctrl+U，和 iTerm2、Ghostty 一样
+    private static let lineEditing: [NamedKey: UInt16] = [.arrowLeft: 0x01, .arrowRight: 0x05, .backspace: 0x15]
 
     private static let cursorKeys: [NamedKey: String] = [
         .arrowUp: "A", .arrowDown: "B", .arrowRight: "C", .arrowLeft: "D", .home: "H", .end: "F"

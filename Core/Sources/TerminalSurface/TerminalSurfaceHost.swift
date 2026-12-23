@@ -9,6 +9,7 @@ public protocol TerminalSurfaceHost: AnyObject {
     func surface(_ surface: TerminalSurface, resizePTYTo cols: Int, rows: Int)
     /// 请求一帧（requestAnimationFrame）：下一个显示周期调用 `runFrame(at:)`
     func surfaceNeedsFrame(_ surface: TerminalSurface)
+    /// 程序给窗口起了名字，原样送出来；空的是不要名字了
     func surface(_ surface: TerminalSurface, setTitle title: String)
     func surface(_ surface: TerminalSurface, openLink url: String)
     func surface(_ surface: TerminalSurface, setPointer pointer: TerminalSurface.Pointer)

@@ -3,10 +3,11 @@ import XCTest
 
 final class KeyEncoderTests: XCTestCase {
     /// 每行一个 key + code，后面 32 格是 16 种修饰键 × 光标键模式关 / 开。! 表示连键盘焦点都不拿回来。
+    /// 原版没有的几个按键见 testMacEditingKeys
     func testEveryModifierCombinationMatchesOriginal() throws {
         try compare(with: "keydown") { row in
             let key = DOMKey(domString: row.text(0)!)
-            for modifiers in 0..<16 {
+            for modifiers in 0..<16 where !KeyEncoder.isAdded(key, KeyModifiers(rawValue: UInt8(modifiers))) {
                 for mode in 0..<2 {
                     let event = DOMKeyEvent(key: key, code: row[1], modifiers: KeyModifiers(rawValue: UInt8(modifiers)))
                     let result = KeyEncoder.encode(event, applicationCursorKeys: mode == 1)
@@ -28,6 +29,24 @@ final class KeyEncoderTests: XCTestCase {
             let event = DOMKeyEvent(key: .character(scalar), code: "", modifiers: .control)
             XCTAssertEqual(KeyEncoder.encode(event, applicationCursorKeys: false).output, expected[unit], "U+\(String(unit, radix: 16))")
         }
+    }
+
+    // MARK: 原版没有的按键
+
+    func testMacEditingKeys() {
+        for mode in [false, true] {
+            XCTAssertEqual(send(.arrowLeft, .command, applicationCursorKeys: mode), "\u{01}")
+            XCTAssertEqual(send(.arrowRight, .command, applicationCursorKeys: mode), "\u{05}")
+            XCTAssertEqual(send(.backspace, .command, applicationCursorKeys: mode), "\u{15}")
+            XCTAssertEqual(send(.enter, .shift, applicationCursorKeys: mode), "\n")
+        }
+        // 多按了别的修饰键就不是它们了
+        for extra in [KeyModifiers.shift, .option, .control] {
+            for key in [NamedKey.arrowLeft, .arrowRight, .backspace] { XCTAssertNil(send(key, [.command, extra])) }
+        }
+        for key in [NamedKey.arrowUp, .arrowDown, .delete, .enter, .home] { XCTAssertNil(send(key, .command)) }
+        XCTAssertEqual(send(.enter, [.shift, .control]), "\r")
+        XCTAssertEqual(send(.enter, [.shift, .option]), "\u{1B}\r")
     }
 
     // MARK: 原版测试里点名的按键
@@ -135,7 +154,7 @@ final class KeyEncoderTests: XCTestCase {
             XCTAssertEqual(KeyEncoder.encode(DOMKeyEvent(key: .named(key), code: ""), applicationCursorKeys: false), .ignored)
         }
         XCTAssertEqual(KeyEncoder.encode(DOMKeyEvent(key: .character("c"), code: "KeyC", modifiers: .command), applicationCursorKeys: false), .ignored)
-        XCTAssertEqual(KeyEncoder.encode(DOMKeyEvent(key: .named(.arrowLeft), code: "ArrowLeft", modifiers: .command), applicationCursorKeys: false), .ignored)
+        XCTAssertEqual(KeyEncoder.encode(DOMKeyEvent(key: .named(.arrowUp), code: "ArrowUp", modifiers: .command), applicationCursorKeys: false), .ignored)
     }
 
     private func send(_ key: NamedKey, _ modifiers: KeyModifiers = [], applicationCursorKeys: Bool = false) -> String? {
@@ -164,6 +183,17 @@ extension DOMKey {
             self = .unidentified
         } else {
             self = .character(string.unicodeScalars.first!)
+        }
+    }
+}
+
+extension KeyEncoder {
+    /// 原版没有、这里加上的按键：和原版对照时不看它们发了什么
+    static func isAdded(_ key: DOMKey, _ modifiers: KeyModifiers) -> Bool {
+        switch key {
+        case .named(.enter): return modifiers == .shift
+        case .named(.arrowLeft), .named(.arrowRight), .named(.backspace): return modifiers == .command
+        default: return false
         }
     }
 }

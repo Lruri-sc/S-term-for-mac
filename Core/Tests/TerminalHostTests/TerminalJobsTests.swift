@@ -1,16 +1,19 @@
 import XCTest
 @testable import TerminalHost
 
-/// 关窗前问的那句话里列哪些程序、新窗口从哪个目录开始。用真实的 zsh 跑
+/// 关窗前问的那句话里列哪些程序、窗口标题上写哪个、新窗口从哪个目录开始。用真实的 zsh 跑
 final class TerminalJobsTests: XCTestCase {
     private lazy var home = temporaryHome()
     private var output = ""
     private var session: ShellSession!
+    /// 最近一次看到的前台
+    private var foreground: ForegroundJob?
 
     override func setUp() {
         home.write("PROMPT='ready> '\n", to: ".zshrc")
         session = ShellSession(appVersion: "1.0.0", shell: "/bin/zsh", homeDirectory: home.path)
         session.onOutput = { [unowned self] in output += text($0) }
+        session.onForeground = { [unowned self] in foreground = $0 }
         session.start(columns: 80, rows: 30)
         XCTAssertTrue(wait(upTo: 5) { output.contains("ready> ") }, output)
     }
@@ -36,7 +39,7 @@ final class TerminalJobsTests: XCTestCase {
     func testStartupScriptsDoNotCount() {
         home.write("touch ~/started; sleep 30\n", to: ".zshrc")
         session.start(columns: 80, rows: 30)
-        XCTAssertTrue(wait { home.read("started") != nil && session.currentDirectory != nil })
+        XCTAssertTrue(wait { home.read("started") != nil })
         XCTAssertEqual(session.runningPrograms, [])
     }
 
@@ -79,16 +82,62 @@ final class TerminalJobsTests: XCTestCase {
     }
 
     func testNothingRunsAfterTheShellExits() {
+        var isClosed = false
+        session.onClose = { isClosed = true }
         type("(trap '' HUP; sleep 1) & exit")
         type("exit")
-        XCTAssertTrue(wait { session.currentDirectory == nil })
+        XCTAssertTrue(wait { isClosed })
         XCTAssertEqual(session.runningPrograms, [])
+    }
+
+    // MARK: 前台是谁
+
+    /// 敲一条命令，等前台变成 `program`，再让它退出
+    private func assertRuns(_ command: String, _ program: String, quit: String = "\u{3}", line: UInt = #line) {
+        type(command)
+        XCTAssertTrue(wait(upTo: 5) { foreground?.program == program && foreground?.group != foreground?.shell }, "\(String(describing: foreground))\n\(output)", line: line)
+        session.send(Array(quit.utf8), fromUser: true)
+        XCTAssertTrue(wait(upTo: 5) { foreground?.program == nil && foreground?.group == foreground?.shell }, "\(String(describing: foreground))", line: line)
+    }
+
+    func testForegroundIsWhatTheUserStarted() throws {
+        XCTAssertTrue(wait { foreground != nil })
+        XCTAssertNil(foreground?.program, "shell 在等着敲命令")
+        try FileManager.default.createSymbolicLink(atPath: home.path + "/llama-server", withDestinationPath: "/bin/sleep")
+        assertRuns("~/llama-server 30", "llama-server")
+        assertRuns("sleep 31 & sleep 30", "sleep")
+        assertRuns("sleep 30 | cat", "sleep")
+        assertRuns("true | cat - /dev/tty", "cat")
+        assertRuns("(cd /; sleep 30)", "sleep")
+        assertRuns("zsh -f", "zsh", quit: "exit\r")
+    }
+
+    /// 脚本写脚本的名字，不写解释器的
+    func testScriptsAreNamedAfterTheirFile() throws {
+        for (name, text) in [("start.sh", "#!/bin/sh\nsleep 30; true"), ("my-server", "#!/usr/bin/perl\nsleep 30"), ("job.py", "read line")] {
+            home.write(text, to: "bin/" + name)
+            chmod(home.path + "/bin/" + name, 0o755)
+        }
+        // 只要名字像 python 就行，用 bash 冒充：它也认 -m，后面跟脚本
+        try FileManager.default.createSymbolicLink(atPath: home.path + "/bin/Python3.12", withDestinationPath: "/bin/bash")
+        assertRuns("bin/start.sh", "start.sh")
+        assertRuns("zsh ./bin/start.sh", "start.sh")
+        assertRuns("cd bin; ./my-server --port 80", "my-server")
+        assertRuns("./Python3.12 job.py", "job.py")
+        assertRuns("./Python3.12 -m job.py --verbose", "job.py")
+        assertRuns("perl -e 'sleep 30' x", "perl")
+        assertRuns("sh -c 'sleep 30; true'", "sleep")
     }
 
     // MARK: 当前目录
 
+    func testDirectoryBeforeTheFirstLook() {
+        XCTAssertEqual(ShellSession(appVersion: "1", directory: "/usr/lib", homeDirectory: "/x").currentDirectory, "/usr/lib")
+        XCTAssertEqual(ShellSession(appVersion: "1", homeDirectory: "/x").currentDirectory, "/x")
+    }
+
     func testDirectoryFollowsTheShell() {
-        XCTAssertEqual(session.currentDirectory, realHome)
+        XCTAssertTrue(wait { session.currentDirectory == realHome }, session.currentDirectory ?? "nil")
         type("cd /usr/share")
         XCTAssertTrue(wait { session.currentDirectory == "/usr/share" }, session.currentDirectory ?? "nil")
     }

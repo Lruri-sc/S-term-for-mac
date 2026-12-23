@@ -7,6 +7,10 @@ public final class ShellSession {
     public var onOutput: (([UInt32]) -> Void)?
     /// shell 结束了，窗口该关了
     public var onClose: (() -> Void)?
+    /// 前台现在是谁。有了新的输出才会看一眼，换没换都说
+    public var onForeground: ((ForegroundJob) -> Void)?
+    /// 用户最近所在的目录
+    public private(set) var currentDirectory: String?
 
     private let shell: String
     /// 从哪儿开始，依次去试
@@ -14,6 +18,8 @@ public final class ShellSession {
     private let environment: ShellEnvironment
     private var process: PTYProcess?
     private var userTyped = false
+    /// 前台是谁，还要再看几眼
+    private var looksLeft = 0
 
     /// - Parameters:
     ///   - appVersion: 报给 shell 的 TERM_PROGRAM_VERSION
@@ -23,6 +29,7 @@ public final class ShellSession {
         self.shell = shell
         // 能不能进留给子进程去试：目录在断了的网络盘上时，问一下就会卡住，不能在主线程上问
         directories = [directory, homeDirectory].compactMap { $0 }
+        currentDirectory = directories.first
         environment = ShellEnvironment(homeDirectory: homeDirectory, directory: directory, appVersion: appVersion)
     }
 
@@ -33,11 +40,12 @@ public final class ShellSession {
     public func start(columns: Int, rows: Int) {
         end()
         userTyped = false
+        looksLeft = 0
         guard let process = launch(shell, ["--login"], columns, rows) ?? launch(LoginShell.fallback, [], columns, rows) else { return }
         self.process = process
-        process.onOutput = { [weak self] in self?.onOutput?($0) }
+        process.onOutput = { [weak self] in self?.show($0) }
         process.onExit = { [weak self] in self?.shellExited($0) }
-        show(SessionMessage.lastLogin())
+        show(SessionMessage.lastLogin().unicodeScalars.map(\.value))
     }
 
     /// 写给 shell。`fromUser`：是不是用户自己敲 / 粘贴的（引擎的自动应答、鼠标上报不算）
@@ -54,9 +62,6 @@ public final class ShellSession {
 
     /// 除了 shell 还在跑的程序，关窗会把它们一起结束。用户一个键都没敲过的话，在跑的只是 shell 自己的启动脚本，不算
     public var runningPrograms: [String] { userTyped ? process?.otherPrograms ?? [] : [] }
-
-    /// 用户现在所在的目录；shell 已经退了就不知道了
-    public var currentDirectory: String? { process?.currentDirectory }
 
     /// 窗口关闭：给 shell 发 SIGHUP，之后不再有回调
     public func end() {
@@ -77,11 +82,29 @@ public final class ShellSession {
         if clean || userTyped {
             onClose?()
         } else {
-            show(SessionMessage.exited(code: status.exitCode))
+            show(SessionMessage.exited(code: status.exitCode).unicodeScalars.map(\.value))
         }
     }
 
-    private func show(_ text: String) {
-        onOutput?(text.unicodeScalars.map(\.value))
+    private func show(_ output: [UInt32]) {
+        onOutput?(output)
+        // 命令开始、结束、换目录都会有输出（回显、提示符），所以有输出才看。程序起得有快有慢，看上一秒
+        let isLooking = looksLeft > 0
+        looksLeft = 5
+        if !isLooking { lookAtForeground() }
+    }
+
+    /// 看完这一眼才排下一眼：目录在断了的网络盘上时，一眼要看很久
+    private func lookAtForeground() {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
+            self?.process?.inspectForeground { [weak self] job in
+                guard let self, self.process != nil else { return }
+                self.looksLeft -= 1
+                if self.looksLeft > 0 { self.lookAtForeground() }
+                guard let job else { return }
+                self.currentDirectory = job.directory ?? self.currentDirectory
+                self.onForeground?(job)
+            }
+        }
     }
 }

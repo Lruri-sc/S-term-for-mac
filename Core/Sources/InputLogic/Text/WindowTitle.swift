@@ -1,13 +1,36 @@
-/// 程序设的标题（OSC 0 / 2）→ 窗口上显示的标题
-public enum WindowTitle {
+/// 窗口标题。程序给窗口起了名字（OSC 0 / 2）就用它的；没起就写当前目录，加上前台在跑的程序
+public struct WindowTitle {
     public static let fallback = "S-term"
     private static let maxLength = 200
 
-    /// 标题来自程序输出：去掉控制字符、限制长度、去掉首尾空白；什么都不剩就用默认标题。
-    public static func displayed(for title: [UInt16]) -> String {
-        let printable = title.filter { !($0.isASCIIControl || (0x80...0x9F).contains($0)) }
+    private var name = ""
+    /// 起名字的那个任务（进程组）。刚起的时候还没去看是谁，是 nil
+    private var namer: Int32?
+
+    public init() {}
+
+    /// 程序给窗口起了名字。空的、只有控制字符的，是不要名字了
+    public mutating func rename(to name: String) { (self.name, namer) = (name, nil) }
+
+    /// 现在该写什么。`job`、`shell`：前台的和登录 shell 的进程组，一样就是 shell 在等着敲命令。
+    /// shell 起的名字一直留着；别的程序起的只在它占着前台时用，不然 ssh 退出之后，窗口还写着远端的名字
+    public mutating func text(job: Int32, shell: Int32, program: String?, directory: String?, home: String) -> String {
+        if namer == nil { namer = job }
+        if namer == job || namer == shell, let name = Self.cleaned(Array(name.utf16)) { return name }
+        return Self.describing(program: program, in: directory, home: home)
+    }
+
+    /// "目录 — 程序"，和系统的"终端"一样，目录只写最后一段
+    public static func describing(program: String? = nil, in directory: String?, home: String) -> String {
+        let folder = directory.map { $0 == home ? "~" : $0.split(separator: "/").last.map(String.init) ?? "/" }
+        return cleaned(Array([folder, program].compactMap { $0 }.joined(separator: " — ").utf16)) ?? fallback
+    }
+
+    /// 这些名字都是外面来的：去掉控制字符、限制长度、去掉首尾空白；什么都不剩就是 nil。
+    static func cleaned(_ name: [UInt16]) -> String? {
+        let printable = name.filter { !($0.isASCIIControl || (0x80...0x9F).contains($0)) }
         let trimmed = printable.prefix(maxLength).jsTrimmed
-        guard !trimmed.isEmpty else { return fallback }
+        guard !trimmed.isEmpty else { return nil }
         // 原版改的是网页标题，浏览器会把连着的几个空格并成一个
         let space = UInt16(ascii: " ")
         var collapsed: [UInt16] = []

@@ -20,10 +20,10 @@ final class TerminalWindowControllerTests: XCTestCase {
         controller.window.close()
     }
 
-    func testTitleFollowsTheProgram() {
+    func testTitleFollowsTheContent() {
         let controller = makeController()
-        controller.setTitle("~/project")
-        XCTAssertEqual(controller.window.title, "~/project")
+        controller.setTitle("project — vim")
+        XCTAssertEqual(controller.window.title, "project — vim")
         controller.window.close()
     }
 
