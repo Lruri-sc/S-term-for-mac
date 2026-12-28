@@ -6,6 +6,10 @@ A terminal for macOS that can use proportional fonts, such as handwriting.
 
 <img src="docs/screenshot.png" width="800" alt="S-term screenshot">
 
+Full-screen programs such as btop and vim work too. Borders and columns stay aligned:
+
+<img src="docs/btop.png" width="800" alt="btop running in S-term">
+
 ## Build
 
 You need Xcode 27. The app should run on macOS 13 or later, but has only been tried on macOS 27.
