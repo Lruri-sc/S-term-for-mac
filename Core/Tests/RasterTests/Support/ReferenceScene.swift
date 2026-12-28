@@ -1,7 +1,8 @@
+import AppKit
 import Basics
 import CoreText
-import Foundation
 import ImageIO
+import XCTest
 @testable import Raster
 
 /// 一张原版截图，加上重画它要走的每一步。
@@ -118,7 +119,10 @@ extension ReferenceScene {
     }
 
     static func font(_ name: String, size: Double) throws -> CTFont {
-        guard name.contains(".") else { return CTFontCreateWithName(name as CFString, size, nil) }
+        guard name.contains(".") else {
+            try XCTSkipIf(NSFont(name: name, size: size) == nil, "没装 \(name)")
+            return CTFontCreateWithName(name as CFString, size, nil)
+        }
         let descriptors = CTFontManagerCreateFontDescriptorsFromURL(fonts.appendingPathComponent(name) as CFURL) as? [CTFontDescriptor]
         guard let descriptor = descriptors?.first else { throw CocoaError(.fileReadNoSuchFile) }
         return CTFontCreateWithFontDescriptor(descriptor, size, nil)

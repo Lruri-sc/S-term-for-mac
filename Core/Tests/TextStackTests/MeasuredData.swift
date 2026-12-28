@@ -1,3 +1,4 @@
+import AppKit
 import Basics
 import CoreText
 import Foundation
@@ -64,6 +65,9 @@ enum Fixtures {
     static let fonts = tests.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("S-term/Resources/Fonts")
     static let library = FontLibrary(bundledFonts: fonts, locale: TextLocale("zh-CN"))
     static let userFamilies = "\"Dudu Calligraphy\", \"Faraco Hand\", FZMiaoWu"
+
+    /// 方正喵呜不随 app 带，没装的机器上跳过用得到它的测试
+    static func needMiaoWu() throws { try XCTSkipIf(NSFont(name: "FZMWK--GBK1-0", size: 12) == nil, "没装方正喵呜") }
 
     static func load(_ name: String) throws -> MeasuredData {
         try JSONDecoder().decode(MeasuredData.self, from: Data(contentsOf: tests.appendingPathComponent("TextStackFixtures/\(name).json")))

@@ -103,7 +103,9 @@ final class CSSValueTests: XCTestCase {
             check("尺寸", isClose(sizes(), expected.sizes[0]), sizes(), expected.sizes[0])
             let lineHeight = styles.lineHeight.devicePixels(in: context).double / 2
             check("行高", lineHeight == expected.lineHeight, lineHeight, expected.lineHeight)
-            check("字体", JSText.trim(styles.fontFamily) == expected.fontFamily, styles.fontFamily, expected.fontFamily)
+            // 写对了就照用，写错了才退回默认的
+            let fontFamily = expected.fontFamily == row.settings.fontFamily ? expected.fontFamily : Fixtures.currentDefault(expected.fontFamily)
+            check("字体", JSText.trim(styles.fontFamily) == fontFamily, styles.fontFamily, fontFamily)
             for (name, color, computed) in [("字色", styles.textColor, expected.textColor), ("底色", styles.backgroundColor, expected.backgroundColor),
                                             ("反显字色", styles.inverseTextColor, expected.inverseTextColor), ("反显底色", styles.inverseBackgroundColor, expected.inverseBackgroundColor),
                                             ("光标色", styles.cursorColor, expected.cursorColor)] {

@@ -1,6 +1,5 @@
 [
   { "file": "Dudu_Calligraphy.ttf", "families": ["Dudu Calligraphy"] },
   { "file": "Faraco Hand.ttf", "families": ["Faraco Hand"] },
-  { "file": "FZMiaoWuK.TTF", "families": ["FZMiaoWu-GBK", "方正喵呜_GBK", "FZMiaoWu"] },
   { "file": "SymbolsNerdFontMono-Regular.ttf", "families": ["Symbols Nerd Font Mono"], "fallback": true }
 ]

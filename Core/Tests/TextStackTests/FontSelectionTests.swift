@@ -6,8 +6,11 @@ final class FontSelectionTests: XCTestCase {
         try Fixtures.font(families, bold: bold, italic: italic).primaryFace.name
     }
 
-    func testBundledFontsMatchAnyDeclaredNameIgnoringCase() throws {
-        XCTAssertEqual(try primary("\"dudu CALLIGRAPHY\""), "Dudu_Calligraphy")
+    func testBundledFontsMatchIgnoringCase() throws { XCTAssertEqual(try primary("\"dudu CALLIGRAPHY\""), "Dudu_Calligraphy") }
+
+    /// 方正喵呜不随 app 带，装了的人用哪个名字都行
+    func testMiaoWuKeepsItsNames() throws {
+        try Fixtures.needMiaoWu()
         for name in ["FZMiaoWu", "fzmiaowu-gbk", "方正喵呜_GBK"] { XCTAssertEqual(try primary(name), "FZMWK--GBK1-0") }
     }
 
@@ -55,6 +58,7 @@ final class FontSelectionTests: XCTestCase {
     }
 
     func testFallbackPicksOneFontPerCharacter() throws {
+        try Fixtures.needMiaoWu()
         let result = try Fixtures.font().shape("a中\u{E0B0}b")
         XCTAssertEqual(result.fontNames, ["Dudu_Calligraphy", "FZMWK--GBK1-0", "SymbolsNFM", "Dudu_Calligraphy"])
         XCTAssertEqual(result.runs.map { $0.start..<$0.end }, [0..<1, 1..<2, 2..<3, 3..<4])

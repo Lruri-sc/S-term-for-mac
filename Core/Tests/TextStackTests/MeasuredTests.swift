@@ -3,11 +3,15 @@ import XCTest
 
 /// 和原版量来的数据逐字对照：字体、每个字的左右边缘、总宽、measureText、行高
 final class MeasuredTests: XCTestCase {
-    /// 随包字体，在哪台机器上都该一样
-    func testBundledFonts() throws { try compare(Fixtures.load("bundled")) }
+    /// 随包字体和方正喵呜，在哪台机器上都该一样
+    func testBundledFonts() throws {
+        try Fixtures.needMiaoWu()
+        try compare(Fixtures.load("bundled"))
+    }
 
     /// 系统字体每个版本都可能变，回退到哪一款还看系统语言，所以只在量数据的那种环境里比
     func testSystemFonts() throws {
+        try Fixtures.needMiaoWu()
         let data = try Fixtures.load("system")
         guard ProcessInfo.processInfo.operatingSystemVersionString.contains(try XCTUnwrap(data.system)), Locale.preferredLanguages.first == data.language else {
             throw XCTSkip("系统版本或语言和量数据时不同")

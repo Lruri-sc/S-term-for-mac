@@ -1,4 +1,4 @@
-import Foundation
+import AppKit
 import XCTest
 @_spi(Inspection) @testable import TerminalSurface
 
@@ -28,6 +28,8 @@ final class PictureTests: XCTestCase {
     private static let fixtures = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("../TerminalSurfaceFixtures").standardizedFileURL
 
     func testScenes() throws {
+        // 里面的汉字是用方正喵呜画的
+        try XCTSkipIf(NSFont(name: "FZMWK--GBK1-0", size: 12) == nil, "没装方正喵呜")
         let scenes = try JSONDecoder().decode([Scene].self, from: Data(contentsOf: Self.fixtures.appendingPathComponent("scenes.json")))
         for scene in scenes { try XCTContext.runActivity(named: scene.name) { _ in try play(scene) } }
     }

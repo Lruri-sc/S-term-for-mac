@@ -4,7 +4,7 @@ import Foundation
 /// 一份读好的配置（原版 `readSettings` 的返回值）。
 /// CSS 项保留用户写的原文：它们是不是合法的 CSS 值由 `ValidatedStyles` 再判断一次。
 public struct Settings: Equatable {
-    public var fontFamily = "\"Faraco Hand\", \"Sue Ellen Francisco\", sans-serif"
+    public var fontFamily = "\"Dudu Calligraphy\", \"Faraco Hand\", \"Sue Ellen Francisco\", sans-serif"
     public var fontSize = "22px"
     public var lineHeight = "1.3"
     public var cursorWidth = "10px"
@@ -27,7 +27,7 @@ public struct Settings: Equatable {
     /// xterm 把 scrollback 压在这个数以内
     static let maximumScrollback = 4_294_967_295.0
 
-    /// 配置文件不存在时写进去的内容，和原版的 `JSON.stringify(defaultSettings, null, 2)` 逐字节相同
+    /// 配置文件不存在时写进去的内容。写法和原版的 `JSON.stringify(defaultSettings, null, 2)` 一样，内容只有字体不同
     static let defaultFileContents: String = {
         let defaults = Settings()
         let members: [(String, String)] = [

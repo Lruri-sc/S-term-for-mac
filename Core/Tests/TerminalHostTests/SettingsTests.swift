@@ -20,6 +20,7 @@ final class SettingsTests: XCTestCase {
         compare(Fixtures.node.settings) { row in
             home.write(row.file, to: "chloe-term/config.txt")
             var expected = row.settings
+            expected.fontFamily = Fixtures.currentDefault(expected.fontFamily)
             expected.scrollback = min(expected.scrollback, Settings.maximumScrollback)
             expected.palette = expected.palette?.map { $0.lowercased() }
             let actual = summary(load())
@@ -36,12 +37,12 @@ final class SettingsTests: XCTestCase {
 
     // MARK: 文件和目录
 
-    /// 第一次运行写出来的文件和原版逐字节相同（末尾没有换行）
+    /// 第一次运行写出来的文件，写法和原版一样（末尾没有换行）
     func testFirstLaunchWritesDefaultFile() {
         XCTAssertEqual(load(), Settings())
         XCTAssertEqual(home.read("chloe-term/config.txt"), #"""
             {
-              "fontFamily": "\"Faraco Hand\", \"Sue Ellen Francisco\", sans-serif",
+              "fontFamily": "\"Dudu Calligraphy\", \"Faraco Hand\", \"Sue Ellen Francisco\", sans-serif",
               "fontSize": "22px",
               "lineHeight": "1.3",
               "cursorWidth": "10px",

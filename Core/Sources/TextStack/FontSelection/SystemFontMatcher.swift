@@ -20,12 +20,16 @@ struct FontStyle: Hashable {
 
 /// 按名字在系统里找字体（对应 Blink 的 font_matcher_mac.mm）
 enum SystemFontMatcher {
-    /// 先当家族名找，再当 PostScript 名找
+    /// 方正喵呜在系统里只叫 FZMiaoWu-GBK。这两个是原版随包带它时起的名字，配置里写了照样认
+    private static let otherNames = ["fzmiaowu": "FZMiaoWu-GBK", "方正喵呜_gbk": "FZMiaoWu-GBK"]
+
+    /// 先当家族名找，再当 PostScript 名找，最后看是不是别名
     static func match(_ name: String, _ style: FontStyle, size: CGFloat) -> CTFont? {
         // 点开头的是系统私有字体，只能走 system-ui
         guard !name.isEmpty, !name.hasPrefix("."), name.caseInsensitiveCompare("LastResort") != .orderedSame else { return nil }
         if let font = bestMember(ofFamily: name, style, size: size) { return font }
-        return matchPostScriptName(name, style, size: size)
+        if let font = matchPostScriptName(name, style, size: size) { return font }
+        return otherNames[name.lowercased()].flatMap { bestMember(ofFamily: $0, style, size: size) }
     }
 
     static func systemUI(_ style: FontStyle, size: CGFloat) -> CTFont? {

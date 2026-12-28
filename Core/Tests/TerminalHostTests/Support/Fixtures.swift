@@ -1,9 +1,15 @@
 import Foundation
+@testable import TerminalHost
 
 /// 原版算出来的期望值，在 ../TerminalHostFixtures 里，由那里的 generate.js 生成
 enum Fixtures {
     static let css: CSSFixtures = load("css.json")
     static let node: NodeFixtures = load("node.json")
+
+    /// 数据是按原版的默认字体量的，现在默认的是 Dudu Calligraphy：退回默认值的地方要换过来
+    static func currentDefault(_ fontFamily: String) -> String {
+        fontFamily == "\"Faraco Hand\", \"Sue Ellen Francisco\", sans-serif" ? Settings().fontFamily : fontFamily
+    }
 
     private static func load<T: Decodable>(_ name: String) -> T {
         let tests = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
