@@ -4,6 +4,8 @@
 
 A terminal for macOS that can use proportional fonts, such as handwriting.
 
+<img src="docs/screenshot.png" width="800" alt="S-term screenshot">
+
 ## Build
 
 You need Xcode 27. The app should run on macOS 13 or later, but has only been tried on macOS 27.

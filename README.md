@@ -4,6 +4,8 @@
 
 macOS 上的终端，可以用手写体这类不等宽的字体。
 
+<img src="docs/screenshot.png" width="800" alt="S-term 截图">
+
 ## 编译
 
 需要 Xcode 27。最低支持 macOS 13，只在 macOS 27 上试过。
