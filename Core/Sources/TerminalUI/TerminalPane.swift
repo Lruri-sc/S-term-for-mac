@@ -46,11 +46,10 @@ public final class TerminalPane: TerminalContent {
 
     public func start() {
         shell.start(columns: surface.terminal.cols, rows: surface.terminal.rows)
-        window?.setTitle(WindowTitle.describing(in: shell.currentDirectory, home: HostUser.homeDirectory))
     }
 
     private func updateTitle(_ job: ForegroundJob) {
-        window?.setTitle(title.text(job: job.group, shell: job.shell, program: job.program, directory: shell.currentDirectory, home: HostUser.homeDirectory))
+        window?.setTitle(title.text(job: job.group, shell: job.shell))
     }
 
     public var runningPrograms: [String] { shell.runningPrograms }

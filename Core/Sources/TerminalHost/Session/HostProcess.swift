@@ -1,17 +1,16 @@
 import Darwin
 
 /// 机器上的一个进程，知道编号就能打听。都是直接问内核，不用它配合
-struct HostProcess: Equatable {
+struct HostProcess {
     let pid: pid_t
 
-    static let shells: Set = ["sh", "bash", "dash", "zsh", "ksh", "csh", "tcsh", "fish"]
-    private static let interpreters = shells.union(["node", "ruby", "perl"])
+    private static let interpreters: Set = ["sh", "bash", "dash", "zsh", "ksh", "csh", "tcsh", "fish", "node", "ruby", "perl"]
 
-    /// 一类进程，先启动的在前。`kind`：PROC_TTY_ONLY 是某个终端里的，PROC_PGRP_ONLY 是某个进程组的
-    static func list(_ kind: Int32, _ number: UInt32) -> [HostProcess] {
-        let stride = MemoryLayout<pid_t>.stride
-        var pids = [pid_t](repeating: 0, count: Int(max(0, proc_listpids(UInt32(kind), number, nil, 0))) / stride)
-        let used = proc_listpids(UInt32(kind), number, &pids, Int32(pids.count * stride))
+    /// 一个终端里的进程，先启动的在前
+    static func list(onTerminal device: dev_t) -> [HostProcess] {
+        let kind = UInt32(PROC_TTY_ONLY), number = UInt32(bitPattern: device), stride = MemoryLayout<pid_t>.stride
+        var pids = [pid_t](repeating: 0, count: Int(max(0, proc_listpids(kind, number, nil, 0))) / stride)
+        let used = proc_listpids(kind, number, &pids, Int32(pids.count * stride))
         return pids.prefix(Int(max(0, used)) / stride).sorted().map(HostProcess.init)
     }
 

@@ -73,29 +73,17 @@ final class TextInputTests: XCTestCase {
         }
     }
 
-    func testWindowTitleDescribesWhatIsRunning() {
-        func title(_ directory: String?, _ program: String? = nil) -> String { WindowTitle.describing(program: program, in: directory, home: "/Users/me") }
-        XCTAssertEqual(title("/Users/me"), "~")
-        XCTAssertEqual(title("/"), "/")
-        XCTAssertEqual(title("/Users/me/项目 1", "llama-server"), "项目 1 — llama-server")
-        XCTAssertEqual(title("/Users/meow", "vim"), "meow — vim")
-        XCTAssertEqual(title(nil, "vim"), "vim")
-        XCTAssertEqual(title(nil), "S-term")
-        XCTAssertEqual(title("/x/a\u{1B}]\n  b"), "a] b", "目录名里什么字符都可能有")
-        XCTAssertEqual(title("/" + String(repeating: "长", count: 255)).count, 200)
-    }
-
     /// 1 是登录 shell，别的是它拉起来的程序
     func testProgramsNameTheWindow() {
         var title = WindowTitle()
-        func now(_ job: Int32) -> String { title.text(job: job, shell: 1, program: job == 1 ? nil : "p\(job)", directory: "/d", home: "/h") }
-        XCTAssertEqual(now(1), "d")
-        XCTAssertEqual(now(2), "d — p2")
+        func now(_ job: Int32) -> String { title.text(job: job, shell: 1) }
+        XCTAssertEqual(now(1), "S-term")
+        XCTAssertEqual(now(2), "S-term")
 
         title.rename(to: "remote \u{01}host")
         XCTAssertEqual(now(2), "remote host")
-        XCTAssertEqual(now(1), "d", "起名字的程序退出了")
-        XCTAssertEqual(now(3), "d — p3")
+        XCTAssertEqual(now(1), "S-term", "起名字的程序退出了")
+        XCTAssertEqual(now(3), "S-term")
         XCTAssertEqual(now(2), "remote host", "只是被 Ctrl+Z 停住，又回到前台")
 
         title.rename(to: "shell's")
@@ -103,10 +91,10 @@ final class TextInputTests: XCTestCase {
         XCTAssertEqual(now(4), "shell's", "shell 起的名字一直留着")
         title.rename(to: "four")
         XCTAssertEqual(now(4), "four")
-        XCTAssertEqual(now(1), "d")
+        XCTAssertEqual(now(1), "S-term")
 
         title.rename(to: "again")
         title.rename(to: " \u{07}\u{9B} ")
-        XCTAssertEqual(now(4), "d — p4", "空名字是不要了")
+        XCTAssertEqual(now(4), "S-term", "空名字是不要了")
     }
 }
