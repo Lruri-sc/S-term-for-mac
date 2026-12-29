@@ -15,15 +15,12 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
     private var isChangingFullScreen = false
     private var closesAfterFullScreenChange = false
 
-    init(app: AppController, frame: NSRect, makeContent: (TerminalWindowHost) -> TerminalContent) {
+    /// - Parameters:
+    ///   - size: 内容区多大；nil 就是 80 列 24 行。
+    ///   - place: 连标题栏这么大的窗口放在哪儿。
+    init(app: AppController, size: NSSize?, place: (NSSize) -> NSRect, makeContent: (TerminalWindowHost) -> TerminalContent) {
         self.app = app
-        let styleMask: NSWindow.StyleMask = [.titled, .closable, .miniaturizable, .resizable]
-        window = NSWindow(
-            contentRect: NSWindow.contentRect(forFrameRect: frame, styleMask: styleMask),
-            styleMask: styleMask,
-            backing: .buffered,
-            defer: false
-        )
+        window = NSWindow(contentRect: .zero, styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
         super.init()
 
         // 生命周期由 AppController 的窗口表管，不要在 close 时再释放一次
@@ -31,14 +28,16 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
         window.collectionBehavior = .fullScreenPrimary
         window.tabbingMode = .disallowed
         window.title = WindowTitle.fallback
-        window.delegate = self
 
         let content = makeContent(self)
         self.content = content
         window.contentView = content.view
         window.initialFirstResponder = content.view
         window.makeFirstResponder(content.view)
-        window.setFrame(frame, display: true)
+        // 一列有多宽、一行有多高，有了内容才知道
+        let size = size ?? content.size(columns: 80, rows: 24)
+        window.setFrame(place(window.frameRect(forContentRect: NSRect(origin: .zero, size: size)).size), display: true)
+        window.delegate = self                                      // 从这里开始，大小再变就是用户改的
         content.start()
     }
 
@@ -124,6 +123,15 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
     func windowWillClose(_ notification: Notification) {
         closeContent()
         app.windowDidClose(self)
+    }
+
+    func windowDidEndLiveResize(_ notification: Notification) { rememberSize() }
+    /// 双击标题栏放大、贴到屏幕半边，这些不是拖出来的
+    func windowDidResize(_ notification: Notification) { if !window.inLiveResize { rememberSize() } }
+
+    private func rememberSize() {
+        guard !isChangingFullScreen, !window.styleMask.contains(.fullScreen) else { return }
+        app.windowSize = window.contentRect(forFrameRect: window.frame).size
     }
 
     func windowWillEnterFullScreen(_ notification: Notification) { isChangingFullScreen = true }

@@ -8,7 +8,8 @@ public enum TerminalApplication {
         MainActor.assumeIsolated {
             AppDefaults.install()
             let app = NSApplication.shared
-            let controller = AppController(options: LaunchOptions(arguments: CommandLine.arguments), makeContent: makeContent)
+            let options = LaunchOptions(arguments: CommandLine.arguments)
+            let controller = AppController(options: options, defaults: options.noActivate ? nil : .standard, makeContent: makeContent)
             app.delegate = controller
             // NSApplication 不持有 delegate
             withExtendedLifetime(controller) { app.run() }

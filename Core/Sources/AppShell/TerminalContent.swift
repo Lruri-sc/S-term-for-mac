@@ -25,6 +25,9 @@ public protocol TerminalContent: AnyObject {
     /// 占满窗口内容区的视图。底色、绘制、键鼠事件都归它；外壳会把它设成第一响应者。
     var view: NSView { get }
 
+    /// 正好放下这么多列、这么多行，内容区要多大。
+    func size(columns: Int, rows: Int) -> NSSize
+
     /// 窗口的大小和所在屏幕都定了、还没显示时调用一次。
     func start()
 

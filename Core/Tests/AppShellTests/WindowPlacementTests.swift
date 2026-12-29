@@ -34,9 +34,22 @@ final class WindowPlacementTests: XCTestCase {
         ]
         var placement = WindowPlacement()
         for (index, step) in measured.enumerated() {
-            let frame = placement.nextFrame(anchor: step.anchor, screens: [screen], focusedScreen: screen)
-            XCTAssertEqual(frame, CGRect(origin: step.origin, size: CGSize(width: 800, height: 600)), "第 \(index + 1) 个窗口")
+            let frame = placement.nextFrame(size: size, anchor: step.anchor, screens: [screen], focusedScreen: screen)
+            XCTAssertEqual(frame, CGRect(origin: step.origin, size: size), "第 \(index + 1) 个窗口")
         }
+    }
+
+    /// 上次在大屏幕上拉大的，或者字很大：不能伸到菜单栏、程序坞底下，更不能伸出屏幕
+    func testBigWindowsShrinkToFitTheScreen() {
+        var placement = WindowPlacement()
+        let tall = placement.nextFrame(size: CGSize(width: 900.5, height: 1300), anchor: nil, screens: [screen], focusedScreen: nil)
+        XCTAssertEqual(tall, CGRect(x: 830, y: 89, width: 901, height: 1300))
+        for anchor in [nil, window(880, 420)] {
+            let frame = placement.nextFrame(size: CGSize(width: 9000, height: 9000), anchor: anchor, screens: [screen], focusedScreen: screen)
+            XCTAssertEqual(frame, screen.visibleFrame)
+        }
+        // 一块屏幕都没接
+        XCTAssertEqual(placement.nextFrame(size: size, anchor: nil, screens: [], focusedScreen: nil).size, size)
     }
 
     // 以下几条是照 Electron 源码推的，没有多显示器可以实测
@@ -57,12 +70,14 @@ final class WindowPlacementTests: XCTestCase {
         XCTAssertEqual(second(after: window(5000, 5000), screens: [screen]).origin, CGPoint(x: 1760, y: 810))
     }
 
+    private let size = CGSize(width: 800, height: 600)
+
     private func window(_ x: CGFloat, _ y: CGFloat) -> CGRect {
-        CGRect(x: x, y: y, width: 800, height: 600)
+        CGRect(origin: CGPoint(x: x, y: y), size: size)
     }
 
     private func second(after anchor: CGRect, screens: [ScreenArea]) -> CGRect {
         var placement = WindowPlacement()
-        return placement.nextFrame(anchor: anchor, screens: screens, focusedScreen: screens[0])
+        return placement.nextFrame(size: size, anchor: anchor, screens: screens, focusedScreen: screens[0])
     }
 }

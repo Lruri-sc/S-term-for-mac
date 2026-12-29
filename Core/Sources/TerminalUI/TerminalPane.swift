@@ -14,6 +14,7 @@ public final class TerminalPane: TerminalContent {
     private let shell: ShellSession
     private let files = FileLookup()
     private var title = WindowTitle()
+    private var commands = CommandTimer()
     private var settingsChanges: AnyCancellable?
 
     public var view: NSView { terminalView }
@@ -35,7 +36,7 @@ public final class TerminalPane: TerminalContent {
         terminalView.showContextMenu = { [weak window] in window?.showContextMenu() }
         shell.onOutput = { [weak self] output in output.withUnsafeBufferPointer { self?.surface.feed($0) } }
         shell.onClose = { [weak window] in window?.closeWindow() }
-        shell.onForeground = { [weak self] in self?.updateTitle($0) }
+        shell.onForeground = { [weak self] in self?.foregroundChecked($0) }
         settingsChanges = live.$state.sink { [weak self] in self?.adopt($0) }
     }
 
@@ -45,13 +46,16 @@ public final class TerminalPane: TerminalContent {
         surface.notice = state.notice
     }
 
+    public func size(columns: Int, rows: Int) -> NSSize { surface.size(columns: columns, rows: rows) }
+
     public func start() {
         shell.start(columns: surface.terminal.cols, rows: surface.terminal.rows)
         window?.setTitle(WindowTitle.describing(in: shell.currentDirectory, home: HostUser.homeDirectory))
     }
 
-    private func updateTitle(_ job: ForegroundJob) {
+    private func foregroundChecked(_ job: ForegroundJob) {
         window?.setTitle(title.text(job: job.group, shell: job.shell, program: job.program, directory: shell.currentDirectory, home: HostUser.homeDirectory))
+        if commands.look(isRunning: job.group != job.shell, at: TerminalView.now) { window?.requestAttention() }
     }
 
     public var runningPrograms: [String] { shell.runningPrograms }

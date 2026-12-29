@@ -13,6 +13,21 @@ final class ViewportTests: XCTestCase {
 
     override func tearDown() { stage = nil }
 
+    /// 按它给的大小开窗口，网格正好是那么多列、那么多行；小一点就放不下了
+    func testSizeForAGrid() {
+        for scale in [1.0, 2] {
+            for (font, fontSize, lineHeight) in [("\"Dudu Calligraphy\"", "22px", "1.3"), ("Menlo", "13px", "1.2"), ("Georgia", "17.5px", "1.55")] {
+                stage = Stage(scale: scale)
+                stage.apply { ($0.fontFamily, $0.fontSize, $0.lineHeight) = (font, fontSize, lineHeight) }
+                let size = stage.surface.size(columns: 80, rows: 24), name = "\(font) \(scale)x"
+                stage.resize(width: size.width, height: size.height, scale: scale)
+                XCTAssertEqual([stage.gridSize.cols, stage.gridSize.rows], [80, 24], name)
+                stage.resize(width: size.width - 1, height: size.height - 1, scale: scale)
+                XCTAssertEqual([stage.gridSize.cols, stage.gridSize.rows], [79, 23], name)
+            }
+        }
+    }
+
     // MARK: 贴着底
 
     func testShrinkingWindowStaysAtBottom() {

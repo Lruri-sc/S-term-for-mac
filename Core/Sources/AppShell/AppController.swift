@@ -5,6 +5,7 @@ import InputLogic
 @MainActor
 final class AppController: NSObject, NSApplicationDelegate {
     private let options: LaunchOptions
+    private let defaults: UserDefaults?
     private let makeContent: MakeContent
 
     private var windows: [Int: TerminalWindowController] = [:]
@@ -26,8 +27,10 @@ final class AppController: NSObject, NSApplicationDelegate {
         onNewWindow: { [weak self] in self?.openWindow() }
     )
 
-    init(options: LaunchOptions, makeContent: @escaping MakeContent) {
+    /// `defaults`：窗口的大小记在哪儿，nil 就不记。
+    init(options: LaunchOptions, defaults: UserDefaults?, makeContent: @escaping MakeContent) {
         self.options = options
+        self.defaults = defaults
         self.makeContent = makeContent
         super.init()
     }
@@ -39,17 +42,30 @@ final class AppController: NSObject, NSApplicationDelegate {
         let all = orderedWindows
         let anchor = focusedWindow ?? all.last
         let directory = directory ?? anchor?.currentDirectory
-        let frame = placement.nextFrame(
-            anchor: anchor?.window.frame,
-            screens: NSScreen.screens.map(ScreenArea.init),
-            focusedScreen: NSScreen.main.map(ScreenArea.init)
-        )
-        let controller = TerminalWindowController(app: self, frame: frame) { [makeContent] in makeContent($0, directory) }
+        let controller = TerminalWindowController(app: self, size: windowSize, place: { size in
+            placement.nextFrame(
+                size: size,
+                anchor: anchor?.window.frame,
+                screens: NSScreen.screens.map(ScreenArea.init),
+                focusedScreen: NSScreen.main.map(ScreenArea.init)
+            )
+        }, makeContent: { [makeContent] in makeContent($0, directory) })
         lastWindowID += 1
         windows[lastWindowID] = controller
         order.insert(lastWindowID)
         controller.open(activating: !options.noActivate)
     }
+
+    /// 用户上次把窗口改成了多大，不算标题栏。新窗口照着开，下次启动也是；没改过就是 nil。
+    var windowSize: NSSize? {
+        get {
+            let size = NSSizeFromString(defaults?.string(forKey: Self.windowSizeKey) ?? "")
+            return size.width > 0 && size.height > 0 ? size : nil
+        }
+        set { defaults?.set(newValue.map(NSStringFromSize), forKey: Self.windowSizeKey) }
+    }
+
+    private static let windowSizeKey = "windowSize"
 
     func windowDidClose(_ controller: TerminalWindowController) {
         guard let id = windows.first(where: { $0.value === controller })?.key else { return }

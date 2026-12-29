@@ -75,6 +75,13 @@ extension TerminalSurface {
         return max(1, Int(((textHeight - typesetter.metrics.lineBoxHeight * scale) / 2 + lineThickness + 1).rounded(.up)))
     }
 
+    /// 正好放下这么多列、这么多行，内容区要多大。和 `measureWindow` 反过来算
+    public func size(columns: Int, rows: Int) -> CGSize {
+        let metrics = typesetter.metrics
+        return CGSize(width: (Double(columns) * metrics.columnWidth).rounded(.up) + 2 * Viewport.horizontalPadding,
+                      height: (Double(rows) * metrics.rowHeight).rounded(.up) + 2 * Viewport.verticalPadding)
+    }
+
     /// 按窗口的实际大小定网格（原版 getWindowSize）。引擎和 PTY 必须用同一组行列数，不然 shell 认为的换行点和网格对不上
     func measureWindow() {
         container.layoutIfNeeded()                 // 视口先按旧的内容站稳，再换网格

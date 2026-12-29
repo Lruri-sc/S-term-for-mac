@@ -44,4 +44,21 @@ final class PTYInputTests: XCTestCase {
         XCTAssertTrue(bell.shouldRing(at: 1_000_400.1))
         XCTAssertTrue(bell.shouldRing(at: 1_000_600))
     }
+
+    /// 每 0.2 秒看一眼前台，返回在哪几眼提醒了。"x"：命令在跑，"."：shell 在等着敲命令
+    private func reminders(_ looks: String) -> [Int] {
+        var timer = CommandTimer()
+        return looks.enumerated().filter { timer.look(isRunning: $0.element == "x", at: 100 + Double($0.offset) * 0.2) }.map(\.offset)
+    }
+
+    func testRemindsOnceWhenALongCommandEnds() {
+        let long = String(repeating: "x", count: 26), short = String(repeating: "x", count: 24)
+        XCTAssertEqual(reminders("...." + long + "....."), [31])
+        XCTAssertEqual(reminders("...." + short + "....."), [])
+        XCTAssertEqual(reminders(long + "..." + short + "..." + long + "..."), [27, 83])
+        XCTAssertEqual(reminders(String(repeating: ".", count: 50)), [])
+        XCTAssertEqual(reminders(long), [])
+        // 循环：几条短命令挨着跑，中间 shell 露一下面，算一整条
+        XCTAssertEqual(reminders(String(repeating: "xxxx.", count: 10) + "."), [50])
+    }
 }
