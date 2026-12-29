@@ -239,6 +239,8 @@ public final class RowContentBuilder {
         }
         let cps = RowContentBuilder.codepoints(chars(line, x))
         if cps.contains(where: BlockShapes.isAligned) { return .aligned }
+        // ⚠️、1️⃣ 里的 U+FE0F 算组合标记、1 算数字，可它们和别的 emoji 是一回事
+        if line.width(x) == 2, cps.contains(0xfe0f) { return .symbol }
         return RowContentBuilder.isSymbol(cps) ? .symbol : .text
     }
 

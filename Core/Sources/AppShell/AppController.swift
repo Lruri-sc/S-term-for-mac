@@ -16,6 +16,7 @@ final class AppController: NSObject, NSApplicationDelegate {
     private let windowList = NSMenu(title: "Window")
 
     private var bell = BellThrottle()
+    private var attention = BellThrottle()
     private var terminationSignals: TerminationSignals?
     /// 用户确认过了，或者是收到信号要退，就不再问
     private var asksBeforeQuitting = true
@@ -78,7 +79,15 @@ final class AppController: NSObject, NSApplicationDelegate {
     func ringBell() {
         guard bell.shouldRing(at: Date().timeIntervalSince1970 * 1000), !options.noActivate else { return }
         NSSound.beep()
-        // app 不在前面的话，Dock 图标跳一下；在前面时系统会忽略
+        bounceDockIcon()
+    }
+
+    func requestAttention() {
+        if attention.shouldRing(at: Date().timeIntervalSince1970 * 1000), !options.noActivate { bounceDockIcon() }
+    }
+
+    /// 跳一下。app 在前面时系统会忽略
+    private func bounceDockIcon() {
         NSApp.requestUserAttention(.informationalRequest)
     }
 
@@ -87,6 +96,10 @@ final class AppController: NSObject, NSApplicationDelegate {
               // 没有应用能打开时系统会弹对话框，先问一声
               NSWorkspace.shared.urlForApplication(toOpen: url) != nil else { return }
         NSWorkspace.shared.open(url, configuration: NSWorkspace.OpenConfiguration())
+    }
+
+    func openFile(_ path: String, line: Int?, column: Int?) {
+        if !options.noActivate { FileOpener().open(path, line: line, column: column) }
     }
 
     // MARK: - NSApplicationDelegate

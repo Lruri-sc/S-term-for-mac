@@ -87,6 +87,8 @@ extension InputHandler {
         case 47, 1047, 1049: return ModeState(bufferService.buffers.active === bufferService.buffers.alt)
         case 2004: return ModeState(modes.bracketedPasteMode)
         case 2026: return ModeState(modes.synchronizedOutput)
+        // 一个 emoji 由几个码点拼成也只算一个字，见 UnicodeEmoji。程序问过才敢这么算宽度
+        case 2027: return unicodeService.activeVersion == "emoji" ? .permanentlySet : .notRecognized
         default: return .notRecognized
         }
     }

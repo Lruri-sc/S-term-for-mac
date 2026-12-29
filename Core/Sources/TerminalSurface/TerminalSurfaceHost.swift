@@ -1,4 +1,5 @@
 import CoreGraphics
+import InputLogic
 
 /// 画面与外界的接口：窗口视图实现它；离屏测试用一个只做记录的实现。全部在主线程调用。
 public protocol TerminalSurfaceHost: AnyObject {
@@ -12,8 +13,13 @@ public protocol TerminalSurfaceHost: AnyObject {
     /// 程序给窗口起了名字，原样送出来；空的是不要名字了
     func surface(_ surface: TerminalSurface, setTitle title: String)
     func surface(_ surface: TerminalSurface, openLink url: String)
+    /// 输出里提到的可能是这几个文件，返回第一个真的有的。按着 Cmd 移动指针时一直在问，要很快答复
+    func surface(_ surface: TerminalSurface, existingFileAmong candidates: [FileReference]) -> Int?
+    func surface(_ surface: TerminalSurface, openFile file: FileReference)
     func surface(_ surface: TerminalSurface, setPointer pointer: TerminalSurface.Pointer)
     func surfaceRingBell(_ surface: TerminalSurface)
+    /// 程序做完了，或者等着用户回话
+    func surfaceNeedsAttention(_ surface: TerminalSurface)
     func surfaceReadClipboard(_ surface: TerminalSurface) -> String?
     func surface(_ surface: TerminalSurface, writeClipboard text: String)
     /// `textInput` 变了：插入点挪了位置，或者键盘换到 / 离开了查找框，输入法候选框要跟着走

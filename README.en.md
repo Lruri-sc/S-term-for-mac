@@ -45,7 +45,7 @@ New window, close, copy, paste, find and zoom work as in other apps. There are a
 | Keys | Action |
 |---|---|
 | Cmd+K | Clear the screen and history |
-| Cmd+click | Open a link |
+| Cmd+click | Open a link or a file |
 | Cmd+←, Cmd+→ | Go to the start or end of the line |
 | Cmd+Delete | Delete the whole line, same as Ctrl+U |
 | Shift+Return | New line in input fields that take several lines |

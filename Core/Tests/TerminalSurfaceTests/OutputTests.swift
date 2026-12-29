@@ -218,12 +218,45 @@ final class OutputTests: XCTestCase {
             "\u{1B}]10;?\u{07}": "\u{1B}]10;rgb:0000/0000/0000\u{1B}\\",
             "\u{1B}]11;?\u{07}": "\u{1B}]11;rgb:ffff/ffff/ffff\u{1B}\\",
             "\u{1B}]4;1;?\u{07}": "\u{1B}]4;1;rgb:ffff/0000/0000\u{1B}\\",
-            "\u{1B}[>0q": "\u{1B}P>|S-term(1.0)\u{1B}\\"
+            "\u{1B}[>0q": "\u{1B}P>|S-term(1.0)\u{1B}\\",
+            "\u{1B}]7501;?\u{07}": "\u{1B}]7501;?\u{1B}\\"
         ]
         for (query, reply) in replies {
             stage.write(query)
             XCTAssertEqual(stage.takeSent(), reply)
         }
+    }
+
+    /// 程序报告进展：做完了、出错了、等着回话，各提醒一次；用户回来敲过键之后，再有事才再提醒
+    func testProgramsCallForTheUser() {
+        let stage = Stage()
+        func assertReminds(_ expected: Bool, _ report: String, _ note: String = "", line: UInt = #line) {
+            let before = stage.attentionCount
+            stage.write("\u{1B}]7501;\(report)\u{1B}\\")
+            XCTAssertEqual(stage.attentionCount - before, expected ? 1 : 0, "\(report) \(note)", line: line)
+        }
+        assertReminds(false, "state=working:app=x:progress=40")
+        assertReminds(true, "state=done:app=x")
+        assertReminds(false, "app=x:state=done:msg=b2s=", "已经提醒过")
+        assertReminds(false, "state=working")
+        assertReminds(true, "state=blocked:kind=question")
+
+        stage.type("y")
+        assertReminds(true, "state=blocked:kind=permission", "答完一个又来一个")
+        assertReminds(true, "state=error:id=a/b", "另一件事")
+        assertReminds(false, "state=clear:id=a")
+        assertReminds(true, "state=error:id=a/b")
+        assertReminds(false, "state=blocked", "上面清掉的不包括它")
+        stage.write("\u{1B}c")
+        assertReminds(true, "state=blocked", "终端重置过")
+        assertReminds(false, "state=clear")
+        assertReminds(true, " state=idle : state=done ", "写了两遍的算后一遍")
+
+        for report in ["", "done", "state=finished", "state=idle", "state", "=done:=:", "state=done:msg=" + String(repeating: "a", count: 4096)] {
+            stage.type("y")
+            assertReminds(false, report)
+        }
+        XCTAssertEqual(stage.takeSent().filter { $0 != "y" }, "", "报告不用回答")
     }
 
     func testFocusIsReported() {

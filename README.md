@@ -45,7 +45,7 @@ xcodebuild -project S-term.xcodeproj -scheme S-term -configuration Release -deri
 | 按键 | 作用 |
 |---|---|
 | Cmd+K | 清空屏幕和历史 |
-| Cmd+点击 | 打开链接 |
+| Cmd+点击 | 打开链接或文件 |
 | Cmd+←、Cmd+→ | 到行首、行尾 |
 | Cmd+Delete | 删掉整行，等于 Ctrl+U |
 | Shift+回车 | 在能写多行的输入框里换行 |

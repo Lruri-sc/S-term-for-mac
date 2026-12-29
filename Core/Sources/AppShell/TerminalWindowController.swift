@@ -94,8 +94,16 @@ final class TerminalWindowController: NSObject, NSWindowDelegate, TerminalWindow
         app.ringBell()
     }
 
+    func requestAttention() {
+        app.requestAttention()
+    }
+
     func openExternal(_ link: String) {
         app.openExternal(link)
+    }
+
+    func openFile(_ path: String, line: Int?, column: Int?) {
+        app.openFile(path, line: line, column: column)
     }
 
     // MARK: - NSWindowDelegate

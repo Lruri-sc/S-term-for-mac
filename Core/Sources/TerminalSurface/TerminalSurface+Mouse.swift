@@ -37,7 +37,10 @@ extension TerminalSurface {
 
         if isInTerminal {
             if button == .left, modifiers.contains(.command), let link = linkFinder.link(atX: x.rounded(.down), y: y.rounded(.down)) {
-                host?.surface(self, openLink: link.url)
+                switch link.target {
+                case .url(let url): host?.surface(self, openLink: url)
+                case .file(let file): host?.surface(self, openFile: file)
+                }
                 return
             }
             let outcome = mouse.mouseDown(button.reported, modifiers: modifiers, mode: mouseMode) { cell(atX: x, y: y) }
@@ -144,7 +147,9 @@ extension TerminalSurface {
         host?.surface(self, setPointer: new)
     }
 
-    var linkFinder: LinkFinder { LinkFinder(terminal: terminal, container: container) }
+    var linkFinder: LinkFinder {
+        LinkFinder(terminal: terminal, container: container) { [unowned self] in host?.surface(self, existingFileAmong: $0) }
+    }
 
     // MARK: 右键
 

@@ -176,7 +176,7 @@ final class InputHandler {
                         bufferRow.setNarrowCells(x, data + pos, runEnd - pos, curAttr)
                         x += runEnd - pos
                         pos = runEnd
-                        precedingJoinState = UnicodeService.createPropertyValue(0, 1)
+                        precedingJoinState = provider.charProperties(data[pos - 1], 0)
                         continue
                     }
                     if let charset {
@@ -189,7 +189,10 @@ final class InputHandler {
                 let chWidth = Int(UnicodeService.extractWidth(currentInfo))
                 let shouldJoin = UnicodeService.extractShouldJoin(currentInfo)
                 let oldWidth = shouldJoin ? Int(UnicodeService.extractWidth(precedingJoinState)) : 0
-                precedingJoinState = currentInfo
+                // 前一个字没写进去，要并给它的也不要
+                let isDropped = shouldJoin && precedingJoinState & UnicodeService.dropped != 0
+                precedingJoinState = currentInfo | (isDropped ? UnicodeService.dropped : 0)
+                if isDropped { continue }
 
                 // 这一行放不下了
                 if x + chWidth - oldWidth > cols {
@@ -211,12 +214,17 @@ final class InputHandler {
                         }
                     } else {
                         x = cols - 1
-                        if chWidth == 2 { continue }
+                        if chWidth == 2 {
+                            // 原版不记这个，后面的会并到更前面那个字上
+                            if provider.joinsEmoji { precedingJoinState |= UnicodeService.dropped }
+                            continue
+                        }
                     }
                 }
 
                 // 组合字符叠到前一个字上；前一格宽 0 说明是宽字符的后半格，得退两格
                 if shouldJoin && x != 0 {
+                    if insertMode && chWidth > oldWidth { bufferRow.insertCells(x, chWidth - oldWidth, buffer.getNullCell(curAttr)) }
                     let offset = bufferRow.getWidth(x - 1) != 0 ? 1 : 2
                     bufferRow.addCodepointToCell(x - offset, code, UInt32(chWidth))
                     for _ in 0..<(chWidth - oldWidth) {

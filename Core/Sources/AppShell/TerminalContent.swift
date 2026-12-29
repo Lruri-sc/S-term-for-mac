@@ -56,6 +56,12 @@ public protocol TerminalWindowHost: AnyObject {
     /// 响铃。连着来一串只响一声，调用方不用自己节流。
     func ringBell()
 
+    /// 里面的程序做完了，或者等着用户回话：用户没在看的话，提醒一下。也不用自己节流。
+    func requestAttention()
+
     /// 用默认浏览器打开链接；不是 http / https 的一律忽略。
     func openExternal(_ link: String)
+
+    /// 打开输出里提到的文件或文件夹，知道行号就跳过去。
+    func openFile(_ path: String, line: Int?, column: Int?)
 }

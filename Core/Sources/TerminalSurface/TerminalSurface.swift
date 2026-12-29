@@ -88,6 +88,7 @@ public final class TerminalSurface {
     /// 隐藏输入框跟着光标走，输入法候选框贴着它弹。CSS px
     var inputAnchor = CGPoint(x: Viewport.horizontalPadding, y: Viewport.verticalPadding)
 
+    var programStatus = ProgramStatus()
     var mouse = MouseReporter()
     var wheelFilter = InertialWheelFilter()
     var wheelTarget: WheelTarget?
@@ -169,7 +170,8 @@ public final class TerminalSurface {
                 (cursorShape, cursorBlinks) = (shape, blinks)
                 requestRender()
             },
-            mouseEncodingChanged: { [unowned self] in mouse.usesSGREncoding = $0 }
+            mouseEncodingChanged: { [unowned self] in mouse.usesSGREncoding = $0 },
+            statusReported: { [unowned self] in if programStatus.receive($0) { host?.surfaceNeedsAttention(self) } }
         ).install(on: terminal.parser)
 
         terminal.onNormalTrim = { [unowned self] in rows.noteTrim($0) }
@@ -187,6 +189,7 @@ public final class TerminalSurface {
         (cursorShape, cursorBlinks) = (.block, true)
         mouse.reset()
         synchronizedOutput.reset()
+        programStatus.reset()
         requestRender()
     }
 
@@ -197,6 +200,7 @@ public final class TerminalSurface {
 
     func send(_ text: [UInt16], fromUser: Bool) {
         guard !text.isEmpty else { return }
+        if fromUser { programStatus.reset() }
         host?.surface(self, send: text, fromUser: fromUser)
     }
 

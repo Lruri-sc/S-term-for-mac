@@ -2,10 +2,12 @@
 ///
 /// charProperties 的编码：状态 << 3 | 宽度 << 1 | 是否并进前一个字符。
 final class UnicodeService {
-    private static let providers = [UnicodeVersion.v6, UnicodeVersion.v11]
+    private static let providers = [UnicodeVersion.v6, UnicodeVersion.v11, UnicodeVersion.emoji]
+    /// 状态里的一个标记：这个字在行尾放不下，没写进去
+    static let dropped: UInt32 = 1 << 26
     private(set) var activeProvider = UnicodeVersion.v6
 
-    /// 当前版本名，"6" 或 "11"
+    /// 当前版本名，"6"、"11" 或 "emoji"
     var activeVersion: String {
         get { activeProvider.name }
         set {

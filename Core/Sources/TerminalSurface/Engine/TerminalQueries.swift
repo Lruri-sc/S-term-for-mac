@@ -6,6 +6,7 @@ import TerminalEngine
 /// - OSC 10 / 11：前景 / 背景色。自动判断深浅主题的程序（neovim、用 termbg 的 Rust TUI）全靠它，没应答就一律按深色画
 /// - OSC 4：调色板
 /// - XTVERSION：终端名称版本
+/// - OSC 7501：认不认程序的进展报告，答了它才会报告
 ///
 /// 另外两种状态引擎收到了但不往外说，也在这里记：光标形状（DECSCUSR），鼠标上报用不用 SGR 编码（1006）。
 struct TerminalQueries {
@@ -15,6 +16,7 @@ struct TerminalQueries {
     var reply: (String) -> Void
     var cursorStyleChanged: (_ shape: CursorShape, _ blinks: Bool) -> Void
     var mouseEncodingChanged: (_ isSGR: Bool) -> Void
+    var statusReported: (_ report: String) -> Void
 
     private static let terminator = "\u{1B}\\"
 
@@ -30,6 +32,10 @@ struct TerminalQueries {
         }
         parser.registerOscHandler(4) { data in
             answerPalette(data)
+            return true
+        }
+        parser.registerOscHandler(7501) { data in
+            if data.first == "?" { reply("\u{1B}]7501;?\(Self.terminator)") } else { statusReported(data) }
             return true
         }
         parser.registerCsiHandler(prefix: ">", final: "q") { _ in

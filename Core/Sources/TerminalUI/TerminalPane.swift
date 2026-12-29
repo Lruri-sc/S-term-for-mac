@@ -12,6 +12,7 @@ public final class TerminalPane: TerminalContent {
     private let surface: TerminalSurface
     private let terminalView: TerminalView
     private let shell: ShellSession
+    private let files = FileLookup()
     private var title = WindowTitle()
     private var settingsChanges: AnyCancellable?
 
@@ -46,10 +47,11 @@ public final class TerminalPane: TerminalContent {
 
     public func start() {
         shell.start(columns: surface.terminal.cols, rows: surface.terminal.rows)
+        window?.setTitle(WindowTitle.describing(in: shell.currentDirectory, home: HostUser.homeDirectory))
     }
 
     private func updateTitle(_ job: ForegroundJob) {
-        window?.setTitle(title.text(job: job.group, shell: job.shell))
+        window?.setTitle(title.text(job: job.group, shell: job.shell, program: job.program, directory: shell.currentDirectory, home: HostUser.homeDirectory))
     }
 
     public var runningPrograms: [String] { shell.runningPrograms }
@@ -89,8 +91,19 @@ extension TerminalPane: @preconcurrency TerminalSurfaceHost {
 
     public func surfaceNeedsFrame(_ surface: TerminalSurface) { terminalView.requestFrame() }
     public func surface(_ surface: TerminalSurface, openLink url: String) { window?.openExternal(url) }
+
+    public func surface(_ surface: TerminalSurface, existingFileAmong candidates: [FileReference]) -> Int? {
+        files.firstExisting(candidates.map(\.path), in: shell.currentDirectory)
+    }
+
+    public func surface(_ surface: TerminalSurface, openFile file: FileReference) {
+        guard let path = FileLookup.absolute(file.path, in: shell.currentDirectory) else { return }
+        window?.openFile(path, line: file.line, column: file.column)
+    }
+
     public func surface(_ surface: TerminalSurface, setPointer pointer: TerminalSurface.Pointer) { terminalView.setPointer(pointer) }
     public func surfaceRingBell(_ surface: TerminalSurface) { window?.ringBell() }
+    public func surfaceNeedsAttention(_ surface: TerminalSurface) { window?.requestAttention() }
 
     public func surfaceReadClipboard(_ surface: TerminalSurface) -> String? {
         NSPasteboard.general.string(forType: .string)

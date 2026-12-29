@@ -146,6 +146,27 @@ final class MouseTests: XCTestCase {
         }
     }
 
+    func testCommandClickOpensFiles() throws {
+        let long = "/tmp/" + String(repeating: "folder", count: 15) + "/my app/main.swift"
+        stage.files = ["src/main.swift", "My File.txt", "docs", "/tmp/a b.txt", long]
+        stage.write("src/main.swift:12:5: error: nope\r\n-rw-r--r--  1 me  staff  12 Dec 29 02:50 My File.txt\r\ndocs   gone.txt\r\n\(long):7\r\n"
+            + "\u{1B}]8;;file:///tmp/a%20b.txt\u{1B}\\marked\u{1B}]8;;\u{1B}\\ \u{1B}]8;;file://elsewhere.example.com/tmp/a%20b.txt\u{1B}\\remote\u{1B}]8;;\u{1B}\\\r\n")
+        let expected = [
+            ("src/main.swift", "src/main.swift:12:5"), (":12:5", "src/main.swift:12:5"), ("error", nil), ("My File.txt", "My File.txt"), ("docs", "docs"), ("gone.txt", nil),
+            ("/tmp/folder", long + ":7"), ("main.swift:7", long + ":7"), ("marked", "/tmp/a b.txt"), ("remote", "file://elsewhere.example.com/tmp/a%20b.txt")
+        ] as [(String, String?)]
+        for (text, file) in expected {
+            let point = try XCTUnwrap(stage.point(of: text, character: 1), text), count = stage.opened.count
+            stage.click(at: point, .command)
+            XCTAssertEqual(stage.opened.count > count ? stage.opened.last : nil, file, text)
+        }
+        stage.move(to: try XCTUnwrap(stage.point(of: "My File.txt")), .command)
+        XCTAssertEqual(stage.pointer, .link)
+        stage.move(to: try XCTUnwrap(stage.point(of: "gone.txt")), .command)
+        XCTAssertEqual(stage.pointer, .text)
+        XCTAssertFalse(stage.hasStalePixels)
+    }
+
     func testHoveringALinkWithCommand() throws {
         stage.write("see https://example.com\r\n")
         let point = try XCTUnwrap(stage.point(of: "example"))

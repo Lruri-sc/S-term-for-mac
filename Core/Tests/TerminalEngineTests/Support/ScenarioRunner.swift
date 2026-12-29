@@ -1,4 +1,4 @@
-import TerminalEngine
+@testable import TerminalEngine
 
 /// 同一段输入的几种喂法，结果应该一样
 enum Feeding {
@@ -16,6 +16,8 @@ extension Scenario {
     /// 做一遍，返回每次 snapshot 的结果
     func run(_ feeding: Feeding) -> [[String]] {
         let term = Terminal(cols: cols, rows: rows, scrollback: scrollback)
+        // app 里 emoji 的宽度和原版不同，这里要和原版比
+        term.core.unicodeService.activeVersion = "11"
         let log = EventLog()
         listen(to: term, log, feeding)
         if flags.contains(.events) { listenToAllEvents(of: term, log) }

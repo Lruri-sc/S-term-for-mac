@@ -1,5 +1,5 @@
 /// 终端引擎。等价于 `new Terminal({ cols, rows, scrollback, allowProposedApi: true })`
-/// 装上 Unicode11Addon 并把 `unicode.activeVersion` 设成 '11'。
+/// 装上 Unicode11Addon 并把 `unicode.activeVersion` 设成 '11'，只有 emoji 的宽度另算，见 UnicodeEmoji。
 ///
 /// 只在主线程用；事件都是同步回调，触发时机与 @xterm/headless 6.0.0 一致。
 public final class Terminal {
@@ -10,7 +10,7 @@ public final class Terminal {
 
     public init(cols: Int = 80, rows: Int = 30, scrollback: Int = 1200) {
         core = CoreTerminal(cols: cols, rows: rows, scrollback: scrollback)
-        core.unicodeService.activeVersion = "11"
+        core.unicodeService.activeVersion = "emoji"
         parser = ParserHooks(core.inputHandler)
     }
 

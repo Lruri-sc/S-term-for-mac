@@ -3,17 +3,24 @@ import InputLogic
 import RowLayout
 import TerminalEngine
 
-/// 指针底下的链接。两种来源：程序自己标的超链接（OSC 8），和输出里长得像网址的文字。
-/// 长网址会折成几个网格行，所以按逻辑行找。
+/// 指针底下的链接。三种来源：程序自己标的超链接（OSC 8），输出里长得像网址的文字，和输出里提到的文件。
+/// 长的会折成几个网格行，所以按逻辑行找。
 struct LinkFinder {
+    enum Target {
+        case url(String)
+        case file(FileReference)
+    }
+
     struct Link {
-        let url: String
+        let target: Target
         /// 要加下划线的几段
         let spans: [RowSpan]
     }
 
     let terminal: Terminal
     let container: ScrollContainer
+    /// 这几个文件里第一个真的有的
+    let existingFile: ([FileReference]) -> Int?
 
     func link(atX x: Double, y: Double) -> Link? {
         container.layoutIfNeeded()
@@ -23,8 +30,13 @@ struct LinkFinder {
 
         if let link = markedLink(row: index, textOffset: offset, box) { return link }
         let line = LogicalLine(containing: index, in: rows)
-        guard let position = line.index(row: index, offset: offset), let range = URLDetector.url(at: position, in: line.text) else { return nil }
-        return Link(url: String(decoding: line.text[range], as: UTF16.self), spans: line.spans(of: range))
+        guard let position = line.index(row: index, offset: offset) else { return nil }
+        if let range = URLDetector.url(at: position, in: line.text) {
+            return Link(target: .url(String(decoding: line.text[range], as: UTF16.self)), spans: line.spans(of: range))
+        }
+        let candidates = PathDetector.candidates(at: position, in: line.text)
+        guard !candidates.isEmpty, let found = existingFile(candidates.map(\.file)) else { return nil }
+        return Link(target: .file(candidates[found].file), spans: line.spans(of: candidates[found].range))
     }
 
     /// OSC 8
@@ -35,6 +47,7 @@ struct LinkFinder {
         let columns = Hyperlink.columns(around: column, columnCount: terminal.cols, linkID: id)
         let length = { (end: Int) in line.translateToString(trimRight: false, startCol: 0, endCol: end).count }
         let range = min(length(columns.lowerBound), box.text.count)..<min(length(columns.upperBound + 1), box.text.count)
-        return Link(url: url, spans: range.isEmpty ? [] : [RowSpan(row: index, range: range)])
+        let target = FileURL.path(of: url).map { Target.file(FileReference(path: $0)) } ?? .url(url)
+        return Link(target: target, spans: range.isEmpty ? [] : [RowSpan(row: index, range: range)])
     }
 }

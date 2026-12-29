@@ -14,7 +14,7 @@ struct TerminalJobs {
         var device = stat()
         guard fstat(terminal.slave, &device) == 0 else { return [] }
         var names: [String] = []
-        for process in HostProcess.list(onTerminal: device.st_rdev) where process.pid != leader {
+        for process in HostProcess.list(PROC_TTY_ONLY, UInt32(bitPattern: device.st_rdev)) where process.pid != leader {
             guard let name = process.name, !TerminalJobs.detachable.contains(name), !names.contains(name) else { continue }
             names.append(name)
         }
@@ -28,6 +28,8 @@ public struct ForegroundJob: Equatable {
     public let group: pid_t
     /// 登录 shell 的。和 `group` 一样，就是 shell 在等着敲命令
     public let shell: pid_t
+    /// 程序的名字；shell 在等着敲命令时是 nil
+    public let program: String?
     /// 程序所在的目录；问不到（换了用户、正好退出）就看 shell 的
     public let directory: String?
 
@@ -35,6 +37,12 @@ public struct ForegroundJob: Equatable {
     init(group: pid_t, shell: pid_t) {
         self.group = group
         self.shell = shell
-        directory = HostProcess(pid: group).directory ?? HostProcess(pid: shell).directory
+        let head = HostProcess(pid: group)
+        directory = head.directory ?? HostProcess(pid: shell).directory
+        guard group != shell else { program = nil; return }
+        // 带头的可能先退了：cat 文件 | less。带头的是个 shell，就看它在跑什么：(cd 目录 && make)
+        let rest = HostProcess.list(PROC_PGRP_ONLY, UInt32(bitPattern: group)).filter { $0 != head }
+        let names = ([head] + rest).lazy.compactMap(\.name)
+        program = names.first { !HostProcess.shells.contains($0) } ?? names.first
     }
 }

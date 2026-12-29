@@ -18,11 +18,15 @@ final class Stage: TerminalSurfaceHost {
 
     /// 发给程序的东西
     private(set) var sent = ""
+    /// 打开过的网址和文件；文件后面跟着行号、列号
     private(set) var opened: [String] = []
+    /// 磁盘上有的文件
+    var files: Set<String> = []
     private(set) var copied: [String] = []
     private(set) var dragged: [(text: String, frame: CGRect)] = []
     private(set) var titles: [String] = []
     private(set) var bellCount = 0
+    private(set) var attentionCount = 0
     private(set) var gridSize = (cols: 0, rows: 0)
     private(set) var pointer = TerminalSurface.Pointer.text
     private(set) var dismissedNotices = 0
@@ -218,8 +222,13 @@ final class Stage: TerminalSurfaceHost {
     func surfaceNeedsFrame(_ surface: TerminalSurface) { needsFrame = true }
     func surface(_ surface: TerminalSurface, setTitle title: String) { titles.append(title) }
     func surface(_ surface: TerminalSurface, openLink url: String) { opened.append(url) }
+    func surface(_ surface: TerminalSurface, existingFileAmong candidates: [FileReference]) -> Int? { candidates.firstIndex { files.contains($0.path) } }
+    func surface(_ surface: TerminalSurface, openFile file: FileReference) {
+        opened.append(([file.path] + [file.line, file.column].compactMap { $0.map(String.init) }).joined(separator: ":"))
+    }
     func surface(_ surface: TerminalSurface, setPointer pointer: TerminalSurface.Pointer) { self.pointer = pointer }
     func surfaceRingBell(_ surface: TerminalSurface) { bellCount += 1 }
+    func surfaceNeedsAttention(_ surface: TerminalSurface) { attentionCount += 1 }
     func surfaceReadClipboard(_ surface: TerminalSurface) -> String? { clipboard }
     func surface(_ surface: TerminalSurface, writeClipboard text: String) { copied.append(text) }
     func surfaceTextInputChanged(_ surface: TerminalSurface) {}
